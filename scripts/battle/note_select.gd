@@ -28,6 +28,7 @@ func run_fingers():
 	while (get_node(notes[-1] + "/BattleNotes").get_child_count() != 0):
 		await get_tree().create_timer(0.2).timeout
 	
+	await get_tree().create_timer(0.5).timeout
 	finish.emit(note_success_tracker / len(notes))
 
 
