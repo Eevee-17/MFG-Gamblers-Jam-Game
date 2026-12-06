@@ -168,4 +168,4 @@ func _on_battle_action_button_5_pressed() -> void:
 
 func _on_note_select_finish(success: float) -> void:
 	change_state(State.PLAYER_ATTACKING)
-	print("note hit success rate:", success)
+	print("note hit success rate: ", success)

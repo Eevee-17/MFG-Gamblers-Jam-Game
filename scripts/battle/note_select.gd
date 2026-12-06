@@ -2,6 +2,7 @@ extends Sprite2D
 
 signal finish(success: float)
 
+var TIME_BETWEEN_NOTES = 1.5
 var FINGER_NOTES = "F3 G3 B4 A4 G3 F3 E3"
 
 var note_success_tracker = 0.0
@@ -21,7 +22,7 @@ func run_fingers():
 	var notes = FINGER_NOTES.split(" ")
 	
 	for note in notes:
-		await get_tree().create_timer(1).timeout
+		await get_tree().create_timer(TIME_BETWEEN_NOTES).timeout
 		get_node(note + "/BattleNotes").spawn_note()
 	
 	# FIXME: wait for all notes to be played
