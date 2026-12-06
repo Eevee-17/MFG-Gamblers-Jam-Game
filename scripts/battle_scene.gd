@@ -35,7 +35,7 @@ func change_state(s):
 			action_buttons[1].text = ""
 			action_buttons[2].text = "Item"
 			action_buttons[3].text = "Defend"
-			action_buttons[4].text = ""
+			action_buttons[4].text = "Quit"
 		State.SELECT_ATTACK:
 			action_buttons[0].text = "FINGERS"
 			action_buttons[1].text = "POWER CHORD"
@@ -162,7 +162,7 @@ func _on_battle_action_button_4_pressed() -> void:
 func _on_battle_action_button_5_pressed() -> void:
 	match state:
 		State.SELECT_ACTION:
-			pass
+			get_tree().quit()
 		State.SELECT_ATTACK:
 			change_state(State.SELECT_ACTION)
 		State.NOTE_SELECT:
