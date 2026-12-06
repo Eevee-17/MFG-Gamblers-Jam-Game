@@ -8,11 +8,18 @@ enum State {
 	PLAYER_ATTACKING,
 	ENEMY_ATTACKING,
 }
+enum Attack {
+	FINGERS,
+	POWER_CHORD,
+	VIBRATO,
+	SLIDE,
+}
 
 
 var ELEVEN_FLASH_LENGTH = 0.5
 
 var state
+var selected_attack
 var action_station
 var action_buttons
 var note_select
@@ -108,6 +115,7 @@ func _on_battle_action_button_1_pressed() -> void:
 		State.SELECT_ACTION:
 			change_state(State.SELECT_ATTACK)
 		State.SELECT_ATTACK:
+			selected_attack = Attack.FINGERS
 			change_state(State.NOTE_SELECT)
 		State.NOTE_SELECT:
 			pass
@@ -122,7 +130,8 @@ func _on_battle_action_button_2_pressed() -> void:
 		State.SELECT_ACTION:
 			pass
 		State.SELECT_ATTACK:
-			pass
+			selected_attack = Attack.POWER_CHORD
+			change_state(State.NOTE_SELECT)
 		State.NOTE_SELECT:
 			pass
 		State.PLAYER_ATTACKING:
@@ -136,7 +145,8 @@ func _on_battle_action_button_3_pressed() -> void:
 		State.SELECT_ACTION:
 			pass
 		State.SELECT_ATTACK:
-			pass
+			selected_attack = Attack.VIBRATO
+			change_state(State.NOTE_SELECT)
 		State.NOTE_SELECT:
 			pass
 		State.PLAYER_ATTACKING:
@@ -150,7 +160,8 @@ func _on_battle_action_button_4_pressed() -> void:
 		State.SELECT_ACTION:
 			pass
 		State.SELECT_ATTACK:
-			pass
+			selected_attack = Attack.SLIDE
+			change_state(State.NOTE_SELECT)
 		State.NOTE_SELECT:
 			pass
 		State.PLAYER_ATTACKING:

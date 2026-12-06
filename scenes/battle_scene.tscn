@@ -35,7 +35,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="PaNoteSelect" type="Sprite2D" parent="AttackStation" unique_id=870116765]
-position = Vector2(768, 921)
+position = Vector2(758, 928)
 texture = ExtResource("6_svpld")
 
 [node name="Q" parent="AttackStation/PaNoteSelect" unique_id=852449092 instance=ExtResource("7_3oc74")]
