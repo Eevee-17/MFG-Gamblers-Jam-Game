@@ -21,3 +21,7 @@ position = Vector2(1369, 447)
 
 [node name="Bar" parent="." unique_id=2090809494 instance=ExtResource("3_rca61")]
 position = Vector2(213, 580)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1472995221]
+
+[connection signal="eleven" from="Bar" to="." method="_on_bar_eleven"]

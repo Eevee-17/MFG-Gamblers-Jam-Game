@@ -1,6 +1,9 @@
 extends AnimatedSprite2D
 
 
+signal eleven
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	self.frame = 0
@@ -19,6 +22,7 @@ func increase_level():
 		self.frame += 1
 		get_child(self.frame).show()
 	if (self.frame == 11):
+		eleven.emit()
 		self.material.set_shader_parameter("x_amplitude", 2.0)
 
 
@@ -37,6 +41,7 @@ func set_level(lvl):
 		self.frame = lvl
 		get_child(self.frame).show()
 	if (self.frame == 11):
+		eleven.emit()
 		self.material.set_shader_parameter("x_amplitude", 2.0)
 	else:
 		self.material.set_shader_parameter("x_amplitude", 0.0)
