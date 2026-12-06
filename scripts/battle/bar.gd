@@ -4,14 +4,12 @@ extends AnimatedSprite2D
 signal eleven
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	self.frame = 0
 	for i in range(12):
 		get_child(i).hide()
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 

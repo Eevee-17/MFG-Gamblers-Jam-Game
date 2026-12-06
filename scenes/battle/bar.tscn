@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://bse2cokmafffr" path="res://assets/ui/bar/bar_9.png" id="10_a3xti"]
 [ext_resource type="Texture2D" uid="uid://blno2ht4e83l5" path="res://assets/ui/bar/bar_10.png" id="11_a6y52"]
 [ext_resource type="Texture2D" uid="uid://cktmeu8vyqbbn" path="res://assets/ui/bar/bar_11.png" id="12_taqye"]
-[ext_resource type="Script" uid="uid://baugyj0bsf4c2" path="res://scripts/bar.gd" id="13_cmq8q"]
+[ext_resource type="Script" uid="uid://baugyj0bsf4c2" path="res://scripts/battle/bar.gd" id="13_cmq8q"]
 [ext_resource type="Texture2D" uid="uid://dkbag0cjdn1h8" path="res://assets/ui/bar/num/1.png" id="14_xt7r6"]
 [ext_resource type="Texture2D" uid="uid://4ddsl4i8uver" path="res://assets/ui/bar/num/2.png" id="15_pjll2"]
 [ext_resource type="Texture2D" uid="uid://c3lidnxr03ghp" path="res://assets/ui/bar/num/3.png" id="16_53o4m"]

@@ -23,7 +23,7 @@ var selected_attack
 var action_station
 var action_buttons
 var note_select
-var note_select_highlights
+var note_select_receiver
 
 
 func change_state(s):
@@ -50,10 +50,7 @@ func change_state(s):
 			action_buttons[3].text = "SLIDE"
 			action_buttons[4].text = "Back"
 		State.NOTE_SELECT:
-			note_select_highlights.map(func(highlight):
-				highlight.hide()
-				highlight.enable()
-			)
+			note_select_receiver.map(func(receiver): receiver.enable())
 			note_select.show()
 			action_buttons[0].hide()
 			action_buttons[1].hide()
@@ -61,23 +58,20 @@ func change_state(s):
 			action_buttons[3].hide()
 			action_buttons[4].hide()
 		State.PLAYER_ATTACKING:
-			note_select_highlights.map(func(highlight): highlight.disable())
-			note_select.hide()
+			note_select_receiver.map(func(receiver): receiver.disable())
 		State.ENEMY_ATTACKING:
 			pass
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	action_station = get_node("AttackStation/ActionStation")
 	action_buttons = action_station.get_children()
-	note_select = get_node("AttackStation/PaNoteSelect")
-	note_select_highlights = note_select.get_children()
+	note_select = get_node("AttackStation/NoteSelect")
+	note_select_receiver = note_select.get_children()
 	
 	change_state(State.SELECT_ACTION)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	# TODO: remove debug
 	if (Input.is_action_just_pressed("ui_up")):

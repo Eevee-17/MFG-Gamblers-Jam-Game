@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://kbhvt3lijnig"]
+
+[ext_resource type="Script" uid="uid://b01qa3rtv5hf6" path="res://scripts/battle/battle_notes.gd" id="1_gftdq"]
+
+[node name="BattleNotes" type="Node2D" unique_id=1110394919]
+script = ExtResource("1_gftdq")
