@@ -82,6 +82,7 @@ offset_bottom = 530.0
 stream = ExtResource("8_rum4d")
 
 [connection signal="eleven" from="Bar" to="." method="_on_bar_eleven"]
+[connection signal="finish" from="AttackStation/NoteSelect" to="." method="_on_note_select_finish"]
 [connection signal="pressed" from="AttackStation/ActionStation/BattleActionButton1" to="." method="_on_battle_action_button_1_pressed"]
 [connection signal="pressed" from="AttackStation/ActionStation/BattleActionButton2" to="." method="_on_battle_action_button_2_pressed"]
 [connection signal="pressed" from="AttackStation/ActionStation/BattleActionButton3" to="." method="_on_battle_action_button_3_pressed"]

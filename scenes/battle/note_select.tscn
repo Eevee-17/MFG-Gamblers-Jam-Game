@@ -1,115 +1,117 @@
 [gd_scene format=3 uid="uid://bwecdrwlojujx"]
 
 [ext_resource type="Texture2D" uid="uid://dtu62mmvvtxev" path="res://assets/ui/attack/PA-note_select.png" id="1_mrvne"]
+[ext_resource type="Script" uid="uid://bxl4htl8mt7nn" path="res://scripts/battle/note_select.gd" id="2_fwixd"]
 [ext_resource type="PackedScene" uid="uid://4hdmv85fp5qu" path="res://scenes/battle/note_receiver.tscn" id="2_ifjxv"]
 [ext_resource type="PackedScene" uid="uid://kbhvt3lijnig" path="res://scenes/battle/battle_notes.tscn" id="3_ebw3m"]
 
-[node name="PaNoteSelect" type="Sprite2D" unique_id=2088599568]
+[node name="NoteSelect" type="Sprite2D" unique_id=2088599568]
 texture = ExtResource("1_mrvne")
+script = ExtResource("2_fwixd")
 
-[node name="Q" parent="." unique_id=852449092 instance=ExtResource("2_ifjxv")]
-offset_left = -110.0
-offset_top = 32.0
-offset_right = -94.0
-offset_bottom = 48.0
+[node name="E3" parent="." unique_id=852449092 instance=ExtResource("2_ifjxv")]
+offset_left = -109.0
+offset_top = 30.0
+offset_right = -93.0
+offset_bottom = 46.0
 action = "NoteE3"
 pitch_scale = 0.63
 
-[node name="BattleNotes" parent="Q" unique_id=1110394919 instance=ExtResource("3_ebw3m")]
-position = Vector2(46, 6)
+[node name="BattleNotes" parent="E3" unique_id=1110394919 instance=ExtResource("3_ebw3m")]
+position = Vector2(45, 8)
 note_spawner_offset = 170.0
 
-[node name="W" parent="." unique_id=1931543881 instance=ExtResource("2_ifjxv")]
-offset_left = -99.0
-offset_top = 20.0
-offset_right = -83.0
-offset_bottom = 36.0
+[node name="F3" parent="." unique_id=1931543881 instance=ExtResource("2_ifjxv")]
+offset_left = -94.0
+offset_top = 21.0
+offset_right = -78.0
+offset_bottom = 37.0
 action = "NoteF3"
 pitch_scale = 0.67
 
-[node name="BattleNotes" parent="W" unique_id=1576008903 instance=ExtResource("3_ebw3m")]
-position = Vector2(35, 9)
+[node name="BattleNotes" parent="F3" unique_id=1576008903 instance=ExtResource("3_ebw3m")]
+position = Vector2(30, 8)
 note_spawner_offset = 170.0
 
-[node name="E" parent="." unique_id=960188389 instance=ExtResource("2_ifjxv")]
-offset_left = -114.0
-offset_top = 10.0
-offset_right = -98.0
-offset_bottom = 26.0
+[node name="G3" parent="." unique_id=960188389 instance=ExtResource("2_ifjxv")]
+offset_left = -109.0
+offset_top = 11.0
+offset_right = -93.0
+offset_bottom = 27.0
 action = "NoteG3"
 pitch_scale = 0.75
 
-[node name="BattleNotes" parent="E" unique_id=1276169955 instance=ExtResource("3_ebw3m")]
-position = Vector2(50, 9)
+[node name="BattleNotes" parent="G3" unique_id=1276169955 instance=ExtResource("3_ebw3m")]
+position = Vector2(45, 8)
 note_spawner_offset = 170.0
 
-[node name="R" parent="." unique_id=1098320372 instance=ExtResource("2_ifjxv")]
-offset_left = -100.0
+[node name="A4" parent="." unique_id=1098320372 instance=ExtResource("2_ifjxv")]
+offset_left = -96.0
 offset_top = 1.0
-offset_right = -84.0
+offset_right = -80.0
 offset_bottom = 17.0
 action = "NoteA4"
 pitch_scale = 0.85
 
-[node name="BattleNotes" parent="R" unique_id=478393785 instance=ExtResource("3_ebw3m")]
-position = Vector2(36, 8)
+[node name="BattleNotes" parent="A4" unique_id=478393785 instance=ExtResource("3_ebw3m")]
+position = Vector2(32, 8)
 note_spawner_offset = 170.0
 
-[node name="T" parent="." unique_id=250324322 instance=ExtResource("2_ifjxv")]
-offset_left = -115.0
-offset_top = -9.0
-offset_right = -99.0
-offset_bottom = 7.0
+[node name="B4" parent="." unique_id=250324322 instance=ExtResource("2_ifjxv")]
+offset_left = -111.0
+offset_top = -10.0
+offset_right = -95.0
+offset_bottom = 6.0
 action = "NoteB4"
 pitch_scale = 0.95
 
-[node name="BattleNotes" parent="T" unique_id=1664678033 instance=ExtResource("3_ebw3m")]
-position = Vector2(51, 8)
+[node name="BattleNotes" parent="B4" unique_id=1664678033 instance=ExtResource("3_ebw3m")]
+position = Vector2(47, 9)
 note_spawner_offset = 170.0
 
-[node name="Y" parent="." unique_id=523417217 instance=ExtResource("2_ifjxv")]
-offset_left = -100.0
+[node name="C4" parent="." unique_id=523417217 instance=ExtResource("2_ifjxv")]
+offset_left = -98.0
 offset_top = -20.0
-offset_right = -84.0
+offset_right = -82.0
 offset_bottom = -4.0
 action = "NoteC4"
 
-[node name="BattleNotes" parent="Y" unique_id=1297498376 instance=ExtResource("3_ebw3m")]
-position = Vector2(36, 8)
+[node name="BattleNotes" parent="C4" unique_id=1297498376 instance=ExtResource("3_ebw3m")]
+position = Vector2(34, 8)
 note_spawner_offset = 170.0
 
-[node name="U" parent="." unique_id=1987002057 instance=ExtResource("2_ifjxv")]
-offset_left = -115.0
-offset_top = -30.0
-offset_right = -99.0
-offset_bottom = -14.0
+[node name="D4" parent="." unique_id=1987002057 instance=ExtResource("2_ifjxv")]
+offset_left = -111.0
+offset_top = -31.0
+offset_right = -95.0
+offset_bottom = -15.0
 action = "NoteD4"
 pitch_scale = 1.13
 
-[node name="BattleNotes" parent="U" unique_id=816111971 instance=ExtResource("3_ebw3m")]
-position = Vector2(51, 8)
+[node name="BattleNotes" parent="D4" unique_id=816111971 instance=ExtResource("3_ebw3m")]
+position = Vector2(47, 9)
 note_spawner_offset = 170.0
 
-[node name="I" parent="." unique_id=1219133303 instance=ExtResource("2_ifjxv")]
-offset_left = -101.0
-offset_top = -41.0
-offset_right = -85.0
-offset_bottom = -25.0
+[node name="E4" parent="." unique_id=1219133303 instance=ExtResource("2_ifjxv")]
+offset_left = -96.0
+offset_top = -40.0
+offset_right = -80.0
+offset_bottom = -24.0
 action = "NoteE4"
 pitch_scale = 1.27
 
-[node name="BattleNotes" parent="I" unique_id=1008097603 instance=ExtResource("3_ebw3m")]
-position = Vector2(37, 7)
+[node name="BattleNotes" parent="E4" unique_id=1008097603 instance=ExtResource("3_ebw3m")]
+position = Vector2(32, 7)
 note_spawner_offset = 170.0
 
-[node name="O" parent="." unique_id=1703149075 instance=ExtResource("2_ifjxv")]
-offset_left = -115.0
-offset_top = -52.0
-offset_right = -99.0
-offset_bottom = -36.0
+[node name="F4" parent="." unique_id=1703149075 instance=ExtResource("2_ifjxv")]
+offset_left = -109.0
+offset_top = -51.0
+offset_right = -93.0
+offset_bottom = -35.0
 action = "NoteF4"
 pitch_scale = 1.34
 
-[node name="BattleNotes" parent="O" unique_id=1005315818 instance=ExtResource("3_ebw3m")]
-position = Vector2(51, 9)
+[node name="BattleNotes" parent="F4" unique_id=1005315818 instance=ExtResource("3_ebw3m")]
+position = Vector2(45, 8)
 note_spawner_offset = 170.0

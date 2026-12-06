@@ -23,7 +23,6 @@ var selected_attack
 var action_station
 var action_buttons
 var note_select
-var note_select_receiver
 
 
 func change_state(s):
@@ -50,7 +49,7 @@ func change_state(s):
 			action_buttons[3].text = "SLIDE"
 			action_buttons[4].text = "Back"
 		State.NOTE_SELECT:
-			note_select_receiver.map(func(receiver): receiver.enable())
+			note_select.enable()
 			note_select.show()
 			action_buttons[0].hide()
 			action_buttons[1].hide()
@@ -58,7 +57,8 @@ func change_state(s):
 			action_buttons[3].hide()
 			action_buttons[4].hide()
 		State.PLAYER_ATTACKING:
-			note_select_receiver.map(func(receiver): receiver.disable())
+			note_select.disable()
+			note_select.hide()
 		State.ENEMY_ATTACKING:
 			pass
 
@@ -67,7 +67,6 @@ func _ready() -> void:
 	action_station = get_node("AttackStation/ActionStation")
 	action_buttons = action_station.get_children()
 	note_select = get_node("AttackStation/NoteSelect")
-	note_select_receiver = note_select.get_children()
 	
 	change_state(State.SELECT_ACTION)
 
@@ -78,18 +77,6 @@ func _process(delta: float) -> void:
 		get_node("Bar").increase_level()
 	if (Input.is_action_just_pressed("ui_down")):
 		get_node("Bar").decrease_level()
-	
-	match state:
-		State.SELECT_ACTION:
-			pass
-		State.SELECT_ATTACK:
-			pass
-		State.NOTE_SELECT:
-			pass
-		State.PLAYER_ATTACKING:
-			pass
-		State.ENEMY_ATTACKING:
-			pass
 
 
 func _on_bar_eleven() -> void:
@@ -111,6 +98,7 @@ func _on_battle_action_button_1_pressed() -> void:
 		State.SELECT_ATTACK:
 			selected_attack = Attack.FINGERS
 			change_state(State.NOTE_SELECT)
+			note_select.run_fingers()
 		State.NOTE_SELECT:
 			pass
 		State.PLAYER_ATTACKING:
@@ -176,3 +164,8 @@ func _on_battle_action_button_5_pressed() -> void:
 			pass
 		State.ENEMY_ATTACKING:
 			pass
+
+
+func _on_note_select_finish(success: float) -> void:
+	change_state(State.PLAYER_ATTACKING)
+	print("note hit success rate:", success)

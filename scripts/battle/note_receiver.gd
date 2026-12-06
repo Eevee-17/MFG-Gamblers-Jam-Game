@@ -8,10 +8,18 @@ var key_highlight
 var sample_player
 var enabled = false
 
+var note_in_range = {
+	"note": null,
+	"played": false,
+}
+
+var note_select
+
 
 func _ready() -> void:
 	key_highlight = get_node("KeyHighlight")
 	sample_player = get_node("SamplePlayer")
+	note_select = get_parent()
 
 	sample_player.pitch_scale = pitch_scale
 	disable()
@@ -22,15 +30,33 @@ func _process(delta: float) -> void:
 		key_highlight.show()
 		if (enabled):
 			sample_player.playing = true
-			get_node("BattleNotes").spawn_note() # TODO: remove. (testing)
+			if (note_in_range["note"] != null and note_in_range["played"] == false):
+				note_in_range["played"] = true
+				note_select.successful_note()
+				#print("hit note yay")
+				note_in_range["note"].queue_free()
+			else:
+				note_select.failed_note()
+				#print("missed note :(")
 	if (Input.is_action_just_released(action)):
 		key_highlight.hide()
 		sample_player.playing = false
 
+
 func enable():
 	enabled = true
+
 
 func disable():
 	enabled = false
 	key_highlight.hide()
 	sample_player.playing = false
+
+
+func note_entering_range(note):
+	note_in_range["note"] = note
+	note_in_range["played"] = false
+
+func note_exiting_range(note):
+	note_in_range["note"] = null
+	note_in_range["played"] = false

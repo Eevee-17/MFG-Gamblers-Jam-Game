@@ -12,10 +12,6 @@ func _ready() -> void:
 	note_script = load("res://scripts/battle/battle_note.gd")
 
 
-func _process(delta: float) -> void:
-	pass
-
-
 func spawn_note():
 	var note_node = Sprite2D.new()
 	note_node.position.x = note_spawner_offset
