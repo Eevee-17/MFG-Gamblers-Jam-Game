@@ -3,7 +3,7 @@ extends Sprite2D
 
 var MOVEMENT_SPEED = 60.0
 var MOVE_PAST_IF_NOT_HIT = 20.0
-var MARGIN_FOR_HIT_ERROR = 8.0
+var MARGIN_FOR_HIT_ERROR = 10.0
 
 var receiver
 var in_range = false

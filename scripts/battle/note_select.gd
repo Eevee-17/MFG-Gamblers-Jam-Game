@@ -1,11 +1,17 @@
 extends Sprite2D
 
-signal finish(success: float)
+signal finish(attack_damage: float)
 
-var TIME_BETWEEN_NOTES = 1.5
-var FINGER_NOTES = "F3 G3 B4 A4 G3 F3 E3"
+var TIME_BETWEEN_NOTES = 0.8
+var ATTACK_NOTES = {
+	"fingers": "E3 B4 E3 B4 G3", #"F3 G3 B4 A4 G3 F3 E3",
+}
+var ATTACK_NOTE_DAMAGE_RANGES = {
+	"fingers": [7, 12],
+}
 
-var note_success_tracker = 0.0
+var current_running = null
+var attack_damage = 0.0
 
 
 func enable():
@@ -17,9 +23,10 @@ func disable():
 
 
 func run_fingers():
-	note_success_tracker = 0.0
+	current_running = "fingers"
+	attack_damage = 0.0
 	
-	var notes = FINGER_NOTES.split(" ")
+	var notes = ATTACK_NOTES.get(current_running).split(" ")
 	
 	for note in notes:
 		await get_tree().create_timer(TIME_BETWEEN_NOTES).timeout
@@ -30,12 +37,18 @@ func run_fingers():
 		await get_tree().create_timer(0.2).timeout
 	
 	await get_tree().create_timer(0.5).timeout
-	finish.emit(note_success_tracker / len(notes))
+	finish.emit(attack_damage) # raw success
+	#finish.emit(note_success_tracker / len(notes)) # percentage of success
+	current_running = null
 
 
 func successful_note():
-	note_success_tracker += 1.0
+	if (current_running):
+		attack_damage += randf_range(ATTACK_NOTE_DAMAGE_RANGES.get(current_running)[0],
+										ATTACK_NOTE_DAMAGE_RANGES.get(current_running)[1])
 
 
 func failed_note():
-	note_success_tracker -= 0.5
+	if (current_running):
+		attack_damage -= 0.4 * randf_range(ATTACK_NOTE_DAMAGE_RANGES.get(current_running)[0],
+											ATTACK_NOTE_DAMAGE_RANGES.get(current_running)[1])
