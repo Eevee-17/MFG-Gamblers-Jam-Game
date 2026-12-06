@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://coo40pvoay0pd"]
+
+[ext_resource type="Texture2D" uid="uid://olelust0paw4" path="res://assets/characters/PA-player.png" id="1_d7rp0"]
+[ext_resource type="Texture2D" uid="uid://cf0glv3mrqgmw" path="res://assets/characters/PA-guitar.png" id="2_omjo4"]
+
+[node name="BattlePlayer" type="Sprite2D" unique_id=277668497]
+texture = ExtResource("1_d7rp0")
+
+[node name="PaGuitar" type="Sprite2D" parent="." unique_id=987636549]
+position = Vector2(-140, 28.000006)
+rotation = -0.23387411
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_omjo4")

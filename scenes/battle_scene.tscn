@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cg2wce7r4hcpr"]
+
+[ext_resource type="Script" uid="uid://dpbsetljgc73e" path="res://scripts/battle_scene.gd" id="1_8qdv8"]
+[ext_resource type="PackedScene" uid="uid://coo40pvoay0pd" path="res://scenes/battle_player.tscn" id="1_kinr6"]
+[ext_resource type="Texture2D" uid="uid://caf2bidsm5kki" path="res://assets/CA-background_1.png" id="2_pxwbd"]
+[ext_resource type="PackedScene" uid="uid://dkbuisn26hfqo" path="res://scenes/battle_enemy.tscn" id="2_rca61"]
+[ext_resource type="PackedScene" uid="uid://bvlokhye8kbfb" path="res://scenes/bar.tscn" id="3_rca61"]
+
+[node name="BattleScene" type="Node2D" unique_id=1320447679]
+script = ExtResource("1_8qdv8")
+
+[node name="CaBackground1" type="Sprite2D" parent="." unique_id=1037751441]
+position = Vector2(960, 540)
+texture = ExtResource("2_pxwbd")
+
+[node name="BattlePlayer" parent="." unique_id=277668497 instance=ExtResource("1_kinr6")]
+position = Vector2(785, 703)
+
+[node name="BattleEnemy" parent="." unique_id=580887105 instance=ExtResource("2_rca61")]
+position = Vector2(1369, 447)
+
+[node name="Bar" parent="." unique_id=2090809494 instance=ExtResource("3_rca61")]
+position = Vector2(213, 580)

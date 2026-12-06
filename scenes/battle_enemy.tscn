@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dkbuisn26hfqo"]
+
+[ext_resource type="Texture2D" uid="uid://dtwnvimdvj0h4" path="res://assets/characters/PA-enemy.png" id="1_fjj4u"]
+
+[node name="BattleEnemy" type="Sprite2D" unique_id=580887105]
+texture = ExtResource("1_fjj4u")
