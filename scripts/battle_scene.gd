@@ -4,6 +4,7 @@ extends Node2D
 enum State {
 	SELECT_ACTION,
 	SELECT_ATTACK,
+	NOTE_SELECT,
 	PLAYER_ATTACKING,
 	ENEMY_ATTACKING,
 }
@@ -14,6 +15,8 @@ var ELEVEN_FLASH_LENGTH = 0.5
 var state
 var action_station
 var action_buttons
+var note_select
+var note_select_highlights
 
 
 func change_state(s):
@@ -21,6 +24,13 @@ func change_state(s):
 	
 	match state:
 		State.SELECT_ACTION:
+			note_select.hide()
+			
+			action_buttons[0].show()
+			action_buttons[1].show()
+			action_buttons[2].show()
+			action_buttons[3].show()
+			action_buttons[4].show()
 			action_buttons[0].text = "Attack"
 			action_buttons[1].text = ""
 			action_buttons[2].text = "Item"
@@ -32,8 +42,20 @@ func change_state(s):
 			action_buttons[2].text = "VIBRATO"
 			action_buttons[3].text = "SLIDE"
 			action_buttons[4].text = "Back"
+		State.NOTE_SELECT:
+			note_select_highlights.map(func(highlight):
+				highlight.hide()
+				highlight.enable()
+			)
+			note_select.show()
+			action_buttons[0].hide()
+			action_buttons[1].hide()
+			action_buttons[2].hide()
+			action_buttons[3].hide()
+			action_buttons[4].hide()
 		State.PLAYER_ATTACKING:
-			pass
+			note_select_highlights.map(func(highlight): highlight.disable())
+			note_select.hide()
 		State.ENEMY_ATTACKING:
 			pass
 
@@ -42,6 +64,8 @@ func change_state(s):
 func _ready() -> void:
 	action_station = get_node("AttackStation/ActionStation")
 	action_buttons = action_station.get_children()
+	note_select = get_node("AttackStation/PaNoteSelect")
+	note_select_highlights = note_select.get_children()
 	
 	change_state(State.SELECT_ACTION)
 
@@ -53,6 +77,18 @@ func _process(delta: float) -> void:
 		get_node("Bar").increase_level()
 	if (Input.is_action_just_pressed("ui_down")):
 		get_node("Bar").decrease_level()
+	
+	match state:
+		State.SELECT_ACTION:
+			pass
+		State.SELECT_ATTACK:
+			pass
+		State.NOTE_SELECT:
+			pass
+		State.PLAYER_ATTACKING:
+			pass
+		State.ENEMY_ATTACKING:
+			pass
 
 
 func _on_bar_eleven() -> void:
@@ -72,6 +108,8 @@ func _on_battle_action_button_1_pressed() -> void:
 		State.SELECT_ACTION:
 			change_state(State.SELECT_ATTACK)
 		State.SELECT_ATTACK:
+			change_state(State.NOTE_SELECT)
+		State.NOTE_SELECT:
 			pass
 		State.PLAYER_ATTACKING:
 			pass
@@ -85,6 +123,8 @@ func _on_battle_action_button_2_pressed() -> void:
 			pass
 		State.SELECT_ATTACK:
 			pass
+		State.NOTE_SELECT:
+			pass
 		State.PLAYER_ATTACKING:
 			pass
 		State.ENEMY_ATTACKING:
@@ -96,6 +136,8 @@ func _on_battle_action_button_3_pressed() -> void:
 		State.SELECT_ACTION:
 			pass
 		State.SELECT_ATTACK:
+			pass
+		State.NOTE_SELECT:
 			pass
 		State.PLAYER_ATTACKING:
 			pass
@@ -109,6 +151,8 @@ func _on_battle_action_button_4_pressed() -> void:
 			pass
 		State.SELECT_ATTACK:
 			pass
+		State.NOTE_SELECT:
+			pass
 		State.PLAYER_ATTACKING:
 			pass
 		State.ENEMY_ATTACKING:
@@ -121,6 +165,8 @@ func _on_battle_action_button_5_pressed() -> void:
 			pass
 		State.SELECT_ATTACK:
 			change_state(State.SELECT_ACTION)
+		State.NOTE_SELECT:
+			pass
 		State.PLAYER_ATTACKING:
 			pass
 		State.ENEMY_ATTACKING:

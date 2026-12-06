@@ -6,7 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://dkbuisn26hfqo" path="res://scenes/battle_enemy.tscn" id="2_rca61"]
 [ext_resource type="PackedScene" uid="uid://bvlokhye8kbfb" path="res://scenes/bar.tscn" id="3_rca61"]
 [ext_resource type="Texture2D" uid="uid://dtu62mmvvtxev" path="res://assets/ui/attack/PA-note_select.png" id="6_svpld"]
+[ext_resource type="PackedScene" uid="uid://4hdmv85fp5qu" path="res://scenes/note_receiver.tscn" id="7_3oc74"]
 [ext_resource type="PackedScene" uid="uid://di4nafv7j0c1y" path="res://scenes/battle_action_button.tscn" id="7_svpld"]
+[ext_resource type="AudioStream" uid="uid://4uq6giate3cb" path="res://sounds/samples/OVDRV60A.WAV" id="8_rum4d"]
 
 [node name="BattleScene" type="Node2D" unique_id=1320447679]
 script = ExtResource("1_8qdv8")
@@ -35,6 +37,77 @@ offset_bottom = 40.0
 [node name="PaNoteSelect" type="Sprite2D" parent="AttackStation" unique_id=870116765]
 position = Vector2(768, 921)
 texture = ExtResource("6_svpld")
+
+[node name="Q" parent="AttackStation/PaNoteSelect" unique_id=852449092 instance=ExtResource("7_3oc74")]
+offset_left = -110.0
+offset_top = 32.0
+offset_right = -94.0
+offset_bottom = 48.0
+action = "NoteE3"
+pitch_scale = 0.63
+
+[node name="W" parent="AttackStation/PaNoteSelect" unique_id=350446127 instance=ExtResource("7_3oc74")]
+offset_left = -99.0
+offset_top = 20.0
+offset_right = -83.0
+offset_bottom = 36.0
+action = "NoteF3"
+pitch_scale = 0.67
+
+[node name="E" parent="AttackStation/PaNoteSelect" unique_id=1230614755 instance=ExtResource("7_3oc74")]
+offset_left = -114.0
+offset_top = 10.0
+offset_right = -98.0
+offset_bottom = 26.0
+action = "NoteG3"
+pitch_scale = 0.75
+
+[node name="R" parent="AttackStation/PaNoteSelect" unique_id=2126262515 instance=ExtResource("7_3oc74")]
+offset_left = -100.0
+offset_top = 1.0
+offset_right = -84.0
+offset_bottom = 17.0
+action = "NoteA4"
+pitch_scale = 0.85
+
+[node name="T" parent="AttackStation/PaNoteSelect" unique_id=1045842476 instance=ExtResource("7_3oc74")]
+offset_left = -115.0
+offset_top = -9.0
+offset_right = -99.0
+offset_bottom = 7.0
+action = "NoteB4"
+pitch_scale = 0.95
+
+[node name="Y" parent="AttackStation/PaNoteSelect" unique_id=1721918671 instance=ExtResource("7_3oc74")]
+offset_left = -100.0
+offset_top = -20.0
+offset_right = -84.0
+offset_bottom = -4.0
+action = "NoteC4"
+
+[node name="U" parent="AttackStation/PaNoteSelect" unique_id=2141038197 instance=ExtResource("7_3oc74")]
+offset_left = -115.0
+offset_top = -30.0
+offset_right = -99.0
+offset_bottom = -14.0
+action = "NoteD4"
+pitch_scale = 1.13
+
+[node name="I" parent="AttackStation/PaNoteSelect" unique_id=2076263927 instance=ExtResource("7_3oc74")]
+offset_left = -101.0
+offset_top = -41.0
+offset_right = -85.0
+offset_bottom = -25.0
+action = "NoteE4"
+pitch_scale = 1.27
+
+[node name="O" parent="AttackStation/PaNoteSelect" unique_id=2008958921 instance=ExtResource("7_3oc74")]
+offset_left = -115.0
+offset_top = -52.0
+offset_right = -99.0
+offset_bottom = -36.0
+action = "NoteF4"
+pitch_scale = 1.34
 
 [node name="ActionStation" type="Control" parent="AttackStation" unique_id=712884148]
 anchors_preset = 0
@@ -77,6 +150,9 @@ offset_left = -47.0
 offset_top = 465.0
 offset_right = 58.0
 offset_bottom = 530.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=107085311]
+stream = ExtResource("8_rum4d")
 
 [connection signal="eleven" from="Bar" to="." method="_on_bar_eleven"]
 [connection signal="pressed" from="AttackStation/ActionStation/BattleActionButton1" to="." method="_on_battle_action_button_1_pressed"]
