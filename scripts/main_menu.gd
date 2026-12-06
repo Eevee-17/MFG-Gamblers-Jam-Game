@@ -14,7 +14,7 @@ func _on_battle_scene_button_pressed() -> void:
 
 
 func _on_overworld_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/overworld.tscn")
+	get_tree().change_scene_to_file("res://scenes/overworld/overworld.tscn")
 
 
 func _on_quit_button_pressed() -> void:
