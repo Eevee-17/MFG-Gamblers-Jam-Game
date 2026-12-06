@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtwnvimdvj0h4"
-path="res://.godot/imported/PA-enemy.png-8036c898b8d8631c36ae417ba92bdbc7.ctex"
+uid="uid://bghosypk8m0yj"
+path="res://.godot/imported/PA-note.png-b1c26f9350800939a5ac5f2e47eb6f43.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/PA-enemy.png"
-dest_files=["res://.godot/imported/PA-enemy.png-8036c898b8d8631c36ae417ba92bdbc7.ctex"]
+source_file="res://assets/ui/attack/PA-note.png"
+dest_files=["res://.godot/imported/PA-note.png-b1c26f9350800939a5ac5f2e47eb6f43.ctex"]
 
 [params]
 

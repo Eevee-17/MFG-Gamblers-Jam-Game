@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cf0glv3mrqgmw"
-path="res://.godot/imported/PA-guitar.png-40edca1782f6b036b95e3be52b928c78.ctex"
+uid="uid://b60sqc4cblxau"
+path="res://.godot/imported/CA-wave.png-a5b75fd8872ee80727a9897ada07eeb8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/PA-guitar.png"
-dest_files=["res://.godot/imported/PA-guitar.png-40edca1782f6b036b95e3be52b928c78.ctex"]
+source_file="res://assets/characters/enemies/CA-wave.png"
+dest_files=["res://.godot/imported/CA-wave.png-a5b75fd8872ee80727a9897ada07eeb8.ctex"]
 
 [params]
 

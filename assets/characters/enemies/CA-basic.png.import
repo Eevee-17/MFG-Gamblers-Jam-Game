@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://olelust0paw4"
-path="res://.godot/imported/PA-player.png-14913acf5c0c44b67039783d1c8b06ba.ctex"
+uid="uid://pbab6owt71ad"
+path="res://.godot/imported/CA-basic.png-e6284ce822bd03ff581762016b4acb8d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/PA-player.png"
-dest_files=["res://.godot/imported/PA-player.png-14913acf5c0c44b67039783d1c8b06ba.ctex"]
+source_file="res://assets/characters/enemies/CA-basic.png"
+dest_files=["res://.godot/imported/CA-basic.png-e6284ce822bd03ff581762016b4acb8d.ctex"]
 
 [params]
 
