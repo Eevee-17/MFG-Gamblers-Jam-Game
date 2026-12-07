@@ -166,6 +166,6 @@ func _on_battle_action_button_5_pressed() -> void:
 			pass
 
 
-func _on_note_select_finish(success: float) -> void:
+func _on_note_select_finish(attack_damage: float, success: float) -> void:
 	change_state(State.PLAYER_ATTACKING)
-	print("attack damage: ", success)
+	print("attack damage: ", attack_damage, "; success: ", success)
