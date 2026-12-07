@@ -15,6 +15,7 @@ func _process(delta: float) -> void:
 
 
 func increase_level(increase_amount):
+	var prev_level = self.frame
 	if (self.frame < 11):
 		get_child(self.frame).hide()
 		if (self.frame + increase_amount >= 11):
@@ -25,7 +26,7 @@ func increase_level(increase_amount):
 		else:
 			self.frame += increase_amount
 		get_child(self.frame).show()
-	if (self.frame == 11):
+	if (prev_level != 11 and self.frame == 11):
 		eleven.emit()
 		self.material.set_shader_parameter("x_amplitude", 2.0)
 
