@@ -124,6 +124,18 @@ func damage_done_to_enemy(enemy):
 		bar.increase_level(1)
 	
 	enemies = enemy_handler.get_enemies_list()
+	if (state != State.CRANK_IT_ATTACK):
+		if (len(enemies) == 0):
+			change_state(State.PLAYER_FINISHING_BATTLE)
+			print("all enemies killed")
+			finish_battle = true
+			player.get_node("HealthBar").hide()
+		change_state(State.ENEMY_ATTACKING)
+		enemy_handler.enemy_attack()
+
+
+func damage_done_to_enemies(enemy_list):
+	enemies = enemy_handler.get_enemies_list()
 	if (len(enemies) == 0):
 		change_state(State.PLAYER_FINISHING_BATTLE)
 		print("all enemies killed")
@@ -253,6 +265,10 @@ func _on_battle_action_button_5_pressed() -> void:
 func _on_crank_it_button_pressed() -> void:
 	selected_attack = Attack.CRANK_IT
 	change_state(State.CRANK_IT_ATTACK)
+	bar.set_level(0)
+	
+	var attack_damage = 300 # TODO: "You have 10 seconds to spam as many keys as you can. The more keys you press, the more damage you do!" (though max at 300)
+	enemy_handler.damage_all(attack_damage)
 
 
 func _on_note_select_finish(attack_damage: float, success: float) -> void:

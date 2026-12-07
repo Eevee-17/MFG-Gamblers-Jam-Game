@@ -163,6 +163,9 @@ icon_pressed = ExtResource("11_puhd7")
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=107085311]
 stream = ExtResource("8_rum4d")
 
+[connection signal="done_with_damage_or_death" from="Enemies/Enemy1RunPath/PathFollow2D/BattleEnemy" to="Enemies" method="_on_battle_enemy_1_done_with_damage_or_death"]
+[connection signal="done_with_damage_or_death" from="Enemies/Enemy2RunPath/PathFollow2D/BattleEnemy" to="Enemies" method="_on_battle_enemy_2_done_with_damage_or_death"]
+[connection signal="done_with_damage_or_death" from="Enemies/Enemy3RunPath/PathFollow2D/BattleEnemy" to="Enemies" method="_on_battle_enemy_3_done_with_damage_or_death"]
 [connection signal="eleven" from="Bar" to="." method="_on_bar_eleven"]
 [connection signal="finish" from="AttackStation/NoteSelect" to="." method="_on_note_select_finish"]
 [connection signal="pressed" from="AttackStation/ActionStation/BattleActionButton1" to="." method="_on_battle_action_button_1_pressed"]

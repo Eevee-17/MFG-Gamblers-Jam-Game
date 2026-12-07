@@ -5,6 +5,7 @@ var enemies
 var battle_scene
 var attacking = false
 var initial_enemy_count
+var enemies_responded_as_done = [false, false, false]
 
 
 func _ready() -> void:
@@ -43,5 +44,36 @@ func enemy_attack():
 		await battle_scene.attack_player(enemy.attack()["amount"])
 
 
+func damage_all(attack_damage):
+	enemies_responded_as_done = [false, false, false]
+	enemies = get_enemies_list()
+	
+	for enemy in enemies:
+		enemy.damage(attack_damage)
+	
+	while (true):
+		await get_tree().create_timer(0.1).timeout
+		var enemies_responded = 0
+		for enemy_response in enemies_responded_as_done:
+			if (enemy_response):
+				enemies_responded += 1
+		if (enemies_responded == len(enemies)):
+			break
+	
+	battle_scene.damage_done_to_enemies(enemies) # TODO: make sure this only gets called after all enemies would have died or been damaged
+
+
 func is_attacking():
 	return attacking
+
+
+func _on_battle_enemy_1_done_with_damage_or_death() -> void:
+	enemies_responded_as_done[0] = true
+
+
+func _on_battle_enemy_2_done_with_damage_or_death() -> void:
+	enemies_responded_as_done[1] = true
+
+
+func _on_battle_enemy_3_done_with_damage_or_death() -> void:
+	enemies_responded_as_done[2] = true

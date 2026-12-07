@@ -1,6 +1,9 @@
 extends AnimatedSprite2D
 
 
+signal done_with_damage_or_death
+
+
 enum AttackType {
 	ATTACK = 0,
 	INCREASE_SELF_STAT = 1,
@@ -61,6 +64,7 @@ func _process(delta: float) -> void:
 		if (path_progress >= 1.0):
 			enemy_handler.remove_child(run_path_follower.get_parent())
 			battle_scene.damage_done_to_enemy(self)
+			done_with_damage_or_death.emit()
 			queue_free()
 		else:
 			run_path_follower.progress_ratio = path_progress
@@ -76,6 +80,7 @@ func damage(attack_damage):
 		die()
 	else:
 		battle_scene.damage_done_to_enemy(self)
+		done_with_damage_or_death.emit()
 
 
 func die():
