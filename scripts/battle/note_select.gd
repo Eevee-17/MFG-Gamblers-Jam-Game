@@ -5,15 +5,15 @@ signal finish(attack_damage: float, success: float)
 var FAIL_MULTIPLIER = 0.4
 
 var TIME_BETWEEN_NOTES = {
-	"fingers": 0.8,
+	"pluck": 0.8,
 	"power_chord": 1.3,
 }
 var ATTACK_NOTESETS = {
-	"fingers": "E3 B4 E3 B4 G3", # includes letter keys: "F3 G3 B4 A4 G3 F3 E3",
+	"pluck": "E3 B4 E3 B4 G3", # includes letter keys: "F3 G3 B4 A4 G3 F3 E3",
 	"power_chord": "E3-G3-B4 G3-B4-F4 G3-B4-D4", # includes letter keys: "F3-A4-D4 E3-G3-B4 F3-G3-C4 E3-G3-C4"
 }
 var ATTACK_NOTE_DAMAGE_RANGES = {
-	"fingers": [7, 12],
+	"pluck": [7, 12],
 	"power_chord": [13, 16],
 }
 
@@ -30,8 +30,8 @@ func disable():
 	get_children().map(func(receiver): receiver.disable())
 
 
-func run_fingers():
-	current_running = "fingers"
+func run_pluck():
+	current_running = "pluck"
 	attack_damage = 0.0
 	track_success = 0.0
 	

@@ -9,7 +9,7 @@ enum State {
 	ENEMY_ATTACKING,
 }
 enum Attack {
-	FINGERS,
+	PLUCK,
 	POWER_CHORD,
 	VIBRATO,
 	SLIDE,
@@ -23,6 +23,8 @@ var selected_attack
 var action_station
 var action_buttons
 var note_select
+var enemies_node
+var enemies
 
 
 func change_state(s):
@@ -37,20 +39,21 @@ func change_state(s):
 			action_buttons[2].show()
 			action_buttons[3].show()
 			action_buttons[4].show()
-			action_buttons[0].text = "Attack"
-			action_buttons[1].text = ""
-			action_buttons[2].text = "Item"
+			action_buttons[0].text = "Attacks"
+			action_buttons[1].text = "Special"
+			action_buttons[2].text = "Crank"
 			action_buttons[3].text = "Defend"
 			action_buttons[4].text = "Quit"
 		State.SELECT_ATTACK:
-			action_buttons[0].text = "FINGERS"
+			action_buttons[0].text = "PLUCK"
 			action_buttons[1].text = "POWER CHORD"
-			action_buttons[2].text = "VIBRATO"
+			action_buttons[2].text = "BEND"
 			action_buttons[3].text = "SLIDE"
 			action_buttons[4].text = "Back"
 		State.NOTE_SELECT:
 			note_select.enable()
 			note_select.show()
+			
 			action_buttons[0].hide()
 			action_buttons[1].hide()
 			action_buttons[2].hide()
@@ -67,6 +70,8 @@ func _ready() -> void:
 	action_station = get_node("AttackStation/ActionStation")
 	action_buttons = action_station.get_children()
 	note_select = get_node("AttackStation/NoteSelect")
+	enemies_node = get_node("Enemies")
+	enemies = enemies_node.get_children()
 	
 	change_state(State.SELECT_ACTION)
 
@@ -77,6 +82,16 @@ func _process(delta: float) -> void:
 		get_node("Bar").increase_level()
 	if (Input.is_action_just_pressed("ui_down")):
 		get_node("Bar").decrease_level()
+
+
+func damage_done_to_enemy(enemy):
+	enemies = enemies_node.get_children()
+	if (len(enemies) == 0):
+		print("all enemies killed")
+		get_tree().quit()
+	change_state(State.ENEMY_ATTACKING)
+	# TODO: enemy attack
+	change_state(State.SELECT_ACTION)
 
 
 func _on_bar_eleven() -> void:
@@ -96,9 +111,9 @@ func _on_battle_action_button_1_pressed() -> void:
 		State.SELECT_ACTION:
 			change_state(State.SELECT_ATTACK)
 		State.SELECT_ATTACK:
-			selected_attack = Attack.FINGERS
+			selected_attack = Attack.PLUCK
 			change_state(State.NOTE_SELECT)
-			note_select.run_fingers()
+			note_select.run_pluck()
 		State.NOTE_SELECT:
 			pass
 		State.PLAYER_ATTACKING:
@@ -170,3 +185,7 @@ func _on_battle_action_button_5_pressed() -> void:
 func _on_note_select_finish(attack_damage: float, success: float) -> void:
 	change_state(State.PLAYER_ATTACKING)
 	print("attack damage: ", attack_damage, "; success: ", success)
+	# TODO: success increases or decreases 11 bar
+	
+	# TODO: animate attack done
+	enemies[0].damage(attack_damage) # TODO: multiple enemy support, but this means that we might need to have the player select an emeny to attack, or just do AOE

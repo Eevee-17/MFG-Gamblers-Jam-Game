@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://by1nq8jemux6d" path="res://assets/characters/enemies/CA-noise.png" id="2_vhncm"]
 [ext_resource type="Texture2D" uid="uid://c6nbx72ysmkoj" path="res://assets/characters/enemies/CA-shutter.png" id="3_rufp8"]
 [ext_resource type="Texture2D" uid="uid://b60sqc4cblxau" path="res://assets/characters/enemies/CA-wave.png" id="4_c8wv8"]
+[ext_resource type="Script" uid="uid://da3talq11k4ux" path="res://scripts/battle/battle_enemy.gd" id="5_gj0hb"]
+[ext_resource type="PackedScene" uid="uid://dwuhvvfpi5wnx" path="res://scenes/battle/health_bar.tscn" id="6_ptkf5"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_h7skt"]
 animations = [{
@@ -28,3 +30,7 @@ animations = [{
 [node name="BattleEnemy" type="AnimatedSprite2D" unique_id=1167809214]
 sprite_frames = SubResource("SpriteFrames_h7skt")
 animation = &"enemy_types"
+script = ExtResource("5_gj0hb")
+
+[node name="HealthBar" parent="." unique_id=1470122529 instance=ExtResource("6_ptkf5")]
+position = Vector2(-187, -184)

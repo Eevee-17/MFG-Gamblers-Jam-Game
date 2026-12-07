@@ -19,7 +19,9 @@ texture = ExtResource("2_pxwbd")
 [node name="BattlePlayer" parent="." unique_id=277668497 instance=ExtResource("1_kinr6")]
 position = Vector2(785, 622)
 
-[node name="BattleEnemy" parent="." unique_id=580887105 instance=ExtResource("2_rca61")]
+[node name="Enemies" type="Node2D" parent="." unique_id=757340980]
+
+[node name="BattleEnemy" parent="Enemies" unique_id=580887105 instance=ExtResource("2_rca61")]
 position = Vector2(1567, 412)
 
 [node name="Bar" parent="." unique_id=2090809494 instance=ExtResource("3_rca61")]
