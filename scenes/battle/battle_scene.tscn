@@ -8,11 +8,11 @@
 [ext_resource type="Script" uid="uid://wcmmagdcayxu" path="res://scripts/battle/enemy_handler.gd" id="4_ww1p6"]
 [ext_resource type="PackedScene" uid="uid://bwecdrwlojujx" path="res://scenes/battle/note_select.tscn" id="6_rum4d"]
 [ext_resource type="PackedScene" uid="uid://di4nafv7j0c1y" path="res://scenes/battle/battle_action_button.tscn" id="7_svpld"]
-[ext_resource type="AudioStream" uid="uid://4uq6giate3cb" path="res://sounds/samples/OVDRV60A.wav" id="8_rum4d"]
 [ext_resource type="Texture2D" uid="uid://doxysbmu6y6m1" path="res://assets/ui/attack/PA-crank_it_attack.png" id="9_7hnyd"]
 [ext_resource type="Shader" uid="uid://dx5ll6wedp0xy" path="res://shaders/shake.gdshader" id="9_puhd7"]
 [ext_resource type="Script" uid="uid://daof4jgk5ex67" path="res://scripts/battle/crank_it_button.gd" id="10_3511k"]
 [ext_resource type="Texture2D" uid="uid://gbrof6mvf217" path="res://assets/ui/attack/PA-crank_it_attack-pressed.png" id="11_puhd7"]
+[ext_resource type="AudioStream" uid="uid://6ff5utj570e" path="res://sounds/music/mus_battle_1.ogg" id="13_puhd7"]
 
 [sub_resource type="Curve2D" id="Curve2D_7hnyd"]
 _data = {
@@ -160,8 +160,9 @@ script = ExtResource("10_3511k")
 icon_unpressed = ExtResource("9_7hnyd")
 icon_pressed = ExtResource("11_puhd7")
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=107085311]
-stream = ExtResource("8_rum4d")
+[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=269252529]
+stream = ExtResource("13_puhd7")
+volume_db = 7.0
 
 [connection signal="done_with_damage_or_death" from="Enemies/Enemy1RunPath/PathFollow2D/BattleEnemy" to="Enemies" method="_on_battle_enemy_1_done_with_damage_or_death"]
 [connection signal="done_with_damage_or_death" from="Enemies/Enemy2RunPath/PathFollow2D/BattleEnemy" to="Enemies" method="_on_battle_enemy_2_done_with_damage_or_death"]

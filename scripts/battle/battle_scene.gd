@@ -34,6 +34,7 @@ var player
 var player_path_follower
 var bar
 var crank_it_button
+var music
 
 
 func change_state(s):
@@ -100,6 +101,8 @@ func _ready() -> void:
 	player_path_follower = player.get_parent()
 	bar = get_node("Bar")
 	crank_it_button = get_node("AttackStation/ActionStation/CrankItButton")
+	music = get_node("Music")
+	music.playing = true
 	
 	change_state(State.SELECT_ACTION)
 
@@ -268,6 +271,7 @@ func _on_crank_it_button_pressed() -> void:
 	bar.set_level(0)
 	
 	var attack_damage = 300 # TODO: "You have 10 seconds to spam as many keys as you can. The more keys you press, the more damage you do!" (though max at 300)
+	#var attack_damage = 0
 	enemy_handler.damage_all(attack_damage)
 
 
