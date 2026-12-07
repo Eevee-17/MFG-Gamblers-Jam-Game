@@ -23,16 +23,16 @@ text = "Enter Battle Scene"
 
 [node name="OverworldButton" type="Button" parent="CanvasLayer/Control" unique_id=1484927954]
 layout_mode = 0
-offset_top = 34.0
+offset_top = 42.0
 offset_right = 150.0
-offset_bottom = 65.0
+offset_bottom = 80.0
 text = "Enter Overworld"
 
 [node name="QuitButton" type="Button" parent="CanvasLayer/Control" unique_id=662174903]
 layout_mode = 0
-offset_top = 68.0
+offset_top = 85.0
 offset_right = 150.0
-offset_bottom = 99.0
+offset_bottom = 123.0
 text = "Quit Game"
 
 [connection signal="pressed" from="CanvasLayer/Control/BattleSceneButton" to="." method="_on_battle_scene_button_pressed"]
