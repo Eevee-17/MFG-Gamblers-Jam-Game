@@ -17,14 +17,20 @@ script = ExtResource("1_8qdv8")
 position = Vector2(960, 540)
 texture = ExtResource("2_pxwbd")
 
-[node name="BattlePlayer" parent="." unique_id=277668497 instance=ExtResource("1_kinr6")]
-position = Vector2(785, 622)
-
 [node name="Enemies" type="Node2D" parent="." unique_id=757340980]
 script = ExtResource("4_ww1p6")
 
 [node name="BattleEnemy" parent="Enemies" unique_id=580887105 instance=ExtResource("2_rca61")]
 position = Vector2(1567, 412)
+
+[node name="BattleEnemy2" parent="Enemies" unique_id=1167809214 instance=ExtResource("2_rca61")]
+position = Vector2(1713, 717)
+
+[node name="BattleEnemy3" parent="Enemies" unique_id=877113449 instance=ExtResource("2_rca61")]
+position = Vector2(1370, 869)
+
+[node name="BattlePlayer" parent="." unique_id=277668497 instance=ExtResource("1_kinr6")]
+position = Vector2(785, 622)
 
 [node name="Bar" parent="." unique_id=2090809494 instance=ExtResource("3_rca61")]
 position = Vector2(213, 580)

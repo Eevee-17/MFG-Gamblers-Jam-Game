@@ -28,3 +28,4 @@ func damage(attack_damage):
 
 func die():
 	print("player died :(")
+	get_tree().quit()

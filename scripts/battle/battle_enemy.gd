@@ -9,15 +9,15 @@ var MAX_HEALTH_RANGES = {
 	"3": [150, 200],
 }
 var ATTACK_RANGES = {
-	"0": [15, 20],
-	"1": [20, 50],
-	"2": [20, 25],
-	"3": [10, 40],
+	"0": [5, 15],
+	"1": [5, 20],
+	"2": [10, 20],
+	"3": [15, 25],
 }
 
 var max_health
 var current_health
-var enemy_id
+var enemy_type_id
 var hp_bar
 var run_distance
 var battle_scene
@@ -25,14 +25,18 @@ var battle_scene
 
 
 func _ready() -> void:
-	self.frame = randi_range(0, 3)
-	enemy_id = str(self.frame)
 	battle_scene = get_parent().get_parent()
-	max_health = randi_range(MAX_HEALTH_RANGES[enemy_id][0], MAX_HEALTH_RANGES[enemy_id][1])
+	run_distance = get_window().size.x + 500
+	
+	change_enemy_type()
+
+
+func change_enemy_type():
+	enemy_type_id = str(self.frame)
+	max_health = randi_range(MAX_HEALTH_RANGES[enemy_type_id][0], MAX_HEALTH_RANGES[enemy_type_id][1])
 	current_health = max_health
 	hp_bar = get_node("HealthBar")
 	hp_bar.update(current_health)
-	run_distance = get_window().size.x + 500
 
 
 func _process(delta: float) -> void:
@@ -62,4 +66,4 @@ func die():
 
 
 func attack():
-	return randf_range(ATTACK_RANGES[enemy_id][0], ATTACK_RANGES[enemy_id][1]) # TODO: might be cool to have indicator of attack before the attack, so logic here should be done elsewhere
+	return randf_range(ATTACK_RANGES[enemy_type_id][0], ATTACK_RANGES[enemy_type_id][1]) # TODO: might be cool to have indicator of attack before the attack, so logic here should be done elsewhere
