@@ -5,8 +5,8 @@ signal finish(attack_damage: float, success: float)
 var FAIL_MULTIPLIER = 0.4
 
 var TIME_BETWEEN_NOTES = {
-	"pluck": 0.8,
-	"power_chord": 1.3,
+	"pluck": 1.0,
+	"power_chord": 1.5,
 }
 var ATTACK_NOTESETS = {
 	"pluck": ["E3 B4 E3 B4 G3",
