@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://cr62m2qs1nxkm"]
 
-[ext_resource type="FontFile" uid="uid://b74lq1j2b6sye" path="res://assets/EVMouseFont.ttf" id="1_7him8"]
+[ext_resource type="FontFile" uid="uid://b74lq1j2b6sye" path="res://assets/fonts/EVMouseFont.ttf" id="1_7him8"]
 
 [resource]
 default_font = ExtResource("1_7him8")

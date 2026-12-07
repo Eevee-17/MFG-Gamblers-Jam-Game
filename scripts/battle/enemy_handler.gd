@@ -40,7 +40,7 @@ func enemy_attack():
 		if (enemy_i == len(enemies) - 1):
 			attacking = false
 		# TODO: animate enemy attack
-		await battle_scene.attack_player(enemy.attack())
+		await battle_scene.attack_player(enemy.attack()["amount"])
 
 
 func is_attacking():

@@ -1,6 +1,13 @@
 extends AnimatedSprite2D
 
 
+enum AttackType {
+	ATTACK = 0,
+	INCREASE_SELF_STAT = 1,
+	DECREASE_PLAYER_STAT = 2,
+}
+
+
 var RUN_PATH_SPEED = 1.0
 var MAX_HEALTH_RANGES = {
 	"0": [50, 100],
@@ -22,7 +29,10 @@ var hp_bar
 var battle_scene
 var enemy_handler
 var run_path_follower
-# TODO: var prepped_attack
+var prepped_attack = {
+	"type": AttackType.ATTACK,
+	"amount": 0,
+}
 
 
 func _ready() -> void:
@@ -31,6 +41,7 @@ func _ready() -> void:
 	battle_scene = enemy_handler.get_parent()
 	
 	change_enemy_type()
+	prepped_attack = prepare_attack()
 
 
 func change_enemy_type():
@@ -69,5 +80,25 @@ func die():
 	self.flip_h = true
 
 
+func prepare_attack():
+	# TODO: support other attack types
+	var new_attack = {
+		"type": AttackType.ATTACK,
+		"amount": 0,
+	}
+	
+	match new_attack["type"]:
+		AttackType.ATTACK:
+			new_attack["amount"] = randf_range(ATTACK_RANGES[enemy_type_id][0], ATTACK_RANGES[enemy_type_id][1])
+		AttackType.INCREASE_SELF_STAT:
+			new_attack["amount"] = 0
+		AttackType.DECREASE_PLAYER_STAT:
+			new_attack["amount"] = 0
+	
+	return new_attack
+
+
 func attack():
-	return randf_range(ATTACK_RANGES[enemy_type_id][0], ATTACK_RANGES[enemy_type_id][1]) # TODO: might be cool to have indicator of attack before the attack, so logic here should be done elsewhere
+	var use_attack = prepped_attack
+	prepped_attack = prepare_attack()
+	return use_attack

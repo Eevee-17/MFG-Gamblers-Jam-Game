@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://b74lq1j2b6sye"
-path="res://.godot/imported/EVMouseFont.ttf-57f239c865df2886253fd35fb72cb652.fontdata"
+path="res://.godot/imported/EVMouseFont.ttf-7eb9494b2cb5efbbe320624f122705f9.fontdata"
 
 [deps]
 
-source_file="res://assets/EVMouseFont.ttf"
-dest_files=["res://.godot/imported/EVMouseFont.ttf-57f239c865df2886253fd35fb72cb652.fontdata"]
+source_file="res://assets/fonts/EVMouseFont.ttf"
+dest_files=["res://.godot/imported/EVMouseFont.ttf-7eb9494b2cb5efbbe320624f122705f9.fontdata"]
 
 [params]
 
