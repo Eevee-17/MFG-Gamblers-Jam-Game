@@ -63,7 +63,7 @@ func play_notes():
 	
 	await get_tree().create_timer(0.5).timeout
 	
-	finish.emit(attack_damage, float(track_success) / total_notes)
+	finish.emit(max(attack_damage, 0.0), float(track_success) / total_notes)
 	
 	current_running = null
 

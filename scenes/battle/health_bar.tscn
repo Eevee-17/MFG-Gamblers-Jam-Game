@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dwuhvvfpi5wnx"]
 
-[ext_resource type="Texture2D" uid="uid://c7m8x88jgn5y" path="res://assets/ui/heart.png" id="1_407c5"]
+[ext_resource type="Texture2D" uid="uid://c7m8x88jgn5y" path="res://assets/ui/PA-heart.png" id="1_407c5"]
 [ext_resource type="Script" uid="uid://t3ipjt361ln" path="res://scripts/battle/health_bar.gd" id="1_edxrh"]
 
 [node name="HealthBar" type="Node2D" unique_id=1470122529]
