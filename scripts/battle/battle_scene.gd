@@ -30,6 +30,7 @@ var enemy_handler
 var enemies
 var player
 var player_path_follower
+var bar
 
 
 func change_state(s):
@@ -81,6 +82,7 @@ func _ready() -> void:
 	enemies = enemy_handler.get_enemies_list()
 	player = get_node("PlayerRunPath/PathFollow2D/BattlePlayer")
 	player_path_follower = player.get_parent()
+	bar = get_node("Bar")
 	
 	change_state(State.SELECT_ACTION)
 
@@ -93,11 +95,10 @@ func _process(delta: float) -> void:
 		else:
 			player_path_follower.progress_ratio = player_path_progress
 	
-	# TODO: remove debug
-	if (Input.is_action_just_pressed("ui_up")):
-		get_node("Bar").increase_level()
-	if (Input.is_action_just_pressed("ui_down")):
-		get_node("Bar").decrease_level()
+	#if (Input.is_action_just_pressed("ui_up")):
+	#	bar.increase_level()
+	#if (Input.is_action_just_pressed("ui_down")):
+	#	bar.decrease_level()
 
 
 func damage_done_to_enemy(enemy):
@@ -107,7 +108,6 @@ func damage_done_to_enemy(enemy):
 		print("all enemies killed")
 		finish_battle = true
 	change_state(State.ENEMY_ATTACKING)
-	# TODO: enemy attack
 	enemy_handler.enemy_attack()
 
 
@@ -221,7 +221,15 @@ func _on_battle_action_button_5_pressed() -> void:
 func _on_note_select_finish(attack_damage: float, success: float) -> void:
 	change_state(State.PLAYER_ATTACKING)
 	print("attack damage: ", attack_damage, "; success: ", success)
-	# TODO: success increases or decreases 11 bar
 	
 	# TODO: animate attack done
 	enemies[0].damage(attack_damage) # TODO: multiple enemy support, but this means that we might need to have the player select an emeny to attack, or just do AOE
+	
+	if (success <= 0):
+		bar.decrease_level(2)
+	elif (success < 0.5):
+		bar.decrease_level(1)
+	elif (success < 1.0):
+		bar.increase_level(1)
+	elif (success >= 1.0):
+		bar.increase_level(2)
