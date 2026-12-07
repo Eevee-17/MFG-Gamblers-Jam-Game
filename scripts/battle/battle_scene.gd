@@ -114,6 +114,7 @@ func _on_battle_action_button_2_pressed() -> void:
 		State.SELECT_ATTACK:
 			selected_attack = Attack.POWER_CHORD
 			change_state(State.NOTE_SELECT)
+			note_select.run_power_chord()
 		State.NOTE_SELECT:
 			pass
 		State.PLAYER_ATTACKING:
