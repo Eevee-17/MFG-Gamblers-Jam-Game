@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://blyfoqtadjiac"
-path="res://.godot/imported/CA-power_chord.png-6c8b1279278c33cc8534cb5884f95e6b.ctex"
+uid="uid://gbrof6mvf217"
+path="res://.godot/imported/PA-crank_it_attack-pressed.png-9fe8bdfb6deb44a963f4054173f218b4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/attack/CA-power_chord.png"
-dest_files=["res://.godot/imported/CA-power_chord.png-6c8b1279278c33cc8534cb5884f95e6b.ctex"]
+source_file="res://assets/ui/attack/PA-crank_it_attack-pressed.png"
+dest_files=["res://.godot/imported/PA-crank_it_attack-pressed.png-9fe8bdfb6deb44a963f4054173f218b4.ctex"]
 
 [params]
 

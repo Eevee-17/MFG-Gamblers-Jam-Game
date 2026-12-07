@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://di4nafv7j0c1y"]
 
 [ext_resource type="Texture2D" uid="uid://dv58iom1btigf" path="res://assets/ui/CA-action_button.png" id="1_835lw"]
+[ext_resource type="Texture2D" uid="uid://dr32ycqy3qwmb" path="res://assets/ui/CA-action_button-pressed.png" id="3_idx8p"]
 [ext_resource type="Script" uid="uid://bqwgy3l6mhq2f" path="res://scripts/battle/battle_action_button.gd" id="3_qct45"]
 
 [node name="BattleActionButton" type="Button" unique_id=1545478954]
@@ -13,6 +14,8 @@ icon = ExtResource("1_835lw")
 flat = true
 icon_alignment = 1
 script = ExtResource("3_qct45")
+icon_unpressed = ExtResource("1_835lw")
+icon_pressed = ExtResource("3_idx8p")
 
 [connection signal="button_down" from="." to="." method="_on_button_down"]
 [connection signal="button_up" from="." to="." method="_on_button_up"]

@@ -1,17 +1,8 @@
 extends Button
 
 
-var icon_unpressed
-var icon_pressed
-
-
-func _ready() -> void:
-	icon_unpressed = self.icon
-	icon_pressed = load("res://assets/ui/CA-action_button_pressed.png")
-
-
-func _process(delta: float) -> void:
-	pass
+@export var icon_unpressed: Texture2D
+@export var icon_pressed: Texture2D
 
 
 func _on_button_down() -> void:

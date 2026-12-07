@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0xsav3tx4mkp"
-path="res://.godot/imported/CA-slides.png-6cf714cf5d03e488e1b100cd6333e3ae.ctex"
+uid="uid://dr32ycqy3qwmb"
+path="res://.godot/imported/CA-action_button-pressed.png-255d5e1edb886a75d538582ae22b0dcc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/attack/CA-slides.png"
-dest_files=["res://.godot/imported/CA-slides.png-6cf714cf5d03e488e1b100cd6333e3ae.ctex"]
+source_file="res://assets/ui/CA-action_button-pressed.png"
+dest_files=["res://.godot/imported/CA-action_button-pressed.png-255d5e1edb886a75d538582ae22b0dcc.ctex"]
 
 [params]
 

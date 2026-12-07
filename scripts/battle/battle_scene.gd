@@ -5,6 +5,7 @@ enum State {
 	SELECT_ACTION,
 	SELECT_ATTACK,
 	NOTE_SELECT,
+	CRANK_IT_ATTACK,
 	PLAYER_ATTACKING,
 	ENEMY_ATTACKING,
 	PLAYER_FINISHING_BATTLE,
@@ -14,6 +15,7 @@ enum Attack {
 	POWER_CHORD,
 	VIBRATO,
 	SLIDE,
+	CRANK_IT,
 }
 
 
@@ -31,6 +33,7 @@ var enemies
 var player
 var player_path_follower
 var bar
+var crank_it_button
 
 
 func change_state(s):
@@ -39,6 +42,7 @@ func change_state(s):
 	match state:
 		State.SELECT_ACTION:
 			note_select.hide()
+			crank_it_button.hide()
 			
 			action_buttons[0].show()
 			action_buttons[1].show()
@@ -56,9 +60,21 @@ func change_state(s):
 			action_buttons[2].text = "BEND"
 			action_buttons[3].text = "SLIDE"
 			action_buttons[4].text = "Back"
+			
+			if (bar.get_level() == 11):
+				crank_it_button.show()
 		State.NOTE_SELECT:
 			note_select.enable()
 			note_select.show()
+			crank_it_button.hide()
+			
+			action_buttons[0].hide()
+			action_buttons[1].hide()
+			action_buttons[2].hide()
+			action_buttons[3].hide()
+			action_buttons[4].hide()
+		State.CRANK_IT_ATTACK:
+			crank_it_button.hide()
 			
 			action_buttons[0].hide()
 			action_buttons[1].hide()
@@ -83,6 +99,7 @@ func _ready() -> void:
 	player = get_node("PlayerRunPath/PathFollow2D/BattlePlayer")
 	player_path_follower = player.get_parent()
 	bar = get_node("Bar")
+	crank_it_button = get_node("AttackStation/ActionStation/CrankItButton")
 	
 	change_state(State.SELECT_ACTION)
 
@@ -95,10 +112,11 @@ func _process(delta: float) -> void:
 		else:
 			player_path_follower.progress_ratio = player_path_progress
 	
-	#if (Input.is_action_just_pressed("ui_up")):
-	#	bar.increase_level()
-	#if (Input.is_action_just_pressed("ui_down")):
-	#	bar.decrease_level()
+	# TODO: remove this debug stuff
+	if (Input.is_action_just_pressed("ui_up")):
+		bar.increase_level(1)
+	if (Input.is_action_just_pressed("ui_down")):
+		bar.decrease_level(1)
 
 
 func damage_done_to_enemy(enemy):
@@ -146,6 +164,8 @@ func _on_battle_action_button_1_pressed() -> void:
 			note_select.run_pluck()
 		State.NOTE_SELECT:
 			pass
+		State.CRANK_IT_ATTACK:
+			pass
 		State.PLAYER_ATTACKING:
 			pass
 		State.ENEMY_ATTACKING:
@@ -164,6 +184,8 @@ func _on_battle_action_button_2_pressed() -> void:
 			note_select.run_power_chord()
 		State.NOTE_SELECT:
 			pass
+		State.CRANK_IT_ATTACK:
+			pass
 		State.PLAYER_ATTACKING:
 			pass
 		State.ENEMY_ATTACKING:
@@ -180,6 +202,8 @@ func _on_battle_action_button_3_pressed() -> void:
 			selected_attack = Attack.VIBRATO
 			change_state(State.NOTE_SELECT)
 		State.NOTE_SELECT:
+			pass
+		State.CRANK_IT_ATTACK:
 			pass
 		State.PLAYER_ATTACKING:
 			pass
@@ -198,6 +222,8 @@ func _on_battle_action_button_4_pressed() -> void:
 			change_state(State.NOTE_SELECT)
 		State.NOTE_SELECT:
 			pass
+		State.CRANK_IT_ATTACK:
+			pass
 		State.PLAYER_ATTACKING:
 			pass
 		State.ENEMY_ATTACKING:
@@ -214,12 +240,19 @@ func _on_battle_action_button_5_pressed() -> void:
 			change_state(State.SELECT_ACTION)
 		State.NOTE_SELECT:
 			pass
+		State.CRANK_IT_ATTACK:
+			pass
 		State.PLAYER_ATTACKING:
 			pass
 		State.ENEMY_ATTACKING:
 			pass
 		State.PLAYER_FINISHING_BATTLE:
 			pass
+
+
+func _on_crank_it_button_pressed() -> void:
+	selected_attack = Attack.CRANK_IT
+	change_state(State.CRANK_IT_ATTACK)
 
 
 func _on_note_select_finish(attack_damage: float, success: float) -> void:
