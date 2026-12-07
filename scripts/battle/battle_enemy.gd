@@ -1,7 +1,7 @@
 extends AnimatedSprite2D
 
 
-var RUN_SPEED = 400.0
+var RUN_PATH_SPEED = 1.0
 var MAX_HEALTH_RANGES = {
 	"0": [50, 100],
 	"1": [80, 150],
@@ -19,14 +19,16 @@ var max_health
 var current_health
 var enemy_type_id
 var hp_bar
-var run_distance
 var battle_scene
-# TODO: var prepped_attack # above head
+var enemy_handler
+var run_path_follower
+# TODO: var prepped_attack
 
 
 func _ready() -> void:
-	battle_scene = get_parent().get_parent()
-	run_distance = get_window().size.x + 500
+	run_path_follower = get_parent()
+	enemy_handler = run_path_follower.get_parent().get_parent()
+	battle_scene = enemy_handler.get_parent()
 	
 	change_enemy_type()
 
@@ -41,11 +43,13 @@ func change_enemy_type():
 
 func _process(delta: float) -> void:
 	if (current_health <= 0):
-		self.position.x += RUN_SPEED * delta
-		if (self.position.x > run_distance):
-			get_parent().remove_child(self)
+		var path_progress = run_path_follower.progress_ratio + RUN_PATH_SPEED * delta
+		if (path_progress >= 1.0):
+			enemy_handler.remove_child(run_path_follower.get_parent())
 			battle_scene.damage_done_to_enemy(self)
 			queue_free()
+		else:
+			run_path_follower.progress_ratio = path_progress
 
 
 func damage(attack_damage):

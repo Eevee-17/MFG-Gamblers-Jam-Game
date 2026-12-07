@@ -72,7 +72,7 @@ func _ready() -> void:
 	action_buttons = action_station.get_children()
 	note_select = get_node("AttackStation/NoteSelect")
 	enemy_handler = get_node("Enemies")
-	enemies = enemy_handler.get_children()
+	enemies = enemy_handler.get_enemies_list()
 	player = get_node("BattlePlayer")
 	
 	change_state(State.SELECT_ACTION)
@@ -87,7 +87,7 @@ func _process(delta: float) -> void:
 
 
 func damage_done_to_enemy(enemy):
-	enemies = enemy_handler.get_children()
+	enemies = enemy_handler.get_enemies_list()
 	if (len(enemies) == 0):
 		print("all enemies killed")
 		get_tree().quit()

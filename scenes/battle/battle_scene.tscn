@@ -10,6 +10,24 @@
 [ext_resource type="PackedScene" uid="uid://di4nafv7j0c1y" path="res://scenes/battle/battle_action_button.tscn" id="7_svpld"]
 [ext_resource type="AudioStream" uid="uid://4uq6giate3cb" path="res://sounds/samples/OVDRV60A.wav" id="8_rum4d"]
 
+[sub_resource type="Curve2D" id="Curve2D_7hnyd"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 100, -10, 0, 0, 0, 0, 200, 10, 0, 0, 0, 0, 300, -10, 0, 0, 0, 0, 400, 10, 0, 0, 0, 0, 500, -10, 0, 0, 0, 0, 600, 10)
+}
+point_count = 8
+
+[sub_resource type="Curve2D" id="Curve2D_dddu7"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 100, -10, 0, 0, 0, 0, 200, 10, 0, 0, 0, 0, 300, -10, 0, 0, 0, 0, 400, 10, 0, 0, 0, 0, 500, -10)
+}
+point_count = 7
+
+[sub_resource type="Curve2D" id="Curve2D_ww1p6"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 100, -10, 0, 0, 0, 0, 200, 10, 0, 0, 0, 0, 300, -10, 0, 0, 0, 0, 400, 10, 0, 0, 0, 0, 500, -10, 0, 0, 0, 0, 600, 10, 0, 0, 0, 0, 700, -10, 0, 0, 0, 0, 800, 10)
+}
+point_count = 10
+
 [node name="BattleScene" type="Node2D" unique_id=1320447679]
 script = ExtResource("1_8qdv8")
 
@@ -20,14 +38,29 @@ texture = ExtResource("2_pxwbd")
 [node name="Enemies" type="Node2D" parent="." unique_id=757340980]
 script = ExtResource("4_ww1p6")
 
-[node name="BattleEnemy" parent="Enemies" unique_id=580887105 instance=ExtResource("2_rca61")]
+[node name="Enemy1RunPath" type="Path2D" parent="Enemies" unique_id=1157367130]
 position = Vector2(1567, 412)
+curve = SubResource("Curve2D_7hnyd")
 
-[node name="BattleEnemy2" parent="Enemies" unique_id=1167809214 instance=ExtResource("2_rca61")]
+[node name="PathFollow2D" type="PathFollow2D" parent="Enemies/Enemy1RunPath" unique_id=1893001399]
+
+[node name="BattleEnemy" parent="Enemies/Enemy1RunPath/PathFollow2D" unique_id=580887105 instance=ExtResource("2_rca61")]
+
+[node name="Enemy2RunPath" type="Path2D" parent="Enemies" unique_id=1254427544]
 position = Vector2(1713, 717)
+curve = SubResource("Curve2D_dddu7")
 
-[node name="BattleEnemy3" parent="Enemies" unique_id=877113449 instance=ExtResource("2_rca61")]
+[node name="PathFollow2D" type="PathFollow2D" parent="Enemies/Enemy2RunPath" unique_id=1925992613]
+
+[node name="BattleEnemy" parent="Enemies/Enemy2RunPath/PathFollow2D" unique_id=1167809214 instance=ExtResource("2_rca61")]
+
+[node name="Enemy3RunPath" type="Path2D" parent="Enemies" unique_id=1993269018]
 position = Vector2(1370, 869)
+curve = SubResource("Curve2D_ww1p6")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Enemies/Enemy3RunPath" unique_id=1829162837]
+
+[node name="BattleEnemy" parent="Enemies/Enemy3RunPath/PathFollow2D" unique_id=877113449 instance=ExtResource("2_rca61")]
 
 [node name="BattlePlayer" parent="." unique_id=277668497 instance=ExtResource("1_kinr6")]
 position = Vector2(785, 622)
