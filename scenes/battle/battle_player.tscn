@@ -10,4 +10,4 @@ texture = ExtResource("1_d7rp0")
 script = ExtResource("2_u7p5w")
 
 [node name="HealthBar" parent="." unique_id=1470122529 instance=ExtResource("2_h5y67")]
-position = Vector2(-252.94519, -78.6358)
+position = Vector2(-266.05115, -395.8003)

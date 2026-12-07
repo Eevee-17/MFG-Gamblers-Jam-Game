@@ -33,4 +33,4 @@ animation = &"enemy_types"
 script = ExtResource("5_gj0hb")
 
 [node name="HealthBar" parent="." unique_id=1470122529 instance=ExtResource("6_ptkf5")]
-position = Vector2(-187, -184)
+position = Vector2(-196, -196)

@@ -42,6 +42,9 @@ func _ready() -> void:
 	
 	change_enemy_type()
 	prepped_attack = prepare_attack()
+	
+	hp_bar.set_enemy_font()
+	hp_bar.show()
 
 
 func change_enemy_type():
@@ -49,7 +52,7 @@ func change_enemy_type():
 	max_health = randi_range(MAX_HEALTH_RANGES[enemy_type_id][0], MAX_HEALTH_RANGES[enemy_type_id][1])
 	current_health = max_health
 	hp_bar = get_node("HealthBar")
-	hp_bar.update(current_health)
+	hp_bar.update(current_health, max_health)
 
 
 func _process(delta: float) -> void:
@@ -66,10 +69,10 @@ func _process(delta: float) -> void:
 func damage(attack_damage):
 	current_health -= attack_damage
 	# TODO: damage animation
-	hp_bar.update(current_health)
+	hp_bar.update(current_health, max_health)
 	
 	if (current_health <= 0):
-		hp_bar.update(0)
+		hp_bar.update(0, max_health)
 		die()
 	else:
 		battle_scene.damage_done_to_enemy(self)
@@ -77,6 +80,7 @@ func damage(attack_damage):
 
 func die():
 	print("enemy dead: ", self)
+	hp_bar.hide()
 	self.flip_h = true
 
 

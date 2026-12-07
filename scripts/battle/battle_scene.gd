@@ -107,6 +107,7 @@ func damage_done_to_enemy(enemy):
 		change_state(State.PLAYER_FINISHING_BATTLE)
 		print("all enemies killed")
 		finish_battle = true
+		player.get_node("HealthBar").hide()
 	change_state(State.ENEMY_ATTACKING)
 	enemy_handler.enemy_attack()
 
