@@ -14,7 +14,7 @@ var ATTACK_NOTESETS = {
 }
 var ATTACK_NOTE_DAMAGE_RANGES = {
 	"pluck": [7, 12],
-	"power_chord": [13, 16],
+	"power_chord": [4, 9],
 }
 
 var current_running = null
