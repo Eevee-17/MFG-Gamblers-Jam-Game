@@ -8,6 +8,12 @@ var MAX_HEALTH_RANGES = {
 	"2": [100, 150],
 	"3": [150, 200],
 }
+var ATTACK_RANGES = {
+	"0": [15, 20],
+	"1": [20, 50],
+	"2": [20, 25],
+	"3": [10, 40],
+}
 
 var max_health
 var current_health
@@ -40,6 +46,7 @@ func _process(delta: float) -> void:
 
 func damage(attack_damage):
 	current_health -= attack_damage
+	# TODO: damage animation
 	hp_bar.update(current_health)
 	
 	if (current_health <= 0):
@@ -52,3 +59,7 @@ func damage(attack_damage):
 func die():
 	print("enemy dead: ", self)
 	self.flip_h = true
+
+
+func attack():
+	return randf_range(ATTACK_RANGES[enemy_id][0], ATTACK_RANGES[enemy_id][1]) # TODO: might be cool to have indicator of attack before the attack, so logic here should be done elsewhere

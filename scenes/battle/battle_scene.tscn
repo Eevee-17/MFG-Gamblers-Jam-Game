@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://caf2bidsm5kki" path="res://assets/CA-background_1.png" id="2_pxwbd"]
 [ext_resource type="PackedScene" uid="uid://dkbuisn26hfqo" path="res://scenes/battle/battle_enemy.tscn" id="2_rca61"]
 [ext_resource type="PackedScene" uid="uid://bvlokhye8kbfb" path="res://scenes/battle/bar.tscn" id="3_rca61"]
+[ext_resource type="Script" uid="uid://wcmmagdcayxu" path="res://scripts/battle/enemy_handler.gd" id="4_ww1p6"]
 [ext_resource type="PackedScene" uid="uid://bwecdrwlojujx" path="res://scenes/battle/note_select.tscn" id="6_rum4d"]
 [ext_resource type="PackedScene" uid="uid://di4nafv7j0c1y" path="res://scenes/battle/battle_action_button.tscn" id="7_svpld"]
 [ext_resource type="AudioStream" uid="uid://4uq6giate3cb" path="res://sounds/samples/OVDRV60A.wav" id="8_rum4d"]
@@ -20,6 +21,7 @@ texture = ExtResource("2_pxwbd")
 position = Vector2(785, 622)
 
 [node name="Enemies" type="Node2D" parent="." unique_id=757340980]
+script = ExtResource("4_ww1p6")
 
 [node name="BattleEnemy" parent="Enemies" unique_id=580887105 instance=ExtResource("2_rca61")]
 position = Vector2(1567, 412)

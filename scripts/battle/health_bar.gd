@@ -9,4 +9,4 @@ func _ready() -> void:
 
 
 func update(hp):
-	hp_label.text = str(int(hp))
+	hp_label.text = str(int(ceil(hp)))

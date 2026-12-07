@@ -23,8 +23,9 @@ var selected_attack
 var action_station
 var action_buttons
 var note_select
-var enemies_node
+var enemy_handler
 var enemies
+var player
 
 
 func change_state(s):
@@ -70,8 +71,9 @@ func _ready() -> void:
 	action_station = get_node("AttackStation/ActionStation")
 	action_buttons = action_station.get_children()
 	note_select = get_node("AttackStation/NoteSelect")
-	enemies_node = get_node("Enemies")
-	enemies = enemies_node.get_children()
+	enemy_handler = get_node("Enemies")
+	enemies = enemy_handler.get_children()
+	player = get_node("BattlePlayer")
 	
 	change_state(State.SELECT_ACTION)
 
@@ -85,13 +87,22 @@ func _process(delta: float) -> void:
 
 
 func damage_done_to_enemy(enemy):
-	enemies = enemies_node.get_children()
+	enemies = enemy_handler.get_children()
 	if (len(enemies) == 0):
 		print("all enemies killed")
 		get_tree().quit()
 	change_state(State.ENEMY_ATTACKING)
 	# TODO: enemy attack
-	change_state(State.SELECT_ACTION)
+	enemy_handler.enemy_attack()
+
+
+func damage_done_to_player():
+	if (!enemy_handler.is_attacking()):
+		change_state(State.SELECT_ACTION)
+
+
+func attack_player(attack_damage):
+	player.damage(attack_damage)
 
 
 func _on_bar_eleven() -> void:

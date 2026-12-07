@@ -1,0 +1,30 @@
+extends Sprite2D
+
+
+var max_health = 200.0
+var current_health
+var hp_bar
+var battle_scene
+
+
+func _ready() -> void:
+	hp_bar = get_node("HealthBar")
+	current_health = max_health
+	hp_bar.update(current_health)
+	battle_scene = get_parent()
+
+
+func damage(attack_damage):
+	current_health -= attack_damage
+	# TODO: damage animation
+	hp_bar.update(current_health)
+	
+	if (current_health <= 0):
+		hp_bar.update(0)
+		die()
+	else:
+		battle_scene.damage_done_to_player()
+
+
+func die():
+	print("player died :(")

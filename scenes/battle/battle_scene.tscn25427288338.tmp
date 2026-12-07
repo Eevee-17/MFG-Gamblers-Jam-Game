@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://cg2wce7r4hcpr"]
+
+[ext_resource type="Script" uid="uid://dpbsetljgc73e" path="res://scripts/battle/battle_scene.gd" id="1_8qdv8"]
+[ext_resource type="PackedScene" uid="uid://coo40pvoay0pd" path="res://scenes/battle/battle_player.tscn" id="1_kinr6"]
+[ext_resource type="Texture2D" uid="uid://caf2bidsm5kki" path="res://assets/CA-background_1.png" id="2_pxwbd"]
+[ext_resource type="PackedScene" uid="uid://dkbuisn26hfqo" path="res://scenes/battle/battle_enemy.tscn" id="2_rca61"]
+[ext_resource type="PackedScene" uid="uid://bvlokhye8kbfb" path="res://scenes/battle/bar.tscn" id="3_rca61"]
+[ext_resource type="Script" uid="uid://wcmmagdcayxu" path="res://scripts/battle/enemy_handler.gd" id="4_ww1p6"]
+[ext_resource type="PackedScene" uid="uid://bwecdrwlojujx" path="res://scenes/battle/note_select.tscn" id="6_rum4d"]
+[ext_resource type="PackedScene" uid="uid://di4nafv7j0c1y" path="res://scenes/battle/battle_action_button.tscn" id="7_svpld"]
+[ext_resource type="AudioStream" uid="uid://4uq6giate3cb" path="res://sounds/samples/OVDRV60A.wav" id="8_rum4d"]
+
+[node name="BattleScene" type="Node2D" unique_id=1320447679]
+script = ExtResource("1_8qdv8")
+
+[node name="CaBackground1" type="Sprite2D" parent="." unique_id=1037751441]
+position = Vector2(960, 540)
+texture = ExtResource("2_pxwbd")
+
+[node name="BattlePlayer" parent="." unique_id=277668497 instance=ExtResource("1_kinr6")]
+position = Vector2(785, 622)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=757340980]
+script = ExtResource("4_ww1p6")
+
+[node name="BattleEnemy" parent="Enemies" unique_id=580887105 instance=ExtResource("2_rca61")]
+position = Vector2(1567, 412)
+
+[node name="Bar" parent="." unique_id=2090809494 instance=ExtResource("3_rca61")]
+position = Vector2(213, 580)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1472995221]
+
+[node name="AttackStation" type="Control" parent="." unique_id=2136571106]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NoteSelect" parent="AttackStation" unique_id=2088599568 instance=ExtResource("6_rum4d")]
+position = Vector2(758, 928)
+
+[node name="ActionStation" type="Control" parent="AttackStation" unique_id=712884148]
+anchors_preset = 0
+offset_left = 915.0
+offset_top = 317.0
+offset_right = 1181.0
+offset_bottom = 930.0
+
+[node name="BattleActionButton1" parent="AttackStation/ActionStation" unique_id=603033526 instance=ExtResource("7_svpld")]
+layout_mode = 0
+offset_left = -9.0
+offset_top = 60.0
+offset_right = 96.0
+offset_bottom = 125.0
+
+[node name="BattleActionButton2" parent="AttackStation/ActionStation" unique_id=2071108053 instance=ExtResource("7_svpld")]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 156.0
+offset_right = 164.0
+offset_bottom = 221.0
+
+[node name="BattleActionButton3" parent="AttackStation/ActionStation" unique_id=1603497540 instance=ExtResource("7_svpld")]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 274.0
+offset_right = 201.0
+offset_bottom = 339.0
+
+[node name="BattleActionButton4" parent="AttackStation/ActionStation" unique_id=1855746394 instance=ExtResource("7_svpld")]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 375.0
+offset_right = 132.0
+offset_bottom = 440.0
+
+[node name="BattleActionButton5" parent="AttackStation/ActionStation" unique_id=1545478954 instance=ExtResource("7_svpld")]
+layout_mode = 0
+offset_left = -47.0
+offset_top = 465.0
+offset_right = 58.0
+offset_bottom = 530.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=107085311]
+stream = ExtResource("8_rum4d")
+
+[connection signal="eleven" from="Bar" to="." method="_on_bar_eleven"]
+[connection signal="finish" from="AttackStation/NoteSelect" to="." method="_on_note_select_finish"]
+[connection signal="pressed" from="AttackStation/ActionStation/BattleActionButton1" to="." method="_on_battle_action_button_1_pressed"]
+[connection signal="pressed" from="AttackStation/ActionStation/BattleActionButton2" to="." method="_on_battle_action_button_2_pressed"]
+[connection signal="pressed" from="AttackStation/ActionStation/BattleActionButton3" to="." method="_on_battle_action_button_3_pressed"]
+[connection signal="pressed" from="AttackStation/ActionStation/BattleActionButton4" to="." method="_on_battle_action_button_4_pressed"]
+[connection signal="pressed" from="AttackStation/ActionStation/BattleActionButton5" to="." method="_on_battle_action_button_5_pressed"]
