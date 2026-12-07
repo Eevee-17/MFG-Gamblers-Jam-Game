@@ -56,7 +56,7 @@ func change_enemy_type():
 
 
 func _process(delta: float) -> void:
-	if (current_health <= 0):
+	if (is_dead()):
 		var path_progress = run_path_follower.progress_ratio + RUN_PATH_SPEED * delta
 		if (path_progress >= 1.0):
 			enemy_handler.remove_child(run_path_follower.get_parent())
@@ -71,7 +71,7 @@ func damage(attack_damage):
 	# TODO: damage animation
 	hp_bar.update(current_health, max_health)
 	
-	if (current_health <= 0):
+	if (is_dead()):
 		hp_bar.update(0, max_health)
 		die()
 	else:
@@ -82,6 +82,10 @@ func die():
 	print("enemy dead: ", self)
 	hp_bar.hide()
 	self.flip_h = true
+
+
+func is_dead():
+	return current_health <= 0
 
 
 func prepare_attack():

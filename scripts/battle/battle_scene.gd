@@ -102,6 +102,9 @@ func _process(delta: float) -> void:
 
 
 func damage_done_to_enemy(enemy):
+	if (enemy.is_dead()):
+		bar.increase_level(1)
+	
 	enemies = enemy_handler.get_enemies_list()
 	if (len(enemies) == 0):
 		change_state(State.PLAYER_FINISHING_BATTLE)
