@@ -11,7 +11,7 @@ func _ready() -> void:
 	hp_bar = get_node("HealthBar")
 	current_health = max_health
 	hp_bar.update(current_health)
-	battle_scene = get_parent()
+	battle_scene = get_parent().get_parent().get_parent()
 
 
 func damage(attack_damage):

@@ -7,6 +7,7 @@ enum State {
 	NOTE_SELECT,
 	PLAYER_ATTACKING,
 	ENEMY_ATTACKING,
+	PLAYER_FINISHING_BATTLE,
 }
 enum Attack {
 	PLUCK,
@@ -17,8 +18,10 @@ enum Attack {
 
 
 var ELEVEN_FLASH_LENGTH = 0.5
+var PLAYER_RUN_PATH_SPEED = 1.0
 
 var state
+var finish_battle = false
 var selected_attack
 var action_station
 var action_buttons
@@ -26,6 +29,7 @@ var note_select
 var enemy_handler
 var enemies
 var player
+var player_path_follower
 
 
 func change_state(s):
@@ -65,6 +69,8 @@ func change_state(s):
 			note_select.hide()
 		State.ENEMY_ATTACKING:
 			pass
+		State.PLAYER_FINISHING_BATTLE:
+			pass
 
 
 func _ready() -> void:
@@ -73,12 +79,20 @@ func _ready() -> void:
 	note_select = get_node("AttackStation/NoteSelect")
 	enemy_handler = get_node("Enemies")
 	enemies = enemy_handler.get_enemies_list()
-	player = get_node("BattlePlayer")
+	player = get_node("PlayerRunPath/PathFollow2D/BattlePlayer")
+	player_path_follower = player.get_parent()
 	
 	change_state(State.SELECT_ACTION)
 
 
 func _process(delta: float) -> void:
+	if (finish_battle):
+		var player_path_progress = player_path_follower.progress_ratio + PLAYER_RUN_PATH_SPEED * delta
+		if (player_path_progress >= 1.0):
+			get_tree().quit()
+		else:
+			player_path_follower.progress_ratio = player_path_progress
+	
 	# TODO: remove debug
 	if (Input.is_action_just_pressed("ui_up")):
 		get_node("Bar").increase_level()
@@ -89,8 +103,9 @@ func _process(delta: float) -> void:
 func damage_done_to_enemy(enemy):
 	enemies = enemy_handler.get_enemies_list()
 	if (len(enemies) == 0):
+		change_state(State.PLAYER_FINISHING_BATTLE)
 		print("all enemies killed")
-		get_tree().quit()
+		finish_battle = true
 	change_state(State.ENEMY_ATTACKING)
 	# TODO: enemy attack
 	enemy_handler.enemy_attack()
@@ -131,6 +146,8 @@ func _on_battle_action_button_1_pressed() -> void:
 			pass
 		State.ENEMY_ATTACKING:
 			pass
+		State.PLAYER_FINISHING_BATTLE:
+			pass
 
 
 func _on_battle_action_button_2_pressed() -> void:
@@ -147,6 +164,8 @@ func _on_battle_action_button_2_pressed() -> void:
 			pass
 		State.ENEMY_ATTACKING:
 			pass
+		State.PLAYER_FINISHING_BATTLE:
+			pass
 
 
 func _on_battle_action_button_3_pressed() -> void:
@@ -161,6 +180,8 @@ func _on_battle_action_button_3_pressed() -> void:
 		State.PLAYER_ATTACKING:
 			pass
 		State.ENEMY_ATTACKING:
+			pass
+		State.PLAYER_FINISHING_BATTLE:
 			pass
 
 
@@ -177,6 +198,8 @@ func _on_battle_action_button_4_pressed() -> void:
 			pass
 		State.ENEMY_ATTACKING:
 			pass
+		State.PLAYER_FINISHING_BATTLE:
+			pass
 
 
 func _on_battle_action_button_5_pressed() -> void:
@@ -190,6 +213,8 @@ func _on_battle_action_button_5_pressed() -> void:
 		State.PLAYER_ATTACKING:
 			pass
 		State.ENEMY_ATTACKING:
+			pass
+		State.PLAYER_FINISHING_BATTLE:
 			pass
 
 

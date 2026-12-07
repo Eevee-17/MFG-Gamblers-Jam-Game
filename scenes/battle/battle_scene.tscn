@@ -28,6 +28,12 @@ _data = {
 }
 point_count = 10
 
+[sub_resource type="Curve2D" id="Curve2D_3511k"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1800, 0)
+}
+point_count = 2
+
 [node name="BattleScene" type="Node2D" unique_id=1320447679]
 script = ExtResource("1_8qdv8")
 
@@ -62,8 +68,15 @@ curve = SubResource("Curve2D_ww1p6")
 
 [node name="BattleEnemy" parent="Enemies/Enemy3RunPath/PathFollow2D" unique_id=877113449 instance=ExtResource("2_rca61")]
 
-[node name="BattlePlayer" parent="." unique_id=277668497 instance=ExtResource("1_kinr6")]
+[node name="PlayerRunPath" type="Path2D" parent="." unique_id=202291239]
 position = Vector2(785, 622)
+scale = Vector2(0.76301116, 0.7630111)
+curve = SubResource("Curve2D_3511k")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="PlayerRunPath" unique_id=1686447654]
+
+[node name="BattlePlayer" parent="PlayerRunPath/PathFollow2D" unique_id=277668497 instance=ExtResource("1_kinr6")]
+scale = Vector2(1, 1)
 
 [node name="Bar" parent="." unique_id=2090809494 instance=ExtResource("3_rca61")]
 position = Vector2(213, 580)
