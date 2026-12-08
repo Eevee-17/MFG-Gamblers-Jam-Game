@@ -3,12 +3,14 @@
 [ext_resource type="Script" uid="uid://dpbsetljgc73e" path="res://scripts/battle/battle_scene.gd" id="1_8qdv8"]
 [ext_resource type="PackedScene" uid="uid://coo40pvoay0pd" path="res://scenes/battle/battle_player.tscn" id="1_kinr6"]
 [ext_resource type="AudioStream" uid="uid://4uq6giate3cb" path="res://sounds/samples/OVDRV60A.wav" id="2_mpswg"]
-[ext_resource type="Texture2D" uid="uid://caf2bidsm5kki" path="res://assets/CA-background_1.png" id="2_pxwbd"]
 [ext_resource type="PackedScene" uid="uid://dkbuisn26hfqo" path="res://scenes/battle/battle_enemy.tscn" id="2_rca61"]
+[ext_resource type="Texture2D" uid="uid://dbkdej5hgm65a" path="res://assets/environment/rifforia_forest.png" id="3_7i1my"]
 [ext_resource type="PackedScene" uid="uid://bvlokhye8kbfb" path="res://scenes/battle/bar.tscn" id="3_rca61"]
 [ext_resource type="Script" uid="uid://wcmmagdcayxu" path="res://scripts/battle/enemy_handler.gd" id="4_ww1p6"]
 [ext_resource type="PackedScene" uid="uid://bwecdrwlojujx" path="res://scenes/battle/note_select.tscn" id="6_rum4d"]
+[ext_resource type="Texture2D" uid="uid://l82xkupcuvlf" path="res://assets/environment/rifforia_front_1.png" id="7_7s01p"]
 [ext_resource type="PackedScene" uid="uid://di4nafv7j0c1y" path="res://scenes/battle/battle_action_button.tscn" id="7_svpld"]
+[ext_resource type="Texture2D" uid="uid://w1dka0041772" path="res://assets/environment/rifforia_front_2.png" id="8_tc5fe"]
 [ext_resource type="Texture2D" uid="uid://doxysbmu6y6m1" path="res://assets/ui/attack/PA-crank_it_attack.png" id="9_7hnyd"]
 [ext_resource type="Shader" uid="uid://dx5ll6wedp0xy" path="res://shaders/shake.gdshader" id="9_puhd7"]
 [ext_resource type="Script" uid="uid://daof4jgk5ex67" path="res://scripts/battle/crank_it_button.gd" id="10_3511k"]
@@ -39,6 +41,20 @@ _data = {
 }
 point_count = 2
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_h7skt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_7s01p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_tc5fe")
+}],
+"loop": 1,
+"name": &"grass",
+"speed": 4.28
+}]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3511k"]
 shader = ExtResource("9_puhd7")
 shader_parameter/x_amplitude = 1.5
@@ -52,9 +68,9 @@ shader_parameter/y_time_offset = 0.0
 script = ExtResource("1_8qdv8")
 note_sample = ExtResource("2_mpswg")
 
-[node name="CaBackground1" type="Sprite2D" parent="." unique_id=1037751441]
+[node name="Background" type="Sprite2D" parent="." unique_id=1037751441]
 position = Vector2(960, 540)
-texture = ExtResource("2_pxwbd")
+texture = ExtResource("3_7i1my")
 
 [node name="Enemies" type="Node2D" parent="." unique_id=757340980]
 script = ExtResource("4_ww1p6")
@@ -92,6 +108,13 @@ curve = SubResource("Curve2D_3511k")
 
 [node name="BattlePlayer" parent="PlayerRunPath/PathFollow2D" unique_id=277668497 instance=ExtResource("1_kinr6")]
 scale = Vector2(1, 1)
+
+[node name="Foreground" type="AnimatedSprite2D" parent="." unique_id=949329893]
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_h7skt")
+animation = &"grass"
+autoplay = "grass"
+frame_progress = 0.43461502
 
 [node name="Bar" parent="." unique_id=2090809494 instance=ExtResource("3_rca61")]
 position = Vector2(213, 580)
