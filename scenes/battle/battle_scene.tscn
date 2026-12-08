@@ -184,6 +184,7 @@ icon_unpressed = ExtResource("9_7hnyd")
 icon_pressed = ExtResource("11_puhd7")
 
 [node name="ShredItText" type="ColorRect" parent="UI" unique_id=363743562]
+visible = false
 offset_left = 423.0
 offset_top = 420.0
 offset_right = 1350.0
