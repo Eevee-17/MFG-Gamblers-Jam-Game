@@ -32,7 +32,7 @@ var SAMPLE_PITCH_SCALES = [1.34,	1.27,	1.13,	1.0,	0.95,	0.85,	0.75,	0.67,	0.63]
 var state
 var finish_battle = false
 var selected_attack
-var action_station
+var ui
 var action_buttons
 var note_select
 var enemy_handler
@@ -110,16 +110,16 @@ func change_state(s):
 
 
 func _ready() -> void:
-	action_station = get_node("AttackStation/ActionStation")
-	action_buttons = action_station.get_children()
-	note_select = get_node("AttackStation/NoteSelect")
+	ui = get_node("UI")
+	action_buttons = ui.get_node("ActionStation").get_children()
+	note_select = get_node("UI/NoteSelect")
 	enemy_handler = get_node("Enemies")
 	enemies = enemy_handler.get_enemies_list()
 	player = get_node("PlayerRunPath/PathFollow2D/BattlePlayer")
 	player_path_follower = player.get_parent()
-	bar = get_node("Bar")
-	shred_it_button = get_node("AttackStation/ActionStation/ShredItButton")
-	shred_it_text = get_node("AttackStation/ShredItText")
+	bar = ui.get_node("Bar")
+	shred_it_button = ui.get_node("ActionStation/ShredItButton")
+	shred_it_text = ui.get_node("ShredItText")
 	shred_it_text.hide()
 	music = get_node("Music")
 	music.playing = true
@@ -215,7 +215,7 @@ func _on_bar_eleven() -> void:
 	# flash screen white
 	var flash = ColorRect.new()
 	flash.set_anchors_preset(Control.PRESET_FULL_RECT)
-	get_node("CanvasLayer").add_child(flash)
+	get_node("OverlayLayer").add_child(flash)
 	
 	var flash_tween = create_tween()
 	flash_tween.tween_property(flash, "modulate:a", 0.0, ELEVEN_FLASH_LENGTH)

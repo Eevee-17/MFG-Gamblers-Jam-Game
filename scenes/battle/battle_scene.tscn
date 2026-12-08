@@ -17,6 +17,20 @@
 [ext_resource type="Texture2D" uid="uid://gbrof6mvf217" path="res://assets/ui/attack/PA-crank_it_attack-pressed.png" id="11_puhd7"]
 [ext_resource type="AudioStream" uid="uid://6ff5utj570e" path="res://sounds/music/mus_battle_1.ogg" id="13_puhd7"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_h7skt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_7s01p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_tc5fe")
+}],
+"loop": 1,
+"name": &"grass",
+"speed": 5.7
+}]
+
 [sub_resource type="Curve2D" id="Curve2D_7hnyd"]
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 100, -10, 0, 0, 0, 0, 200, 10, 0, 0, 0, 0, 300, -10, 0, 0, 0, 0, 400, 10, 0, 0, 0, 0, 500, -10, 0, 0, 0, 0, 600, 10)
@@ -41,20 +55,6 @@ _data = {
 }
 point_count = 2
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_h7skt"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("7_7s01p")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_tc5fe")
-}],
-"loop": 1,
-"name": &"grass",
-"speed": 5.7
-}]
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3511k"]
 shader = ExtResource("9_puhd7")
 shader_parameter/x_amplitude = 1.5
@@ -67,6 +67,15 @@ shader_parameter/y_time_offset = 0.0
 [node name="BattleScene" type="Node2D" unique_id=1320447679]
 script = ExtResource("1_8qdv8")
 note_sample = ExtResource("2_mpswg")
+
+[node name="ForegroundLayer" type="CanvasLayer" parent="." unique_id=1472995221]
+
+[node name="Foreground" type="AnimatedSprite2D" parent="ForegroundLayer" unique_id=949329893]
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_h7skt")
+animation = &"grass"
+autoplay = "grass"
+frame_progress = 0.43461502
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1037751441]
 position = Vector2(960, 540)
@@ -109,70 +118,59 @@ curve = SubResource("Curve2D_3511k")
 [node name="BattlePlayer" parent="PlayerRunPath/PathFollow2D" unique_id=277668497 instance=ExtResource("1_kinr6")]
 scale = Vector2(1, 1)
 
-[node name="Foreground" type="AnimatedSprite2D" parent="." unique_id=949329893]
-position = Vector2(960, 540)
-sprite_frames = SubResource("SpriteFrames_h7skt")
-animation = &"grass"
-autoplay = "grass"
-frame_progress = 0.43461502
+[node name="UI" type="CanvasLayer" parent="." unique_id=789540162]
+layer = 2
 
-[node name="Bar" parent="." unique_id=2090809494 instance=ExtResource("3_rca61")]
+[node name="Bar" parent="UI" unique_id=2090809494 instance=ExtResource("3_rca61")]
 position = Vector2(213, 580)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1472995221]
-
-[node name="AttackStation" type="Control" parent="." unique_id=2136571106]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="NoteSelect" parent="AttackStation" unique_id=2088599568 instance=ExtResource("6_rum4d")]
+[node name="NoteSelect" parent="UI" unique_id=2088599568 instance=ExtResource("6_rum4d")]
 position = Vector2(758, 928)
 
-[node name="ActionStation" type="Control" parent="AttackStation" unique_id=712884148]
+[node name="ActionStation" type="Control" parent="UI" unique_id=712884148]
+layout_mode = 3
 anchors_preset = 0
 offset_left = 915.0
 offset_top = 317.0
 offset_right = 1181.0
 offset_bottom = 930.0
 
-[node name="BattleActionButton1" parent="AttackStation/ActionStation" unique_id=603033526 instance=ExtResource("7_svpld")]
+[node name="BattleActionButton1" parent="UI/ActionStation" unique_id=603033526 instance=ExtResource("7_svpld")]
 layout_mode = 0
 offset_left = -9.0
 offset_top = 60.0
 offset_right = 96.0
 offset_bottom = 125.0
 
-[node name="BattleActionButton2" parent="AttackStation/ActionStation" unique_id=2071108053 instance=ExtResource("7_svpld")]
+[node name="BattleActionButton2" parent="UI/ActionStation" unique_id=2071108053 instance=ExtResource("7_svpld")]
 layout_mode = 0
 offset_left = 59.0
 offset_top = 156.0
 offset_right = 164.0
 offset_bottom = 221.0
 
-[node name="BattleActionButton3" parent="AttackStation/ActionStation" unique_id=1603497540 instance=ExtResource("7_svpld")]
+[node name="BattleActionButton3" parent="UI/ActionStation" unique_id=1603497540 instance=ExtResource("7_svpld")]
 layout_mode = 0
 offset_left = 96.0
 offset_top = 274.0
 offset_right = 201.0
 offset_bottom = 339.0
 
-[node name="BattleActionButton4" parent="AttackStation/ActionStation" unique_id=1855746394 instance=ExtResource("7_svpld")]
+[node name="BattleActionButton4" parent="UI/ActionStation" unique_id=1855746394 instance=ExtResource("7_svpld")]
 layout_mode = 0
 offset_left = 27.0
 offset_top = 375.0
 offset_right = 132.0
 offset_bottom = 440.0
 
-[node name="BattleActionButton5" parent="AttackStation/ActionStation" unique_id=1545478954 instance=ExtResource("7_svpld")]
+[node name="BattleActionButton5" parent="UI/ActionStation" unique_id=1545478954 instance=ExtResource("7_svpld")]
 layout_mode = 0
 offset_left = -47.0
 offset_top = 465.0
 offset_right = 58.0
 offset_bottom = 530.0
 
-[node name="ShredItButton" type="Button" parent="AttackStation/ActionStation" unique_id=443278189]
+[node name="ShredItButton" type="Button" parent="UI/ActionStation" unique_id=443278189]
 material = SubResource("ShaderMaterial_3511k")
 layout_mode = 0
 offset_left = -174.0
@@ -185,15 +183,14 @@ script = ExtResource("10_3511k")
 icon_unpressed = ExtResource("9_7hnyd")
 icon_pressed = ExtResource("11_puhd7")
 
-[node name="ShredItText" type="ColorRect" parent="AttackStation" unique_id=363743562]
-layout_mode = 0
+[node name="ShredItText" type="ColorRect" parent="UI" unique_id=363743562]
 offset_left = 423.0
 offset_top = 420.0
 offset_right = 1350.0
 offset_bottom = 744.0
 color = Color(1, 1, 1, 0.7529412)
 
-[node name="Label" type="Label" parent="AttackStation/ShredItText" unique_id=2039056404]
+[node name="Label" type="Label" parent="UI/ShredItText" unique_id=2039056404]
 layout_mode = 0
 offset_right = 930.0
 offset_bottom = 309.0
@@ -208,16 +205,19 @@ horizontal_alignment = 1
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1775335719]
 stream = ExtResource("13_puhd7")
 
+[node name="OverlayLayer" type="CanvasLayer" parent="." unique_id=1345167877]
+layer = 5
+
 [connection signal="done_with_damage_or_death" from="Enemies/Enemy1RunPath/PathFollow2D/BattleEnemy" to="Enemies" method="_on_battle_enemy_1_done_with_damage_or_death"]
 [connection signal="done_with_damage_or_death" from="Enemies/Enemy2RunPath/PathFollow2D/BattleEnemy" to="Enemies" method="_on_battle_enemy_2_done_with_damage_or_death"]
 [connection signal="done_with_damage_or_death" from="Enemies/Enemy3RunPath/PathFollow2D/BattleEnemy" to="Enemies" method="_on_battle_enemy_3_done_with_damage_or_death"]
-[connection signal="eleven" from="Bar" to="." method="_on_bar_eleven"]
-[connection signal="finish" from="AttackStation/NoteSelect" to="." method="_on_note_select_finish"]
-[connection signal="pressed" from="AttackStation/ActionStation/BattleActionButton1" to="." method="_on_battle_action_button_1_pressed"]
-[connection signal="pressed" from="AttackStation/ActionStation/BattleActionButton2" to="." method="_on_battle_action_button_2_pressed"]
-[connection signal="pressed" from="AttackStation/ActionStation/BattleActionButton3" to="." method="_on_battle_action_button_3_pressed"]
-[connection signal="pressed" from="AttackStation/ActionStation/BattleActionButton4" to="." method="_on_battle_action_button_4_pressed"]
-[connection signal="pressed" from="AttackStation/ActionStation/BattleActionButton5" to="." method="_on_battle_action_button_5_pressed"]
-[connection signal="button_down" from="AttackStation/ActionStation/ShredItButton" to="AttackStation/ActionStation/ShredItButton" method="_on_button_down"]
-[connection signal="button_up" from="AttackStation/ActionStation/ShredItButton" to="AttackStation/ActionStation/ShredItButton" method="_on_button_up"]
-[connection signal="pressed" from="AttackStation/ActionStation/ShredItButton" to="." method="_on_shred_it_button_pressed"]
+[connection signal="eleven" from="UI/Bar" to="." method="_on_bar_eleven"]
+[connection signal="finish" from="UI/NoteSelect" to="." method="_on_note_select_finish"]
+[connection signal="pressed" from="UI/ActionStation/BattleActionButton1" to="." method="_on_battle_action_button_1_pressed"]
+[connection signal="pressed" from="UI/ActionStation/BattleActionButton2" to="." method="_on_battle_action_button_2_pressed"]
+[connection signal="pressed" from="UI/ActionStation/BattleActionButton3" to="." method="_on_battle_action_button_3_pressed"]
+[connection signal="pressed" from="UI/ActionStation/BattleActionButton4" to="." method="_on_battle_action_button_4_pressed"]
+[connection signal="pressed" from="UI/ActionStation/BattleActionButton5" to="." method="_on_battle_action_button_5_pressed"]
+[connection signal="button_down" from="UI/ActionStation/ShredItButton" to="UI/ActionStation/ShredItButton" method="_on_button_down"]
+[connection signal="button_up" from="UI/ActionStation/ShredItButton" to="UI/ActionStation/ShredItButton" method="_on_button_up"]
+[connection signal="pressed" from="UI/ActionStation/ShredItButton" to="." method="_on_shred_it_button_pressed"]
