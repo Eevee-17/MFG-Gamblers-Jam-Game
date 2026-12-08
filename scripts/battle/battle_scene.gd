@@ -211,6 +211,16 @@ func attack_player(attack_damage):
 	player.damage(attack_damage)
 
 
+func player_died():
+	var tree = get_tree()
+	while (enemy_handler.is_attacking()):
+		await tree.create_timer(1.0).timeout
+	
+	await tree.create_timer(1.0).timeout
+	# TODO: death animation
+	tree.change_scene_to_file("res://scenes/game_over.tscn")
+
+
 func _on_bar_eleven() -> void:
 	# flash screen white
 	var flash = ColorRect.new()

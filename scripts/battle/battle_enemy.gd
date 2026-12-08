@@ -20,7 +20,7 @@ var MAX_HEALTH_RANGES = {
 	"3": [150, 200],
 }
 var ATTACK_RANGES = {
-	"0": [5, 15],
+	"0": [10, 15],
 	"1": [5, 20],
 	"2": [10, 20],
 	"3": [15, 25],
@@ -44,19 +44,20 @@ func _ready() -> void:
 	enemy_handler = run_path_follower.get_parent().get_parent()
 	battle_scene = enemy_handler.get_parent()
 	
-	change_enemy_type()
-	prepped_attack = prepare_attack()
+	change_enemy_type(0)
 	
 	hp_bar.set_enemy_font()
 	hp_bar.show()
 
 
-func change_enemy_type():
-	enemy_type_id = str(self.frame)
+func change_enemy_type(id):
+	self.frame = id
+	enemy_type_id = str(id)
 	max_health = randi_range(MAX_HEALTH_RANGES[enemy_type_id][0], MAX_HEALTH_RANGES[enemy_type_id][1])
 	current_health = max_health
 	hp_bar = get_node("HealthBar")
 	hp_bar.update(current_health, max_health)
+	prepped_attack = prepare_attack()
 
 
 func _process(delta: float) -> void:
@@ -108,6 +109,8 @@ func prepare_attack():
 	
 	match new_attack["type"]:
 		AttackType.ATTACK:
+			print(enemy_type_id)
+			print(ATTACK_RANGES[enemy_type_id])
 			new_attack["amount"] = randf_range(ATTACK_RANGES[enemy_type_id][0], ATTACK_RANGES[enemy_type_id][1])
 		AttackType.INCREASE_SELF_STAT:
 			new_attack["amount"] = 0

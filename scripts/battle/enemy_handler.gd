@@ -23,8 +23,7 @@ func _ready() -> void:
 	battle_scene = get_parent()
 	
 	for enemy in enemies:
-		enemy.frame = randi_range(0, 3)
-		enemy.change_enemy_type()
+		enemy.change_enemy_type(randi_range(0, 3))
 
 
 

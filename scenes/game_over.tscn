@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bdfemxlf8g843"]
+
+[ext_resource type="Script" uid="uid://dadbylonkwjr6" path="res://scripts/game_over.gd" id="1_wqhvx"]
+[ext_resource type="Texture2D" uid="uid://b461tuiga3r4s" path="res://assets/ui/PA-game_over.png" id="1_xeevv"]
+
+[node name="GameOver" type="Node2D" unique_id=94513251]
+script = ExtResource("1_wqhvx")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=936469474]
+
+[node name="Background" type="ColorRect" parent="CanvasLayer" unique_id=363496935]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="GameOverIcon" type="Sprite2D" parent="CanvasLayer" unique_id=956179190]
+position = Vector2(960, 540)
+texture = ExtResource("1_xeevv")
+
+[node name="QuitButton" type="Button" parent="CanvasLayer" unique_id=859039060]
+offset_left = 735.0
+offset_top = 618.0
+offset_right = 854.0
+offset_bottom = 687.0
+theme_override_font_sizes/font_size = 60
+text = "Quit"
+
+[connection signal="pressed" from="CanvasLayer/QuitButton" to="." method="_on_quit_button_pressed"]
