@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dpbsetljgc73e" path="res://scripts/battle/battle_scene.gd" id="1_8qdv8"]
 [ext_resource type="PackedScene" uid="uid://coo40pvoay0pd" path="res://scenes/battle/battle_player.tscn" id="1_kinr6"]
+[ext_resource type="AudioStream" uid="uid://4uq6giate3cb" path="res://sounds/samples/OVDRV60A.wav" id="2_mpswg"]
 [ext_resource type="Texture2D" uid="uid://caf2bidsm5kki" path="res://assets/CA-background_1.png" id="2_pxwbd"]
 [ext_resource type="PackedScene" uid="uid://dkbuisn26hfqo" path="res://scenes/battle/battle_enemy.tscn" id="2_rca61"]
 [ext_resource type="PackedScene" uid="uid://bvlokhye8kbfb" path="res://scenes/battle/bar.tscn" id="3_rca61"]
@@ -49,6 +50,7 @@ shader_parameter/y_time_offset = 0.0
 
 [node name="BattleScene" type="Node2D" unique_id=1320447679]
 script = ExtResource("1_8qdv8")
+note_sample = ExtResource("2_mpswg")
 
 [node name="CaBackground1" type="Sprite2D" parent="." unique_id=1037751441]
 position = Vector2(960, 540)
@@ -147,7 +149,7 @@ offset_top = 465.0
 offset_right = 58.0
 offset_bottom = 530.0
 
-[node name="CrankItButton" type="Button" parent="AttackStation/ActionStation" unique_id=443278189]
+[node name="ShredItButton" type="Button" parent="AttackStation/ActionStation" unique_id=443278189]
 material = SubResource("ShaderMaterial_3511k")
 layout_mode = 0
 offset_left = -153.0
@@ -160,9 +162,28 @@ script = ExtResource("10_3511k")
 icon_unpressed = ExtResource("9_7hnyd")
 icon_pressed = ExtResource("11_puhd7")
 
-[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=269252529]
+[node name="ShredItText" type="ColorRect" parent="AttackStation" unique_id=363743562]
+layout_mode = 0
+offset_left = 423.0
+offset_top = 420.0
+offset_right = 1350.0
+offset_bottom = 744.0
+color = Color(1, 1, 1, 0.7529412)
+
+[node name="Label" type="Label" parent="AttackStation/ShredItText" unique_id=2039056404]
+layout_mode = 0
+offset_right = 930.0
+offset_bottom = 309.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 100
+text = "7 SECONDS TO PRESS AS MANY
+LETTERS AS YOU CAN TO
+ABSOLUTELY SHRED IT!!!"
+horizontal_alignment = 1
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1775335719]
 stream = ExtResource("13_puhd7")
-volume_db = 7.0
 
 [connection signal="done_with_damage_or_death" from="Enemies/Enemy1RunPath/PathFollow2D/BattleEnemy" to="Enemies" method="_on_battle_enemy_1_done_with_damage_or_death"]
 [connection signal="done_with_damage_or_death" from="Enemies/Enemy2RunPath/PathFollow2D/BattleEnemy" to="Enemies" method="_on_battle_enemy_2_done_with_damage_or_death"]
@@ -174,6 +195,6 @@ volume_db = 7.0
 [connection signal="pressed" from="AttackStation/ActionStation/BattleActionButton3" to="." method="_on_battle_action_button_3_pressed"]
 [connection signal="pressed" from="AttackStation/ActionStation/BattleActionButton4" to="." method="_on_battle_action_button_4_pressed"]
 [connection signal="pressed" from="AttackStation/ActionStation/BattleActionButton5" to="." method="_on_battle_action_button_5_pressed"]
-[connection signal="button_down" from="AttackStation/ActionStation/CrankItButton" to="AttackStation/ActionStation/CrankItButton" method="_on_button_down"]
-[connection signal="button_up" from="AttackStation/ActionStation/CrankItButton" to="AttackStation/ActionStation/CrankItButton" method="_on_button_up"]
-[connection signal="pressed" from="AttackStation/ActionStation/CrankItButton" to="." method="_on_crank_it_button_pressed"]
+[connection signal="button_down" from="AttackStation/ActionStation/ShredItButton" to="AttackStation/ActionStation/ShredItButton" method="_on_button_down"]
+[connection signal="button_up" from="AttackStation/ActionStation/ShredItButton" to="AttackStation/ActionStation/ShredItButton" method="_on_button_up"]
+[connection signal="pressed" from="AttackStation/ActionStation/ShredItButton" to="." method="_on_shred_it_button_pressed"]

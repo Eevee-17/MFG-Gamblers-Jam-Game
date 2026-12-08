@@ -18,6 +18,6 @@ offset_right = 16.0
 offset_bottom = 16.0
 color = Color(0.32941177, 0.6862745, 1, 0.37254903)
 
-[node name="SamplePlayer" type="AudioStreamPlayer2D" parent="." unique_id=1613440690]
+[node name="SamplePlayer" type="AudioStreamPlayer" parent="." unique_id=1518321805]
 stream = ExtResource("2_067ot")
-volume_db = -7.0
+volume_db = -10.0
