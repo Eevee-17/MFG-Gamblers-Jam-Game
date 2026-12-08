@@ -4,6 +4,7 @@ extends Node2D
 enum State {
 	SELECT_ACTION,
 	SELECT_ATTACK,
+	SELECT_ENEMIES,
 	NOTE_SELECT,
 	SHRED_IT_ATTACK,
 	PLAYER_ATTACKING,
@@ -43,6 +44,7 @@ var bar
 var shred_it_button
 var shred_it_text
 var music
+var enemies_selected
 
 var shred_it_damage = 0
 
@@ -76,16 +78,17 @@ func change_state(s):
 			
 			if (bar.get_level() == 11):
 				shred_it_button.show()
-		State.NOTE_SELECT:
-			note_select.enable()
-			note_select.show()
-			shred_it_button.hide()
-			
+		State.SELECT_ENEMIES:
 			action_buttons[0].hide()
 			action_buttons[1].hide()
 			action_buttons[2].hide()
 			action_buttons[3].hide()
 			action_buttons[4].hide()
+			
+			enemy_handler.select_enemies()
+		State.NOTE_SELECT:
+			note_select.enable()
+			note_select.show()
 			
 			music.volume_db = -7
 		State.SHRED_IT_ATTACK:
@@ -140,6 +143,8 @@ func _process(delta: float) -> void:
 			pass
 		State.SELECT_ATTACK:
 			pass
+		State.SELECT_ENEMIES:
+			pass
 		State.NOTE_SELECT:
 			pass
 		State.SHRED_IT_ATTACK:
@@ -175,21 +180,6 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		)
 
 
-func damage_done_to_enemy(enemy):
-	if (enemy.is_dead()):
-		bar.increase_level(1)
-	
-	enemies = enemy_handler.get_enemies_list()
-	if (state != State.SHRED_IT_ATTACK): # FYI: the shred it attack does other logic (damage_done_to_enemies())
-		if (len(enemies) == 0):
-			change_state(State.PLAYER_FINISHING_BATTLE)
-			print("all enemies killed")
-			finish_battle = true
-			player.get_node("HealthBar").hide()
-		change_state(State.ENEMY_ATTACKING)
-		enemy_handler.enemy_attack()
-
-
 func damage_done_to_enemies(enemy_list):
 	enemies = enemy_handler.get_enemies_list()
 	if (len(enemies) == 0):
@@ -221,6 +211,21 @@ func player_died():
 	tree.change_scene_to_file("res://scenes/game_over.tscn")
 
 
+func done_selecting_enemies(new_enemies_selected):
+	enemies_selected = new_enemies_selected
+	change_state(State.NOTE_SELECT)
+	
+	match selected_attack:
+		Attack.PLUCK:
+			note_select.run_pluck()
+		Attack.POWER_CHORD:
+			note_select.run_power_chord()
+		Attack.VIBRATO:
+			pass
+		Attack.SLIDE:
+			pass
+
+
 func _on_bar_eleven() -> void:
 	# flash screen white
 	var flash = ColorRect.new()
@@ -240,8 +245,9 @@ func _on_battle_action_button_1_pressed() -> void:
 			change_state(State.SELECT_ATTACK)
 		State.SELECT_ATTACK:
 			selected_attack = Attack.PLUCK
-			change_state(State.NOTE_SELECT)
-			note_select.run_pluck()
+			change_state(State.SELECT_ENEMIES)
+		State.SELECT_ENEMIES:
+			pass
 		State.NOTE_SELECT:
 			pass
 		State.SHRED_IT_ATTACK:
@@ -260,8 +266,9 @@ func _on_battle_action_button_2_pressed() -> void:
 			pass
 		State.SELECT_ATTACK:
 			selected_attack = Attack.POWER_CHORD
-			change_state(State.NOTE_SELECT)
-			note_select.run_power_chord()
+			change_state(State.SELECT_ENEMIES)
+		State.SELECT_ENEMIES:
+			pass
 		State.NOTE_SELECT:
 			pass
 		State.SHRED_IT_ATTACK:
@@ -280,7 +287,9 @@ func _on_battle_action_button_3_pressed() -> void:
 			pass
 		State.SELECT_ATTACK:
 			selected_attack = Attack.VIBRATO
-			change_state(State.NOTE_SELECT)
+			change_state(State.SELECT_ENEMIES)
+		State.SELECT_ENEMIES:
+			pass
 		State.NOTE_SELECT:
 			pass
 		State.SHRED_IT_ATTACK:
@@ -299,7 +308,9 @@ func _on_battle_action_button_4_pressed() -> void:
 			pass
 		State.SELECT_ATTACK:
 			selected_attack = Attack.SLIDE
-			change_state(State.NOTE_SELECT)
+			change_state(State.SELECT_ENEMIES)
+		State.SELECT_ENEMIES:
+			pass
 		State.NOTE_SELECT:
 			pass
 		State.SHRED_IT_ATTACK:
@@ -318,6 +329,8 @@ func _on_battle_action_button_5_pressed() -> void:
 			get_tree().quit()
 		State.SELECT_ATTACK:
 			change_state(State.SELECT_ACTION)
+		State.SELECT_ENEMIES:
+			pass
 		State.NOTE_SELECT:
 			pass
 		State.SHRED_IT_ATTACK:
@@ -341,7 +354,8 @@ func _on_shred_it_button_pressed() -> void:
 	await get_tree().create_timer(SHRED_IT_TIME).timeout
 	shred_it_text.hide()
 	
-	enemy_handler.damage_all(min(shred_it_damage, SHRED_IT_MAX_DAMAGE))
+	enemies_selected = enemy_handler.get_if_enemies_existing()
+	enemy_handler.damage_many(enemies_selected, min(shred_it_damage, SHRED_IT_MAX_DAMAGE), true)
 
 
 func _on_note_select_finish(attack_damage: float, success: float) -> void:
@@ -349,7 +363,7 @@ func _on_note_select_finish(attack_damage: float, success: float) -> void:
 	print("attack damage: ", attack_damage, "; success: ", success)
 	
 	# TODO: animate attack done
-	enemies[0].damage(attack_damage) # TODO: multiple enemy support, but this means that we might need to have the player select an emeny to attack, or just do AOE
+	enemy_handler.damage_many(enemies_selected, attack_damage)
 	
 	# decrease/increase bar level based on success
 	if (success <= 0):

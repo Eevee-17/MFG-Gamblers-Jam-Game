@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://caf2bidsm5kki"
-path="res://.godot/imported/CA-background_1.png-ac3cbca8e155d8ff12a0832785f7374e.ctex"
+uid="uid://dgqun4cu1hpx7"
+path="res://.godot/imported/PA-select_enemy_selected_hover_1.png-4a62aab66746bc3779e7d1cb41f7352e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/CA-background_1.png"
-dest_files=["res://.godot/imported/CA-background_1.png-ac3cbca8e155d8ff12a0832785f7374e.ctex"]
+source_file="res://assets/ui/buttons/PA-select_enemy_selected_hover_1.png"
+dest_files=["res://.godot/imported/PA-select_enemy_selected_hover_1.png-4a62aab66746bc3779e7d1cb41f7352e.ctex"]
 
 [params]
 
