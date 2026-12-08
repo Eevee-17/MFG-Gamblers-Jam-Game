@@ -52,7 +52,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"grass",
-"speed": 4.28
+"speed": 5.7
 }]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3511k"]
