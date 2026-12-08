@@ -5,10 +5,14 @@ extends Label
 @export var enemy_font: FontFile
 @export var damage_popup_time: float = 0.1
 @export var damage_popup_hold_time: float = 0.9
+@export var popup_max_offset: float = 200.0
 
 
 func _ready() -> void:
 	self.scale = Vector2.ZERO
+	
+	self.position.x = randf_range(-popup_max_offset, popup_max_offset)
+	self.position.y = randf_range(-popup_max_offset, popup_max_offset)
 	
 	var boing_tween = create_tween()
 	boing_tween.tween_property(self, "scale", Vector2.ONE, damage_popup_time)
