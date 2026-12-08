@@ -40,8 +40,10 @@ func enemy_attack():
 		var enemy = enemies[enemy_i]
 		if (enemy_i == len(enemies) - 1):
 			attacking = false
+		
+		await get_tree().create_timer(1.0).timeout
 		# TODO: animate enemy attack
-		await battle_scene.attack_player(enemy.attack()["amount"])
+		battle_scene.attack_player(enemy.attack()["amount"])
 
 
 func damage_all(attack_damage):
