@@ -11,11 +11,15 @@
 [ext_resource type="Texture2D" uid="uid://l82xkupcuvlf" path="res://assets/environment/rifforia_front_1.png" id="7_7s01p"]
 [ext_resource type="PackedScene" uid="uid://di4nafv7j0c1y" path="res://scenes/battle/battle_action_button.tscn" id="7_svpld"]
 [ext_resource type="Texture2D" uid="uid://w1dka0041772" path="res://assets/environment/rifforia_front_2.png" id="8_tc5fe"]
-[ext_resource type="Texture2D" uid="uid://doxysbmu6y6m1" path="res://assets/ui/attack/PA-crank_it_attack.png" id="9_7hnyd"]
 [ext_resource type="Shader" uid="uid://dx5ll6wedp0xy" path="res://shaders/shake.gdshader" id="9_puhd7"]
 [ext_resource type="Script" uid="uid://daof4jgk5ex67" path="res://scripts/battle/crank_it_button.gd" id="10_3511k"]
-[ext_resource type="Texture2D" uid="uid://gbrof6mvf217" path="res://assets/ui/attack/PA-crank_it_attack-pressed.png" id="11_puhd7"]
+[ext_resource type="Texture2D" uid="uid://bq7cbijwaay28" path="res://assets/ui/buttons/ultimate_button_1.png" id="13_7s01p"]
 [ext_resource type="AudioStream" uid="uid://6ff5utj570e" path="res://sounds/music/mus_battle_1.ogg" id="13_puhd7"]
+[ext_resource type="Texture2D" uid="uid://c5k01ppx562lb" path="res://assets/ui/buttons/ultimate_button_2.png" id="15_43ebt"]
+[ext_resource type="Texture2D" uid="uid://cauqdhj6svpkj" path="res://assets/ui/buttons/ultimate_button_hover_1.png" id="16_mjiip"]
+[ext_resource type="Texture2D" uid="uid://cutxnv5qc4jrw" path="res://assets/ui/buttons/ultimate_button_hover_2.png" id="17_22msv"]
+[ext_resource type="Texture2D" uid="uid://dwmsqoffj0f8w" path="res://assets/ui/buttons/ultimate_button_press_1.png" id="18_xxdit"]
+[ext_resource type="Texture2D" uid="uid://dj2l6tt5hdh4a" path="res://assets/ui/buttons/ultimate_button_press_2.png" id="19_k0vga"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_h7skt"]
 animations = [{
@@ -63,6 +67,27 @@ shader_parameter/x_time_offset = 0.0
 shader_parameter/y_amplitude = 2.0
 shader_parameter/y_frequency = 11.0
 shader_parameter/y_time_offset = 0.0
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_7s01p"]
+frames = 2
+speed_scale = 5.7
+frame_0/texture = ExtResource("13_7s01p")
+frame_1/texture = ExtResource("15_43ebt")
+frame_1/duration = 1.0
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_tc5fe"]
+frames = 2
+speed_scale = 5.7
+frame_0/texture = ExtResource("16_mjiip")
+frame_1/texture = ExtResource("17_22msv")
+frame_1/duration = 1.0
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_tpsmh"]
+frames = 2
+speed_scale = 5.7
+frame_0/texture = ExtResource("18_xxdit")
+frame_1/texture = ExtResource("19_k0vga")
+frame_1/duration = 1.0
 
 [node name="BattleScene" type="Node2D" unique_id=1320447679]
 script = ExtResource("1_8qdv8")
@@ -116,6 +141,7 @@ curve = SubResource("Curve2D_3511k")
 [node name="PathFollow2D" type="PathFollow2D" parent="PlayerRunPath" unique_id=1686447654]
 
 [node name="BattlePlayer" parent="PlayerRunPath/PathFollow2D" unique_id=277668497 instance=ExtResource("1_kinr6")]
+position = Vector2(-90.43118, 55.04507)
 scale = Vector2(1, 1)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=789540162]
@@ -137,51 +163,64 @@ offset_bottom = 930.0
 
 [node name="BattleActionButton1" parent="UI/ActionStation" unique_id=603033526 instance=ExtResource("7_svpld")]
 layout_mode = 0
-offset_left = -9.0
-offset_top = 60.0
-offset_right = 96.0
-offset_bottom = 125.0
+offset_left = -120.0
+offset_top = 15.0
+offset_right = 198.0
+offset_bottom = 126.0
 
 [node name="BattleActionButton2" parent="UI/ActionStation" unique_id=2071108053 instance=ExtResource("7_svpld")]
 layout_mode = 0
-offset_left = 59.0
-offset_top = 156.0
-offset_right = 164.0
-offset_bottom = 221.0
+offset_left = -18.0
+offset_top = 116.0
+offset_right = 300.0
+offset_bottom = 227.0
 
 [node name="BattleActionButton3" parent="UI/ActionStation" unique_id=1603497540 instance=ExtResource("7_svpld")]
 layout_mode = 0
-offset_left = 96.0
-offset_top = 274.0
-offset_right = 201.0
-offset_bottom = 339.0
+offset_left = 31.0
+offset_top = 215.0
+offset_right = 349.0
+offset_bottom = 326.0
 
 [node name="BattleActionButton4" parent="UI/ActionStation" unique_id=1855746394 instance=ExtResource("7_svpld")]
 layout_mode = 0
-offset_left = 27.0
-offset_top = 375.0
-offset_right = 132.0
-offset_bottom = 440.0
+offset_left = -74.0
+offset_top = 315.0
+offset_right = 244.0
+offset_bottom = 426.0
 
 [node name="BattleActionButton5" parent="UI/ActionStation" unique_id=1545478954 instance=ExtResource("7_svpld")]
 layout_mode = 0
-offset_left = -47.0
-offset_top = 465.0
-offset_right = 58.0
-offset_bottom = 530.0
+offset_left = -147.0
+offset_top = 412.0
+offset_right = 171.0
+offset_bottom = 523.0
 
 [node name="ShredItButton" type="Button" parent="UI/ActionStation" unique_id=443278189]
 material = SubResource("ShaderMaterial_3511k")
 layout_mode = 0
-offset_left = -174.0
-offset_top = 215.0
-offset_right = 36.0
-offset_bottom = 317.0
-icon = ExtResource("9_7hnyd")
+offset_left = -372.0
+offset_top = 153.0
+offset_right = -54.0
+offset_bottom = 324.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 40
+text = "
+SHRED IT ATTACK
+CRANKED TO 11!!"
+icon = SubResource("AnimatedTexture_7s01p")
 flat = true
+icon_alignment = 1
 script = ExtResource("10_3511k")
-icon_unpressed = ExtResource("9_7hnyd")
-icon_pressed = ExtResource("11_puhd7")
+icon_unpressed = SubResource("AnimatedTexture_7s01p")
+icon_hover = SubResource("AnimatedTexture_tc5fe")
+icon_pressed = SubResource("AnimatedTexture_tpsmh")
 
 [node name="ShredItText" type="ColorRect" parent="UI" unique_id=363743562]
 visible = false
@@ -221,4 +260,6 @@ layer = 5
 [connection signal="pressed" from="UI/ActionStation/BattleActionButton5" to="." method="_on_battle_action_button_5_pressed"]
 [connection signal="button_down" from="UI/ActionStation/ShredItButton" to="UI/ActionStation/ShredItButton" method="_on_button_down"]
 [connection signal="button_up" from="UI/ActionStation/ShredItButton" to="UI/ActionStation/ShredItButton" method="_on_button_up"]
+[connection signal="mouse_entered" from="UI/ActionStation/ShredItButton" to="UI/ActionStation/ShredItButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="UI/ActionStation/ShredItButton" to="UI/ActionStation/ShredItButton" method="_on_mouse_exited"]
 [connection signal="pressed" from="UI/ActionStation/ShredItButton" to="." method="_on_shred_it_button_pressed"]

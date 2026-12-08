@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://di4nafv7j0c1y"]
 
-[ext_resource type="Texture2D" uid="uid://dv58iom1btigf" path="res://assets/ui/CA-action_button.png" id="1_835lw"]
-[ext_resource type="Texture2D" uid="uid://dr32ycqy3qwmb" path="res://assets/ui/CA-action_button-pressed.png" id="3_idx8p"]
+[ext_resource type="Texture2D" uid="uid://bowmckuyssu7v" path="res://assets/ui/buttons/action_button.png" id="1_idx8p"]
+[ext_resource type="Texture2D" uid="uid://dkslqlra0ewrp" path="res://assets/ui/buttons/action_button_press.png" id="3_cetfn"]
+[ext_resource type="Texture2D" uid="uid://doxswgud20nu0" path="res://assets/ui/buttons/action_button_hover.png" id="3_hcqne"]
 [ext_resource type="Script" uid="uid://bqwgy3l6mhq2f" path="res://scripts/battle/battle_action_button.gd" id="3_qct45"]
 
 [node name="BattleActionButton" type="Button" unique_id=1545478954]
@@ -12,12 +13,15 @@ theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 2
-icon = ExtResource("1_835lw")
+icon = ExtResource("1_idx8p")
 flat = true
 icon_alignment = 1
 script = ExtResource("3_qct45")
-icon_unpressed = ExtResource("1_835lw")
-icon_pressed = ExtResource("3_idx8p")
+icon_unpressed = ExtResource("1_idx8p")
+icon_hover = ExtResource("3_hcqne")
+icon_pressed = ExtResource("3_cetfn")
 
 [connection signal="button_down" from="." to="." method="_on_button_down"]
 [connection signal="button_up" from="." to="." method="_on_button_up"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
