@@ -65,6 +65,8 @@ func change_state(s):
 			action_buttons[2].text = "Crank"
 			action_buttons[3].text = "Defend"
 			action_buttons[4].text = "Quit"
+			
+			music.volume_db = 0
 		State.SELECT_ATTACK:
 			action_buttons[0].text = "PLUCK"
 			action_buttons[1].text = "POWER CHORD"
@@ -201,6 +203,7 @@ func damage_done_to_enemies(enemy_list):
 
 func damage_done_to_player():
 	if (!enemy_handler.is_attacking()):
+		await get_tree().create_timer(1.0).timeout
 		change_state(State.SELECT_ACTION)
 
 

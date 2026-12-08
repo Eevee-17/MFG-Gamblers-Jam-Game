@@ -5,7 +5,7 @@ extends Label
 @export var enemy_font: FontFile
 @export var damage_popup_time: float = 0.1
 @export var damage_popup_hold_time: float = 0.9
-@export var popup_max_offset: float = 200.0
+@export var popup_max_offset: float = 100.0
 
 
 func _ready() -> void:
