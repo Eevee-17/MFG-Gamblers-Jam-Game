@@ -1,6 +1,5 @@
 extends AnimatedSprite2D
 
-
 signal done_with_damage_or_death
 
 
@@ -10,6 +9,8 @@ enum AttackType {
 	DECREASE_PLAYER_STAT = 2,
 }
 
+
+@export var damage_popup_scene: PackedScene
 
 var RUN_PATH_SPEED = 1.0
 var MAX_HEALTH_RANGES = {
@@ -71,6 +72,11 @@ func _process(delta: float) -> void:
 
 
 func damage(attack_damage):
+	var damage_popup = damage_popup_scene.instantiate()
+	damage_popup.set_enemy_font()
+	damage_popup.set_amount(-attack_damage)
+	add_child(damage_popup)
+	
 	current_health -= attack_damage
 	# TODO: damage animation
 	hp_bar.update(current_health, max_health)

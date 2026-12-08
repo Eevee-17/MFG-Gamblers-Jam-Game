@@ -152,10 +152,10 @@ offset_bottom = 530.0
 [node name="ShredItButton" type="Button" parent="AttackStation/ActionStation" unique_id=443278189]
 material = SubResource("ShaderMaterial_3511k")
 layout_mode = 0
-offset_left = -153.0
-offset_top = 143.0
-offset_right = 57.0
-offset_bottom = 245.0
+offset_left = -174.0
+offset_top = 215.0
+offset_right = 36.0
+offset_bottom = 317.0
 icon = ExtResource("9_7hnyd")
 flat = true
 script = ExtResource("10_3511k")
