@@ -1,3 +1,32 @@
 [gd_scene format=3 uid="uid://dd4go31kgg56o"]
 
+[ext_resource type="Texture2D" uid="uid://ct4rp08foln4a" path="res://icon.svg" id="1_k2c4c"]
+[ext_resource type="Script" uid="uid://dv3704mer3c5v" path="res://scenes/overworld/character_body_2d.gd" id="1_n3lcv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6213m"]
+radius = 99.849884
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6213m"]
+
 [node name="Overworld" type="Node2D" unique_id=1700874827]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1618123815]
+position = Vector2(-7, 271)
+script = ExtResource("1_n3lcv")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1493209000]
+position = Vector2(1, -124)
+scale = Vector2(1.382812, 1.5491654)
+texture = ExtResource("1_k2c4c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=47944690]
+position = Vector2(0, -120)
+shape = SubResource("CircleShape2D_6213m")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=252238130]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1766990357]
+position = Vector2(-9, 294)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1922577263]
+shape = SubResource("WorldBoundaryShape2D_6213m")
