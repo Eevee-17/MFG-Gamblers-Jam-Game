@@ -22,7 +22,7 @@ enum Attack {
 
 @export var ELEVEN_FLASH_LENGTH = 0.5
 @export var PLAYER_RUN_PATH_SPEED = 1.0
-@export var SHRED_IT_TIME = 7.0
+@export var SHRED_IT_TIME = 11.0
 @export var SHRED_IT_MAX_DAMAGE = 300.0
 
 @export var note_sample: AudioStream
