@@ -21,6 +21,8 @@ func is_selected():
 
 func reset_selected():
 	selected = false
+	self.text = UNSELECTED_TEXT
+	_on_mouse_exited()
 
 
 func _on_button_down() -> void:

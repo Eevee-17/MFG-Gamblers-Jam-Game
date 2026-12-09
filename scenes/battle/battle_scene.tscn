@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://4uq6giate3cb" path="res://sounds/samples/OVDRV60A.wav" id="2_mpswg"]
 [ext_resource type="PackedScene" uid="uid://dkbuisn26hfqo" path="res://scenes/battle/battle_enemy.tscn" id="2_rca61"]
 [ext_resource type="Texture2D" uid="uid://dbkdej5hgm65a" path="res://assets/environment/rifforia_forest.png" id="3_7i1my"]
+[ext_resource type="Shader" uid="uid://dunpshmk287k5" path="res://shaders/silhouette.gdshader" id="3_22msv"]
 [ext_resource type="PackedScene" uid="uid://bvlokhye8kbfb" path="res://scenes/battle/bar.tscn" id="3_rca61"]
 [ext_resource type="Script" uid="uid://wcmmagdcayxu" path="res://scripts/battle/enemy_handler.gd" id="4_ww1p6"]
 [ext_resource type="PackedScene" uid="uid://bwecdrwlojujx" path="res://scenes/battle/note_select.tscn" id="6_rum4d"]
@@ -21,6 +22,10 @@
 [ext_resource type="Texture2D" uid="uid://cutxnv5qc4jrw" path="res://assets/ui/buttons/ultimate_button_hover_2.png" id="17_22msv"]
 [ext_resource type="Texture2D" uid="uid://dwmsqoffj0f8w" path="res://assets/ui/buttons/ultimate_button_press_1.png" id="18_xxdit"]
 [ext_resource type="Texture2D" uid="uid://dj2l6tt5hdh4a" path="res://assets/ui/buttons/ultimate_button_press_2.png" id="19_k0vga"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mjiip"]
+shader = ExtResource("3_22msv")
+shader_parameter/swap_bw = false
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_h7skt"]
 animations = [{
@@ -93,6 +98,7 @@ frame_1/duration = 1.0
 [node name="BattleScene" type="Node2D" unique_id=1320447679]
 script = ExtResource("1_8qdv8")
 note_sample = ExtResource("2_mpswg")
+silhouette_shader_material = SubResource("ShaderMaterial_mjiip")
 
 [node name="ForegroundLayer" type="CanvasLayer" parent="." unique_id=1472995221]
 
@@ -152,7 +158,7 @@ icon = ExtResource("8_mjiip")
 flat = true
 icon_alignment = 1
 
-[node name="Label" type="Label" parent="Enemies/FinishSelectingButton" unique_id=1865548123]
+[node name="Note" type="Label" parent="Enemies/FinishSelectingButton" unique_id=1865548123]
 layout_mode = 0
 offset_left = 65.0
 offset_top = 118.0

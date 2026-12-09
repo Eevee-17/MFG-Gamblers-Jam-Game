@@ -27,6 +27,8 @@ enum Attack {
 
 @export var note_sample: AudioStream
 
+@export var silhouette_shader_material: ShaderMaterial
+
 var SAMPLE_PITCH_SCALES = [1.34,	1.27,	1.13,	1.0,	0.95,	0.85,	0.75,	0.67,	0.63]
 						#  F4, 		E4,		D4,		C4,		B4,		A4,		G3,		F3,		E3
 
@@ -45,6 +47,7 @@ var shred_it_button
 var shred_it_text
 var music
 var enemies_selected
+var overlay_layer
 
 var shred_it_damage = 0
 
@@ -126,6 +129,7 @@ func _ready() -> void:
 	shred_it_text.hide()
 	music = get_node("Music")
 	music.playing = true
+	overlay_layer = get_node("OverlayLayer")
 	
 	change_state(State.SELECT_ACTION)
 
@@ -208,6 +212,33 @@ func player_died():
 	
 	await tree.create_timer(1.0).timeout
 	# TODO: death animation
+	
+	var mask_background = ColorRect.new()
+	mask_background.set_anchors_preset(Control.PRESET_FULL_RECT)
+	mask_background.color = Color(0.0, 1.0, 0.0, 1.0)
+	
+	var post_canvas = CanvasLayer.new()
+	post_canvas.layer = 10
+	var post = ColorRect.new()
+	post.set_anchors_preset(Control.PRESET_FULL_RECT)
+	post.material = silhouette_shader_material
+	post_canvas.add_child(post)
+	
+	overlay_layer.add_child(mask_background)
+	player.reparent(overlay_layer)
+	overlay_layer.add_child(post_canvas)
+	
+	for child in player.get_children():
+		player.remove_child(child)
+		child.queue_free()
+	
+	music.playing = false
+	
+	silhouette_shader_material.set_shader_parameter("swap_bw", true)
+	await tree.create_timer(0.05).timeout
+	silhouette_shader_material.set_shader_parameter("swap_bw", false)
+	await tree.create_timer(1.0).timeout
+	
 	tree.change_scene_to_file("res://scenes/game_over.tscn")
 
 
@@ -230,7 +261,7 @@ func _on_bar_eleven() -> void:
 	# flash screen white
 	var flash = ColorRect.new()
 	flash.set_anchors_preset(Control.PRESET_FULL_RECT)
-	get_node("OverlayLayer").add_child(flash)
+	overlay_layer.add_child(flash)
 	
 	var flash_tween = create_tween()
 	flash_tween.tween_property(flash, "modulate:a", 0.0, ELEVEN_FLASH_LENGTH)

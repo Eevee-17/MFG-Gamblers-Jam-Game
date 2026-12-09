@@ -44,6 +44,7 @@ func select_enemies():
 
 
 func enemy_attack():
+	var tree = get_tree()
 	attacking = true
 	enemies = get_enemies_list()
 	
@@ -52,25 +53,26 @@ func enemy_attack():
 		if (enemy_i == len(enemies) - 1):
 			attacking = false
 		
-		await get_tree().create_timer(1.0).timeout
+		await tree.create_timer(1.0).timeout
 		# TODO: animate enemy attack
 		battle_scene.attack_player(enemy.attack()["amount"])
 	
-	await get_tree().create_timer(1.0).timeout
+	await tree.create_timer(1.0).timeout
 
 
 func damage_many(enemies_selected, attack_damage, dont_split_damage := false):
 	enemies_responded_as_done = [false, false, false]
 	enemies = get_enemies_list()
 	
+	var selected_count = 0
+	for selected in enemies_selected:
+		if (selected):
+			selected_count += 1
+	
 	var adjusted_attack_damage
 	if (dont_split_damage):
 		adjusted_attack_damage = attack_damage
 	else:
-		var selected_count = 0
-		for selected in enemies_selected:
-			if (selected):
-				selected_count += 1
 		adjusted_attack_damage = attack_damage / selected_count
 	
 	for enemy_i in range(len(enemies)):
@@ -84,10 +86,9 @@ func damage_many(enemies_selected, attack_damage, dont_split_damage := false):
 		for enemy_response in enemies_responded_as_done:
 			if (enemy_response):
 				enemies_responded += 1
-		if (enemies_responded_as_done[0] == enemies_selected[0]
-			and enemies_responded_as_done[1] == enemies_selected[1]
-			and enemies_responded_as_done[2] == enemies_selected[2]):
-				break
+		
+		if (enemies_responded == selected_count):
+			break
 	
 	battle_scene.damage_done_to_enemies(enemies) # TODO: make sure this only gets called after all enemies would have died or been damaged
 
