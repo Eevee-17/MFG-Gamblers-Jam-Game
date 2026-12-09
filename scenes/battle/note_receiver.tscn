@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://4hdmv85fp5qu"]
 
 [ext_resource type="Script" uid="uid://bw8nic5hxvovk" path="res://scripts/battle/note_receiver.gd" id="1_vcbbx"]
-[ext_resource type="AudioStream" uid="uid://4uq6giate3cb" path="res://sounds/samples/OVDRV60A.wav" id="2_067ot"]
+[ext_resource type="AudioStream" uid="uid://4uq6giate3cb" path="res://assets/sounds/samples/OVDRV60A.wav" id="2_067ot"]
 
 [node name="NoteReceiver" type="Control" unique_id=979698377]
 layout_mode = 3

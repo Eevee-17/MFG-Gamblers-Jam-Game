@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dadbylonkwjr6" path="res://scripts/game_over.gd" id="1_wqhvx"]
 [ext_resource type="Texture2D" uid="uid://b461tuiga3r4s" path="res://assets/ui/PA-game_over.png" id="1_xeevv"]
+[ext_resource type="AudioStream" uid="uid://b1ynq6aip57ly" path="res://assets/sounds/music/mus_guitargameover.ogg" id="3_tbwuq"]
 
 [node name="GameOver" type="Node2D" unique_id=94513251]
 script = ExtResource("1_wqhvx")
@@ -35,6 +36,11 @@ offset_right = 898.0
 offset_bottom = 683.0
 theme_override_font_sizes/font_size = 60
 text = "Main Menu"
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=565724385]
+stream = ExtResource("3_tbwuq")
+volume_db = -5.0
+autoplay = true
 
 [connection signal="pressed" from="CanvasLayer/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]

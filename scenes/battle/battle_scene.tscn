@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dpbsetljgc73e" path="res://scripts/battle/battle_scene.gd" id="1_8qdv8"]
 [ext_resource type="PackedScene" uid="uid://coo40pvoay0pd" path="res://scenes/battle/battle_player.tscn" id="1_kinr6"]
-[ext_resource type="AudioStream" uid="uid://4uq6giate3cb" path="res://sounds/samples/OVDRV60A.wav" id="2_mpswg"]
+[ext_resource type="AudioStream" uid="uid://4uq6giate3cb" path="res://assets/sounds/samples/OVDRV60A.wav" id="2_mpswg"]
 [ext_resource type="PackedScene" uid="uid://dkbuisn26hfqo" path="res://scenes/battle/battle_enemy.tscn" id="2_rca61"]
 [ext_resource type="Texture2D" uid="uid://dbkdej5hgm65a" path="res://assets/environment/rifforia_forest.png" id="3_7i1my"]
 [ext_resource type="Shader" uid="uid://dunpshmk287k5" path="res://shaders/silhouette.gdshader" id="3_22msv"]
@@ -11,12 +11,11 @@
 [ext_resource type="PackedScene" uid="uid://bwecdrwlojujx" path="res://scenes/battle/note_select.tscn" id="6_rum4d"]
 [ext_resource type="Texture2D" uid="uid://l82xkupcuvlf" path="res://assets/environment/rifforia_front_1.png" id="7_7s01p"]
 [ext_resource type="PackedScene" uid="uid://di4nafv7j0c1y" path="res://scenes/battle/battle_action_button.tscn" id="7_svpld"]
-[ext_resource type="Texture2D" uid="uid://dj371x66r7w8l" path="res://assets/ui/buttons/PA-finish_enemy_selection.png" id="8_mjiip"]
 [ext_resource type="Texture2D" uid="uid://w1dka0041772" path="res://assets/environment/rifforia_front_2.png" id="8_tc5fe"]
 [ext_resource type="Shader" uid="uid://dx5ll6wedp0xy" path="res://shaders/shake.gdshader" id="9_puhd7"]
 [ext_resource type="Script" uid="uid://daof4jgk5ex67" path="res://scripts/battle/crank_it_button.gd" id="10_3511k"]
 [ext_resource type="Texture2D" uid="uid://bq7cbijwaay28" path="res://assets/ui/buttons/ultimate_button_1.png" id="13_7s01p"]
-[ext_resource type="AudioStream" uid="uid://6ff5utj570e" path="res://sounds/music/mus_battle_1.ogg" id="13_puhd7"]
+[ext_resource type="AudioStream" uid="uid://6ff5utj570e" path="res://assets/sounds/music/mus_battle_1.ogg" id="13_puhd7"]
 [ext_resource type="Texture2D" uid="uid://c5k01ppx562lb" path="res://assets/ui/buttons/ultimate_button_2.png" id="15_43ebt"]
 [ext_resource type="FontFile" uid="uid://u2y7my0ljbtr" path="res://assets/fonts/radical_font.ttf" id="15_xxdit"]
 [ext_resource type="Texture2D" uid="uid://cauqdhj6svpkj" path="res://assets/ui/buttons/ultimate_button_hover_1.png" id="16_mjiip"]
@@ -61,6 +60,9 @@ _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 100, -10, 0, 0, 0, 0, 200, 10, 0, 0, 0, 0, 300, -10, 0, 0, 0, 0, 400, 10, 0, 0, 0, 0, 500, -10, 0, 0, 0, 0, 600, 10, 0, 0, 0, 0, 700, -10, 0, 0, 0, 0, 800, 10)
 }
 point_count = 10
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_k0vga"]
+load_path = "res://.godot/imported/PA-finish_enemy_selection.png-1b20fa258f73465630665c366a9e9a4b.ctex"
 
 [sub_resource type="Curve2D" id="Curve2D_3511k"]
 _data = {
@@ -181,7 +183,7 @@ theme_override_constants/line_spacing = -12
 theme_override_font_sizes/font_size = 45
 text = "Finish Selecting Enemies
 To Attack"
-icon = ExtResource("8_mjiip")
+icon = SubResource("CompressedTexture2D_k0vga")
 flat = true
 icon_alignment = 1
 
