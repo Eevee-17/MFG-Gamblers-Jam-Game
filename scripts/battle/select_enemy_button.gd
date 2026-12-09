@@ -8,11 +8,17 @@ extends Button
 @export var icon_selected_hover: AnimatedTexture
 @export var icon_selected_pressed: AnimatedTexture
 
-var UNSELECTED_TEXT = "\nSelect Enemy"
-var SELECTED_TEXT = "\nEnemy Selected"
+var UNSELECTED_TEXT = "Select Enemy"
+var SELECTED_TEXT = "Enemy Selected"
 
 var is_button_down = false
 var selected = false
+var flame
+
+
+func _ready() -> void:
+	flame = get_parent().get_node("SelectButtonFlame")
+	flame.hide()
 
 
 func is_selected():
@@ -67,5 +73,7 @@ func _on_pressed() -> void:
 	selected = !selected
 	if (is_selected()):
 		self.text = SELECTED_TEXT
+		flame.show()
 	else:
 		self.text = UNSELECTED_TEXT
+		flame.hide()

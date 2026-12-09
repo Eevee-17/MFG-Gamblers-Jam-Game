@@ -20,7 +20,7 @@ var MAX_HEALTH_RANGES = {
 	"3": [150, 200],
 }
 var ATTACK_RANGES = {
-	"0": [10, 15],
+	"0": [200,200],#[10, 15],
 	"1": [5, 20],
 	"2": [10, 20],
 	"3": [15, 25],
@@ -31,6 +31,7 @@ var current_health
 var enemy_type_id
 var hp_bar
 var select_button
+var select_flame
 var battle_scene
 var enemy_handler
 var run_path_follower
@@ -46,12 +47,14 @@ func _ready() -> void:
 	battle_scene = enemy_handler.get_parent()
 	hp_bar = get_node("HealthBar")
 	select_button = get_node("SelectButton")
+	select_flame = get_node("SelectButtonFlame")
 	
 	change_enemy_type(0)
 	
 	hp_bar.set_enemy_font()
 	hp_bar.show()
 	
+	select_flame.hide()
 	select_button.hide()
 	select_button.reset_selected()
 
@@ -141,9 +144,11 @@ func ready_select():
 
 func done_selecting():
 	select_button.hide()
+	select_flame.hide()
 	select_button.reset_selected()
 
 
 func force_selected():
 	select_button.force_selected()
 	select_button.hide()
+	select_flame.hide()

@@ -7,17 +7,16 @@
 [ext_resource type="Script" uid="uid://da3talq11k4ux" path="res://scripts/battle/battle_enemy.gd" id="5_gj0hb"]
 [ext_resource type="PackedScene" uid="uid://3vc8ulas0by6" path="res://scenes/battle/damage_popup.tscn" id="6_it2qk"]
 [ext_resource type="PackedScene" uid="uid://dwuhvvfpi5wnx" path="res://scenes/battle/health_bar.tscn" id="6_ptkf5"]
+[ext_resource type="Texture2D" uid="uid://c7g810r8txs8a" path="res://assets/ui/buttons/flame_button_1.png" id="8_amx67"]
 [ext_resource type="Shader" uid="uid://dx5ll6wedp0xy" path="res://shaders/shake.gdshader" id="8_bc7lc"]
+[ext_resource type="Texture2D" uid="uid://k43awi1ron0f" path="res://assets/ui/buttons/flame_button_2.png" id="9_5t3sg"]
 [ext_resource type="Script" uid="uid://owdpua41qrys" path="res://scripts/battle/select_enemy_button.gd" id="9_f88qq"]
-[ext_resource type="Texture2D" uid="uid://bhw86d8t5cxv" path="res://assets/ui/buttons/PA-select_enemy.png" id="10_on0h7"]
-[ext_resource type="Texture2D" uid="uid://gcngfq426jqr" path="res://assets/ui/buttons/PA-select_enemy_press.png" id="11_75p1j"]
-[ext_resource type="Texture2D" uid="uid://c2acpu0bbys2b" path="res://assets/ui/buttons/PA-select_enemy_hover.png" id="11_nxy77"]
-[ext_resource type="Texture2D" uid="uid://c7emd8t6xakml" path="res://assets/ui/buttons/PA-select_enemy_selected_1.png" id="13_pa7ct"]
-[ext_resource type="Texture2D" uid="uid://ck2ukbvr1y3mp" path="res://assets/ui/buttons/PA-select_enemy_selected_2.png" id="14_5t3sg"]
-[ext_resource type="Texture2D" uid="uid://dgqun4cu1hpx7" path="res://assets/ui/buttons/PA-select_enemy_selected_hover_1.png" id="15_le3go"]
-[ext_resource type="Texture2D" uid="uid://btj0qkvgpptu6" path="res://assets/ui/buttons/PA-select_enemy_selected_hover_2.png" id="16_05cbu"]
-[ext_resource type="Texture2D" uid="uid://dfj02tcmoy0q1" path="res://assets/ui/buttons/PA-select_enemy_selected_press_1.png" id="17_nom2l"]
-[ext_resource type="Texture2D" uid="uid://dp6veyh62lane" path="res://assets/ui/buttons/PA-select_enemy_selected_press_2.png" id="18_pbybk"]
+[ext_resource type="Texture2D" uid="uid://c631ove2fs4kr" path="res://assets/ui/buttons/enemy_select.png" id="9_pa7ct"]
+[ext_resource type="Texture2D" uid="uid://casunayn841c3" path="res://assets/ui/buttons/enemy_select_hover.png" id="11_5t3sg"]
+[ext_resource type="Texture2D" uid="uid://cy52o1o7b1rf2" path="res://assets/ui/buttons/enemy_select_clicked.png" id="12_le3go"]
+[ext_resource type="Texture2D" uid="uid://bl7yoyg2j72pw" path="res://assets/ui/buttons/enemy_selected.png" id="13_vmgdt"]
+[ext_resource type="Texture2D" uid="uid://dpddxa2dxqjh6" path="res://assets/ui/buttons/enemy_selected_hover.png" id="14_ss7y2"]
+[ext_resource type="Texture2D" uid="uid://capntk0ls50l7" path="res://assets/ui/buttons/enemy_selected_clicked.png" id="15_amx67"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_h7skt"]
 animations = [{
@@ -39,6 +38,20 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_ytj6p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_amx67")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_5t3sg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.7
+}]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pa7ct"]
 shader = ExtResource("8_bc7lc")
 shader_parameter/x_amplitude = 0.0
@@ -50,36 +63,27 @@ shader_parameter/y_time_offset = 0.0
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_bo0ie"]
 speed_scale = 5.7
-frame_0/texture = ExtResource("10_on0h7")
+frame_0/texture = ExtResource("9_pa7ct")
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_nxy77"]
 speed_scale = 5.7
-frame_0/texture = ExtResource("11_nxy77")
+frame_0/texture = ExtResource("11_5t3sg")
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_on0h7"]
 speed_scale = 5.7
-frame_0/texture = ExtResource("11_75p1j")
+frame_0/texture = ExtResource("12_le3go")
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_vmgdt"]
-frames = 2
 speed_scale = 5.7
-frame_0/texture = ExtResource("13_pa7ct")
-frame_1/texture = ExtResource("14_5t3sg")
-frame_1/duration = 1.0
+frame_0/texture = ExtResource("13_vmgdt")
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_75p1j"]
-frames = 2
 speed_scale = 5.7
-frame_0/texture = ExtResource("15_le3go")
-frame_1/texture = ExtResource("16_05cbu")
-frame_1/duration = 1.0
+frame_0/texture = ExtResource("14_ss7y2")
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_ugm5p"]
-frames = 2
 speed_scale = 5.7
-frame_0/texture = ExtResource("17_nom2l")
-frame_1/texture = ExtResource("18_pbybk")
-frame_1/duration = 1.0
+frame_0/texture = ExtResource("15_amx67")
 
 [node name="BattleEnemy" type="AnimatedSprite2D" unique_id=1167809214]
 sprite_frames = SubResource("SpriteFrames_h7skt")
@@ -90,12 +94,20 @@ damage_popup_scene = ExtResource("6_it2qk")
 [node name="HealthBar" parent="." unique_id=1470122529 instance=ExtResource("6_ptkf5")]
 position = Vector2(-196, -196)
 
+[node name="SelectButtonFlame" type="AnimatedSprite2D" parent="." unique_id=606037301]
+position = Vector2(-21, -28)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_ytj6p")
+autoplay = "default"
+frame_progress = 0.9942823
+
 [node name="SelectButton" type="Button" parent="." unique_id=630251202]
 material = SubResource("ShaderMaterial_pa7ct")
-offset_left = -131.0
-offset_top = -120.0
-offset_right = 108.0
-offset_bottom = 70.0
+offset_left = -155.0
+offset_top = -75.0
+offset_right = 400.0
+offset_bottom = 202.0
+scale = Vector2(0.5, 0.5)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
@@ -104,9 +116,8 @@ theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
 theme_override_constants/line_spacing = -15
-theme_override_font_sizes/font_size = 40
-text = "
-Select Enemy"
+theme_override_font_sizes/font_size = 80
+text = "Select Enemy"
 icon = SubResource("AnimatedTexture_bo0ie")
 flat = true
 icon_alignment = 1

@@ -41,6 +41,7 @@ var SAMPLE_PITCH_SCALES = [1.34,	# F4
 
 var state
 var finish_battle = false
+var player_dead = false
 var selected_attack
 var ui
 var action_buttons
@@ -137,6 +138,7 @@ func _ready() -> void:
 	music = get_node("Music")
 	music.playing = true
 	overlay_layer = get_node("OverlayLayer")
+	player_dead = false
 	
 	change_state(State.SELECT_ACTION)
 
@@ -213,12 +215,16 @@ func attack_player(attack_damage):
 
 
 func player_died():
+	if (player_dead):
+		return
+	
+	player_dead = true
+	
 	var tree = get_tree()
 	while (enemy_handler.is_attacking()):
 		await tree.create_timer(1.0).timeout
 	
 	await tree.create_timer(1.0).timeout
-	# TODO: death animation
 	
 	var mask_background = ColorRect.new()
 	mask_background.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -232,7 +238,9 @@ func player_died():
 	post_canvas.add_child(post)
 	
 	overlay_layer.add_child(mask_background)
-	player.reparent(overlay_layer)
+	var player_run_path = player_path_follower.get_parent()
+	player_run_path.get_parent().remove_child(player_run_path)
+	overlay_layer.add_child(player_run_path)
 	overlay_layer.add_child(post_canvas)
 	
 	for child in player.get_children():
