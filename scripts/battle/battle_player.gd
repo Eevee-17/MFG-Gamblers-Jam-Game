@@ -1,6 +1,8 @@
 extends Sprite2D
 
 
+@export var damage_popup_scene: PackedScene
+
 var max_health = 200.0
 var current_health
 var hp_bar
@@ -18,6 +20,11 @@ func _ready() -> void:
 
 
 func damage(attack_damage):
+	var damage_popup = damage_popup_scene.instantiate()
+	damage_popup.set_player_font()
+	damage_popup.set_amount(-attack_damage)
+	add_child(damage_popup)
+	
 	current_health -= attack_damage
 	# TODO: damage animation
 	hp_bar.update(current_health, max_health)
@@ -30,5 +37,4 @@ func damage(attack_damage):
 
 
 func die():
-	print("player died :(")
-	get_tree().quit()
+	battle_scene.player_died()

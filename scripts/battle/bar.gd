@@ -53,3 +53,7 @@ func set_level(lvl):
 		self.material.set_shader_parameter("x_amplitude", 2.0)
 	else:
 		self.material.set_shader_parameter("x_amplitude", 0.0)
+
+
+func get_level():
+	return self.frame

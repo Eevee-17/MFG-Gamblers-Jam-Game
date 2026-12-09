@@ -3,11 +3,13 @@
 [ext_resource type="Texture2D" uid="uid://5jgxlelsupj3" path="res://assets/characters/player/CA-cithara.png" id="1_d7rp0"]
 [ext_resource type="PackedScene" uid="uid://dwuhvvfpi5wnx" path="res://scenes/battle/health_bar.tscn" id="2_h5y67"]
 [ext_resource type="Script" uid="uid://dcsoicplkfw8g" path="res://scripts/battle/battle_player.gd" id="2_u7p5w"]
+[ext_resource type="PackedScene" uid="uid://3vc8ulas0by6" path="res://scenes/battle/damage_popup.tscn" id="3_l3tcj"]
 
 [node name="BattlePlayer" type="Sprite2D" unique_id=277668497]
 scale = Vector2(0.76301116, 0.7630111)
 texture = ExtResource("1_d7rp0")
 script = ExtResource("2_u7p5w")
+damage_popup_scene = ExtResource("3_l3tcj")
 
 [node name="HealthBar" parent="." unique_id=1470122529 instance=ExtResource("2_h5y67")]
 position = Vector2(-266.05115, -395.8003)

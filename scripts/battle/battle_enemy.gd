@@ -1,5 +1,7 @@
 extends AnimatedSprite2D
 
+signal done_with_damage_or_death
+
 
 enum AttackType {
 	ATTACK = 0,
@@ -7,6 +9,8 @@ enum AttackType {
 	DECREASE_PLAYER_STAT = 2,
 }
 
+
+@export var damage_popup_scene: PackedScene
 
 var RUN_PATH_SPEED = 1.0
 var MAX_HEALTH_RANGES = {
@@ -16,7 +20,7 @@ var MAX_HEALTH_RANGES = {
 	"3": [150, 200],
 }
 var ATTACK_RANGES = {
-	"0": [5, 15],
+	"0": [10, 15],
 	"1": [5, 20],
 	"2": [10, 20],
 	"3": [15, 25],
@@ -26,6 +30,7 @@ var max_health
 var current_health
 var enemy_type_id
 var hp_bar
+var select_button
 var battle_scene
 var enemy_handler
 var run_path_follower
@@ -39,20 +44,25 @@ func _ready() -> void:
 	run_path_follower = get_parent()
 	enemy_handler = run_path_follower.get_parent().get_parent()
 	battle_scene = enemy_handler.get_parent()
+	hp_bar = get_node("HealthBar")
+	select_button = get_node("SelectButton")
 	
-	change_enemy_type()
-	prepped_attack = prepare_attack()
+	change_enemy_type(0)
 	
 	hp_bar.set_enemy_font()
 	hp_bar.show()
+	
+	select_button.hide()
+	select_button.reset_selected()
 
 
-func change_enemy_type():
-	enemy_type_id = str(self.frame)
+func change_enemy_type(id):
+	self.frame = id
+	enemy_type_id = str(id)
 	max_health = randi_range(MAX_HEALTH_RANGES[enemy_type_id][0], MAX_HEALTH_RANGES[enemy_type_id][1])
 	current_health = max_health
-	hp_bar = get_node("HealthBar")
 	hp_bar.update(current_health, max_health)
+	prepped_attack = prepare_attack()
 
 
 func _process(delta: float) -> void:
@@ -60,13 +70,18 @@ func _process(delta: float) -> void:
 		var path_progress = run_path_follower.progress_ratio + RUN_PATH_SPEED * delta
 		if (path_progress >= 1.0):
 			enemy_handler.remove_child(run_path_follower.get_parent())
-			battle_scene.damage_done_to_enemy(self)
+			done_with_damage_or_death.emit()
 			queue_free()
 		else:
 			run_path_follower.progress_ratio = path_progress
 
 
 func damage(attack_damage):
+	var damage_popup = damage_popup_scene.instantiate()
+	damage_popup.set_enemy_font()
+	damage_popup.set_amount(-attack_damage)
+	add_child(damage_popup)
+	
 	current_health -= attack_damage
 	# TODO: damage animation
 	hp_bar.update(current_health, max_health)
@@ -75,7 +90,7 @@ func damage(attack_damage):
 		hp_bar.update(0, max_health)
 		die()
 	else:
-		battle_scene.damage_done_to_enemy(self)
+		done_with_damage_or_death.emit()
 
 
 func die():
@@ -110,3 +125,20 @@ func attack():
 	var use_attack = prepped_attack
 	prepped_attack = prepare_attack()
 	return use_attack
+
+
+func is_selected():
+	return select_button.is_selected()
+
+
+func reset_selected():
+	select_button.reset_selected()
+
+
+func ready_select():
+	reset_selected()
+	select_button.show()
+
+func done_selecting():
+	select_button.hide()
+	select_button.reset_selected()

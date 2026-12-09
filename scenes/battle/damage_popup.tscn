@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://3vc8ulas0by6"]
+
+[ext_resource type="FontFile" uid="uid://ih8332xql4h5" path="res://assets/fonts/player_health_font.png" id="2_mw72w"]
+[ext_resource type="Script" uid="uid://l4yg63wvvn05" path="res://scripts/battle/damage_popup.gd" id="3_mw72w"]
+[ext_resource type="FontFile" uid="uid://lq1lc3rmo4a3" path="res://assets/fonts/enemy_health_font.png" id="4_dkff0"]
+
+[node name="DamagePopup" type="Label" unique_id=896286541]
+offset_right = 117.0
+offset_bottom = 30.0
+theme_override_fonts/font = ExtResource("2_mw72w")
+theme_override_font_sizes/font_size = 40
+text = "0"
+script = ExtResource("3_mw72w")
+player_font = ExtResource("2_mw72w")
+enemy_font = ExtResource("4_dkff0")

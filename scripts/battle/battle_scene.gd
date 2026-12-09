@@ -4,7 +4,9 @@ extends Node2D
 enum State {
 	SELECT_ACTION,
 	SELECT_ATTACK,
+	SELECT_ENEMIES,
 	NOTE_SELECT,
+	SHRED_IT_ATTACK,
 	PLAYER_ATTACKING,
 	ENEMY_ATTACKING,
 	PLAYER_FINISHING_BATTLE,
@@ -14,16 +16,26 @@ enum Attack {
 	POWER_CHORD,
 	VIBRATO,
 	SLIDE,
+	SHRED_IT,
 }
 
 
-var ELEVEN_FLASH_LENGTH = 0.5
-var PLAYER_RUN_PATH_SPEED = 1.0
+@export var ELEVEN_FLASH_LENGTH = 0.5
+@export var PLAYER_RUN_PATH_SPEED = 1.0
+@export var SHRED_IT_TIME = 7.0
+@export var SHRED_IT_MAX_DAMAGE = 300.0
+
+@export var note_sample: AudioStream
+
+@export var silhouette_shader_material: ShaderMaterial
+
+var SAMPLE_PITCH_SCALES = [1.34,	1.27,	1.13,	1.0,	0.95,	0.85,	0.75,	0.67,	0.63]
+						#  F4, 		E4,		D4,		C4,		B4,		A4,		G3,		F3,		E3
 
 var state
 var finish_battle = false
 var selected_attack
-var action_station
+var ui
 var action_buttons
 var note_select
 var enemy_handler
@@ -31,6 +43,13 @@ var enemies
 var player
 var player_path_follower
 var bar
+var shred_it_button
+var shred_it_text
+var music
+var enemies_selected
+var overlay_layer
+
+var shred_it_damage = 0
 
 
 func change_state(s):
@@ -39,6 +58,7 @@ func change_state(s):
 	match state:
 		State.SELECT_ACTION:
 			note_select.hide()
+			shred_it_button.hide()
 			
 			action_buttons[0].show()
 			action_buttons[1].show()
@@ -50,24 +70,45 @@ func change_state(s):
 			action_buttons[2].text = "Crank"
 			action_buttons[3].text = "Defend"
 			action_buttons[4].text = "Quit"
+			
+			music.volume_db = 0
 		State.SELECT_ATTACK:
 			action_buttons[0].text = "PLUCK"
 			action_buttons[1].text = "POWER CHORD"
 			action_buttons[2].text = "BEND"
 			action_buttons[3].text = "SLIDE"
 			action_buttons[4].text = "Back"
+			
+			if (bar.get_level() == 11):
+				shred_it_button.show()
+		State.SELECT_ENEMIES:
+			action_buttons[0].hide()
+			action_buttons[1].hide()
+			action_buttons[2].hide()
+			action_buttons[3].hide()
+			action_buttons[4].hide()
+			
+			enemy_handler.select_enemies()
 		State.NOTE_SELECT:
 			note_select.enable()
 			note_select.show()
+			
+			music.volume_db = -7
+		State.SHRED_IT_ATTACK:
+			shred_it_button.hide()
 			
 			action_buttons[0].hide()
 			action_buttons[1].hide()
 			action_buttons[2].hide()
 			action_buttons[3].hide()
 			action_buttons[4].hide()
+			
+			music.volume_db = -7
 		State.PLAYER_ATTACKING:
 			note_select.disable()
 			note_select.hide()
+			
+			music.volume_db = 0
 		State.ENEMY_ATTACKING:
 			pass
 		State.PLAYER_FINISHING_BATTLE:
@@ -75,36 +116,75 @@ func change_state(s):
 
 
 func _ready() -> void:
-	action_station = get_node("AttackStation/ActionStation")
-	action_buttons = action_station.get_children()
-	note_select = get_node("AttackStation/NoteSelect")
+	ui = get_node("UI")
+	action_buttons = ui.get_node("ActionStation").get_children()
+	note_select = get_node("UI/NoteSelect")
 	enemy_handler = get_node("Enemies")
 	enemies = enemy_handler.get_enemies_list()
 	player = get_node("PlayerRunPath/PathFollow2D/BattlePlayer")
 	player_path_follower = player.get_parent()
-	bar = get_node("Bar")
+	bar = ui.get_node("Bar")
+	shred_it_button = ui.get_node("ActionStation/ShredItButton")
+	shred_it_text = ui.get_node("ShredItText")
+	shred_it_text.hide()
+	music = get_node("Music")
+	music.playing = true
+	overlay_layer = get_node("OverlayLayer")
 	
 	change_state(State.SELECT_ACTION)
 
 
 func _process(delta: float) -> void:
-	if (finish_battle):
+	if (finish_battle): # wrap up the battle once the player wins
 		var player_path_progress = player_path_follower.progress_ratio + PLAYER_RUN_PATH_SPEED * delta
 		if (player_path_progress >= 1.0):
 			get_tree().quit()
 		else:
 			player_path_follower.progress_ratio = player_path_progress
 	
-	#if (Input.is_action_just_pressed("ui_up")):
-	#	bar.increase_level()
-	#if (Input.is_action_just_pressed("ui_down")):
-	#	bar.decrease_level()
-
-
-func damage_done_to_enemy(enemy):
-	if (enemy.is_dead()):
-		bar.increase_level(1)
+	match state:
+		State.SELECT_ACTION:
+			pass
+		State.SELECT_ATTACK:
+			pass
+		State.SELECT_ENEMIES:
+			pass
+		State.NOTE_SELECT:
+			pass
+		State.SHRED_IT_ATTACK:
+			pass
+		State.PLAYER_ATTACKING:
+			pass
+		State.ENEMY_ATTACKING:
+			pass
+		State.PLAYER_FINISHING_BATTLE:
+			pass
 	
+	# TODO: remove this debug stuff
+	if (Input.is_action_just_pressed("ui_up")):
+		bar.increase_level(1)
+	if (Input.is_action_just_pressed("ui_down")):
+		bar.decrease_level(1)
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if (state == State.SHRED_IT_ATTACK and event.is_pressed() and !event.is_echo()):
+		shred_it_damage += 1
+		
+		# create note of random pitch and play it
+		var note = AudioStreamPlayer.new()
+		note.volume_db = -9.0
+		note.stream = note_sample
+		note.pitch_scale = SAMPLE_PITCH_SCALES[randi_range(0, len(SAMPLE_PITCH_SCALES) - 1)]
+		add_child(note)
+		note.play()
+		get_tree().create_timer(note_sample.get_length()).timeout.connect(func():
+			note.stop()
+			note.queue_free()
+		)
+
+
+func damage_done_to_enemies(enemy_list):
 	enemies = enemy_handler.get_enemies_list()
 	if (len(enemies) == 0):
 		change_state(State.PLAYER_FINISHING_BATTLE)
@@ -117,6 +197,7 @@ func damage_done_to_enemy(enemy):
 
 func damage_done_to_player():
 	if (!enemy_handler.is_attacking()):
+		await get_tree().create_timer(1.0).timeout
 		change_state(State.SELECT_ACTION)
 
 
@@ -124,10 +205,63 @@ func attack_player(attack_damage):
 	player.damage(attack_damage)
 
 
+func player_died():
+	var tree = get_tree()
+	while (enemy_handler.is_attacking()):
+		await tree.create_timer(1.0).timeout
+	
+	await tree.create_timer(1.0).timeout
+	# TODO: death animation
+	
+	var mask_background = ColorRect.new()
+	mask_background.set_anchors_preset(Control.PRESET_FULL_RECT)
+	mask_background.color = Color(0.0, 1.0, 0.0, 1.0)
+	
+	var post_canvas = CanvasLayer.new()
+	post_canvas.layer = 10
+	var post = ColorRect.new()
+	post.set_anchors_preset(Control.PRESET_FULL_RECT)
+	post.material = silhouette_shader_material
+	post_canvas.add_child(post)
+	
+	overlay_layer.add_child(mask_background)
+	player.reparent(overlay_layer)
+	overlay_layer.add_child(post_canvas)
+	
+	for child in player.get_children():
+		player.remove_child(child)
+		child.queue_free()
+	
+	music.playing = false
+	
+	silhouette_shader_material.set_shader_parameter("swap_bw", true)
+	await tree.create_timer(0.05).timeout
+	silhouette_shader_material.set_shader_parameter("swap_bw", false)
+	await tree.create_timer(1.0).timeout
+	
+	tree.change_scene_to_file("res://scenes/game_over.tscn")
+
+
+func done_selecting_enemies(new_enemies_selected):
+	enemies_selected = new_enemies_selected
+	change_state(State.NOTE_SELECT)
+	
+	match selected_attack:
+		Attack.PLUCK:
+			note_select.run_pluck()
+		Attack.POWER_CHORD:
+			note_select.run_power_chord()
+		Attack.VIBRATO:
+			pass
+		Attack.SLIDE:
+			pass
+
+
 func _on_bar_eleven() -> void:
+	# flash screen white
 	var flash = ColorRect.new()
 	flash.set_anchors_preset(Control.PRESET_FULL_RECT)
-	get_node("CanvasLayer").add_child(flash)
+	overlay_layer.add_child(flash)
 	
 	var flash_tween = create_tween()
 	flash_tween.tween_property(flash, "modulate:a", 0.0, ELEVEN_FLASH_LENGTH)
@@ -142,9 +276,12 @@ func _on_battle_action_button_1_pressed() -> void:
 			change_state(State.SELECT_ATTACK)
 		State.SELECT_ATTACK:
 			selected_attack = Attack.PLUCK
-			change_state(State.NOTE_SELECT)
-			note_select.run_pluck()
+			change_state(State.SELECT_ENEMIES)
+		State.SELECT_ENEMIES:
+			pass
 		State.NOTE_SELECT:
+			pass
+		State.SHRED_IT_ATTACK:
 			pass
 		State.PLAYER_ATTACKING:
 			pass
@@ -160,9 +297,12 @@ func _on_battle_action_button_2_pressed() -> void:
 			pass
 		State.SELECT_ATTACK:
 			selected_attack = Attack.POWER_CHORD
-			change_state(State.NOTE_SELECT)
-			note_select.run_power_chord()
+			change_state(State.SELECT_ENEMIES)
+		State.SELECT_ENEMIES:
+			pass
 		State.NOTE_SELECT:
+			pass
+		State.SHRED_IT_ATTACK:
 			pass
 		State.PLAYER_ATTACKING:
 			pass
@@ -178,8 +318,12 @@ func _on_battle_action_button_3_pressed() -> void:
 			pass
 		State.SELECT_ATTACK:
 			selected_attack = Attack.VIBRATO
-			change_state(State.NOTE_SELECT)
+			change_state(State.SELECT_ENEMIES)
+		State.SELECT_ENEMIES:
+			pass
 		State.NOTE_SELECT:
+			pass
+		State.SHRED_IT_ATTACK:
 			pass
 		State.PLAYER_ATTACKING:
 			pass
@@ -195,8 +339,12 @@ func _on_battle_action_button_4_pressed() -> void:
 			pass
 		State.SELECT_ATTACK:
 			selected_attack = Attack.SLIDE
-			change_state(State.NOTE_SELECT)
+			change_state(State.SELECT_ENEMIES)
+		State.SELECT_ENEMIES:
+			pass
 		State.NOTE_SELECT:
+			pass
+		State.SHRED_IT_ATTACK:
 			pass
 		State.PLAYER_ATTACKING:
 			pass
@@ -212,7 +360,11 @@ func _on_battle_action_button_5_pressed() -> void:
 			get_tree().quit()
 		State.SELECT_ATTACK:
 			change_state(State.SELECT_ACTION)
+		State.SELECT_ENEMIES:
+			pass
 		State.NOTE_SELECT:
+			pass
+		State.SHRED_IT_ATTACK:
 			pass
 		State.PLAYER_ATTACKING:
 			pass
@@ -222,13 +374,29 @@ func _on_battle_action_button_5_pressed() -> void:
 			pass
 
 
+func _on_shred_it_button_pressed() -> void:
+	shred_it_damage = 0
+	
+	selected_attack = Attack.SHRED_IT
+	change_state(State.SHRED_IT_ATTACK)
+	bar.set_level(0)
+	
+	shred_it_text.show()
+	await get_tree().create_timer(SHRED_IT_TIME).timeout
+	shred_it_text.hide()
+	
+	enemies_selected = enemy_handler.get_if_enemies_existing()
+	enemy_handler.damage_many(enemies_selected, min(shred_it_damage, SHRED_IT_MAX_DAMAGE), true)
+
+
 func _on_note_select_finish(attack_damage: float, success: float) -> void:
 	change_state(State.PLAYER_ATTACKING)
 	print("attack damage: ", attack_damage, "; success: ", success)
 	
 	# TODO: animate attack done
-	enemies[0].damage(attack_damage) # TODO: multiple enemy support, but this means that we might need to have the player select an emeny to attack, or just do AOE
+	enemy_handler.damage_many(enemies_selected, attack_damage)
 	
+	# decrease/increase bar level based on success
 	if (success <= 0):
 		bar.decrease_level(2)
 	elif (success < 0.5):
