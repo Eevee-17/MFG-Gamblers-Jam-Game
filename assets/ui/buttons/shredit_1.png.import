@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://doxysbmu6y6m1"
-path="res://.godot/imported/PA-crank_it_attack.png-c9a045c360cd46a46d319e3da5428c1d.ctex"
+uid="uid://tk6q8mq0p0d0"
+path="res://.godot/imported/shredit_1.png-7621195155fa1668e0ab6b3f1470ea78.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/attack/PA-crank_it_attack.png"
-dest_files=["res://.godot/imported/PA-crank_it_attack.png-c9a045c360cd46a46d319e3da5428c1d.ctex"]
+source_file="res://assets/ui/buttons/shredit_1.png"
+dest_files=["res://.godot/imported/shredit_1.png-7621195155fa1668e0ab6b3f1470ea78.ctex"]
 
 [params]
 

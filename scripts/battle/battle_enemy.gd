@@ -142,3 +142,8 @@ func ready_select():
 func done_selecting():
 	select_button.hide()
 	select_button.reset_selected()
+
+
+func force_selected():
+	select_button.force_selected()
+	select_button.hide()

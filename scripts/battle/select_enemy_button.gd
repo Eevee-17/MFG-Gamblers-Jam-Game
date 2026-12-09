@@ -8,8 +8,8 @@ extends Button
 @export var icon_selected_hover: AnimatedTexture
 @export var icon_selected_pressed: AnimatedTexture
 
-var UNSELECTED_TEXT = "\nSelect Enemy\nTo Attack"
-var SELECTED_TEXT = "\nSelected Enemy"
+var UNSELECTED_TEXT = "\nSelect Enemy"
+var SELECTED_TEXT = "\nEnemy Selected"
 
 var is_button_down = false
 var selected = false
@@ -23,6 +23,11 @@ func reset_selected():
 	selected = false
 	self.text = UNSELECTED_TEXT
 	_on_mouse_exited()
+
+
+func force_selected():
+	selected = true
+	self.text = SELECTED_TEXT
 
 
 func _on_button_down() -> void:

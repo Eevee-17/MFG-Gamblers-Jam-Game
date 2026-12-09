@@ -37,10 +37,15 @@ func get_enemies_list():
 
 func select_enemies():
 	enemies = get_enemies_list()
-	finish_selecting_button.show()
 	
 	for enemy in enemies:
 		enemy.ready_select()
+	
+	if (len(enemies) == 1):
+		enemies[0].force_selected()
+		_on_finish_selecting_button_pressed()
+	else:
+		finish_selecting_button.show()
 
 
 func enemy_attack():

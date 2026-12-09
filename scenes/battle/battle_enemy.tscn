@@ -76,7 +76,7 @@ frame_1/duration = 1.0
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_ugm5p"]
 frames = 2
-speed_scale = 2.0
+speed_scale = 5.7
 frame_0/texture = ExtResource("17_nom2l")
 frame_1/texture = ExtResource("18_pbybk")
 frame_1/duration = 1.0
@@ -106,8 +106,7 @@ theme_override_constants/outline_size = 3
 theme_override_constants/line_spacing = -15
 theme_override_font_sizes/font_size = 40
 text = "
-Select Enemy
-To Attack"
+Select Enemy"
 icon = SubResource("AnimatedTexture_bo0ie")
 flat = true
 icon_alignment = 1

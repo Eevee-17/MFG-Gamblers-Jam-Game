@@ -23,6 +23,8 @@
 [ext_resource type="Texture2D" uid="uid://cutxnv5qc4jrw" path="res://assets/ui/buttons/ultimate_button_hover_2.png" id="17_22msv"]
 [ext_resource type="Texture2D" uid="uid://dwmsqoffj0f8w" path="res://assets/ui/buttons/ultimate_button_press_1.png" id="18_xxdit"]
 [ext_resource type="Texture2D" uid="uid://dj2l6tt5hdh4a" path="res://assets/ui/buttons/ultimate_button_press_2.png" id="19_k0vga"]
+[ext_resource type="Texture2D" uid="uid://tk6q8mq0p0d0" path="res://assets/ui/buttons/shredit_1.png" id="23_vwcfl"]
+[ext_resource type="Texture2D" uid="uid://cf563nkbedhxm" path="res://assets/ui/buttons/shredit_2.png" id="24_nqid7"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mjiip"]
 shader = ExtResource("3_22msv")
@@ -96,6 +98,29 @@ frame_0/texture = ExtResource("18_xxdit")
 frame_1/texture = ExtResource("19_k0vga")
 frame_1/duration = 1.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vwcfl"]
+shader = ExtResource("9_puhd7")
+shader_parameter/x_amplitude = 4.0
+shader_parameter/x_frequency = 10.0
+shader_parameter/x_time_offset = 0.0
+shader_parameter/y_amplitude = 10.0
+shader_parameter/y_frequency = 20.0
+shader_parameter/y_time_offset = 0.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ytj6p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("23_vwcfl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_nqid7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.7
+}]
+
 [node name="BattleScene" type="Node2D" unique_id=1320447679]
 script = ExtResource("1_8qdv8")
 note_sample = ExtResource("2_mpswg")
@@ -154,17 +179,18 @@ theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 2
 theme_override_constants/line_spacing = -12
 theme_override_font_sizes/font_size = 45
-text = "Finish Selecting Enemies"
+text = "Finish Selecting Enemies
+To Attack"
 icon = ExtResource("8_mjiip")
 flat = true
 icon_alignment = 1
 
 [node name="Note" type="Label" parent="Enemies/FinishSelectingButton" unique_id=1865548123]
 layout_mode = 0
-offset_left = 65.0
-offset_top = 118.0
-offset_right = 286.0
-offset_bottom = 162.0
+offset_left = 63.0
+offset_top = 123.0
+offset_right = 290.0
+offset_bottom = 167.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_constants/line_spacing = -6
 theme_override_font_sizes/font_size = 25
@@ -274,7 +300,14 @@ text = "SHRED IT ATTACK
 CRANKED TO 11!!"
 horizontal_alignment = 1
 
-[node name="ShredItText" type="ColorRect" parent="UI" unique_id=363743562]
+[node name="ShredItText" type="AnimatedSprite2D" parent="UI" unique_id=1540770611]
+material = SubResource("ShaderMaterial_vwcfl")
+position = Vector2(959.99994, 469)
+scale = Vector2(0.7175926, 0.7175926)
+sprite_frames = SubResource("SpriteFrames_ytj6p")
+autoplay = "default"
+
+[node name="ShredItTextOld" type="ColorRect" parent="UI" unique_id=363743562]
 visible = false
 offset_left = 405.0
 offset_top = 415.0
@@ -282,7 +315,7 @@ offset_right = 1364.0
 offset_bottom = 739.0
 color = Color(1, 1, 1, 0.7529412)
 
-[node name="Label" type="Label" parent="UI/ShredItText" unique_id=2039056404]
+[node name="Label" type="Label" parent="UI/ShredItTextOld" unique_id=2039056404]
 layout_mode = 0
 offset_left = 9.0
 offset_top = 13.0
