@@ -275,6 +275,7 @@ CRANKED TO 11!!"
 horizontal_alignment = 1
 
 [node name="ShredItText" type="ColorRect" parent="UI" unique_id=363743562]
+visible = false
 offset_left = 405.0
 offset_top = 415.0
 offset_right = 1364.0
