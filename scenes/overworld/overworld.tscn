@@ -1,27 +1,31 @@
 [gd_scene format=3 uid="uid://dd4go31kgg56o"]
 
-[ext_resource type="Texture2D" uid="uid://ct4rp08foln4a" path="res://icon.svg" id="1_k2c4c"]
 [ext_resource type="Script" uid="uid://dv3704mer3c5v" path="res://scenes/overworld/character_body_2d.gd" id="1_n3lcv"]
+[ext_resource type="Texture2D" uid="uid://5jgxlelsupj3" path="res://assets/characters/player/CA-cithara.png" id="2_jvs31"]
+[ext_resource type="Texture2D" uid="uid://caf2bidsm5kki" path="res://assets/CA-background_1.png" id="3_jvs31"]
+[ext_resource type="Script" uid="uid://bjv4f7gdgk0ec" path="res://scenes/overworld/sprite_2d.gd" id="4_662u0"]
+[ext_resource type="Script" uid="uid://uhra7ij6j5hi" path="res://scenes/overworld/sprite_2d_2.gd" id="5_dhsp4"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_6213m"]
-radius = 99.849884
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_662u0"]
+size = Vector2(205, 463)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6213m"]
 
 [node name="Overworld" type="Node2D" unique_id=1700874827]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1618123815]
-position = Vector2(-7, 271)
+z_index = 20
+position = Vector2(-753, 263)
 script = ExtResource("1_n3lcv")
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1493209000]
-position = Vector2(1, -124)
-scale = Vector2(1.382812, 1.5491654)
-texture = ExtResource("1_k2c4c")
+position = Vector2(7.7558756, -244.31552)
+scale = Vector2(0.5436583, 0.6090608)
+texture = ExtResource("2_jvs31")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=47944690]
-position = Vector2(0, -120)
-shape = SubResource("CircleShape2D_6213m")
+position = Vector2(-18.5, -241.5)
+shape = SubResource("RectangleShape2D_662u0")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=252238130]
 
@@ -30,3 +34,12 @@ position = Vector2(-9, 294)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1922577263]
 shape = SubResource("WorldBoundaryShape2D_6213m")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1580827279]
+texture = ExtResource("3_jvs31")
+script = ExtResource("4_662u0")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1944125532]
+position = Vector2(1920, 0)
+texture = ExtResource("3_jvs31")
+script = ExtResource("5_dhsp4")
