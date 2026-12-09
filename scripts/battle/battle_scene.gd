@@ -79,7 +79,7 @@ func change_state(s):
 			action_buttons[3].text = "Defend"
 			action_buttons[4].text = "Quit"
 			
-			music.volume_db = 0
+			music.bus = "Master"
 		State.SELECT_ATTACK:
 			action_buttons[0].text = "PLUCK"
 			action_buttons[1].text = "POWER CHORD"
@@ -101,7 +101,7 @@ func change_state(s):
 			note_select.enable()
 			note_select.show()
 			
-			music.volume_db = -7
+			music.bus = "Muffle"
 		State.SHRED_IT_ATTACK:
 			shred_it_button.hide()
 			
@@ -111,12 +111,12 @@ func change_state(s):
 			action_buttons[3].hide()
 			action_buttons[4].hide()
 			
-			music.volume_db = -7
+			music.bus = "Muffle"
 		State.PLAYER_ATTACKING:
 			note_select.disable()
 			note_select.hide()
 			
-			music.volume_db = 0
+			music.bus = "Master"
 		State.ENEMY_ATTACKING:
 			pass
 		State.PLAYER_FINISHING_BATTLE:
