@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://8d3rs2mrfj7w"]
 
-[ext_resource type="Script" uid="uid://bjrc3wac7df07" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Script" uid="uid://bjrc3wac7df07" path="res://scripts/debug_menu.gd" id="1_rta6x"]
 
-[node name="MainMenu" type="Node2D" unique_id=1524553553]
-script = ExtResource("1_l6cm7")
+[node name="DebugMenu" type="Node2D" unique_id=1524553553]
+script = ExtResource("1_rta6x")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=541518940]
 
@@ -28,13 +28,21 @@ offset_right = 150.0
 offset_bottom = 80.0
 text = "Enter Overworld"
 
+[node name="TitleScreenButton" type="Button" parent="CanvasLayer/Control" unique_id=1543743200]
+layout_mode = 0
+offset_top = 84.0
+offset_right = 150.0
+offset_bottom = 122.0
+text = "Enter Title Screen"
+
 [node name="QuitButton" type="Button" parent="CanvasLayer/Control" unique_id=662174903]
 layout_mode = 0
-offset_top = 85.0
+offset_top = 126.0
 offset_right = 150.0
-offset_bottom = 123.0
+offset_bottom = 164.0
 text = "Quit Game"
 
 [connection signal="pressed" from="CanvasLayer/Control/BattleSceneButton" to="." method="_on_battle_scene_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/OverworldButton" to="." method="_on_overworld_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/TitleScreenButton" to="." method="_on_title_screen_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/QuitButton" to="." method="_on_quit_button_pressed"]

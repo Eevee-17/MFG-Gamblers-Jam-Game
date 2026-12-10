@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d2os4vsu2n8ks"]
+
+[ext_resource type="Script" uid="uid://34v65ank7gv" path="res://scripts/title_screen/wind_follower.gd" id="1_h4omu"]
+
+[node name="WindFollower" type="PathFollow2D" unique_id=828526907]
+script = ExtResource("1_h4omu")
+
+[node name="WindParticles" type="AnimatedSprite2D" parent="." unique_id=1085466159]
