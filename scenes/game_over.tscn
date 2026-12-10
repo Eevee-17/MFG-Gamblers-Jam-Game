@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bdfemxlf8g843"]
 
 [ext_resource type="Script" uid="uid://dadbylonkwjr6" path="res://scripts/game_over.gd" id="1_wqhvx"]
-[ext_resource type="Texture2D" uid="uid://b461tuiga3r4s" path="res://assets/ui/PA-game_over.png" id="1_xeevv"]
+[ext_resource type="Texture2D" uid="uid://b461tuiga3r4s" path="res://assets/misc/PA-game_over.png" id="1_xeevv"]
+[ext_resource type="FontFile" uid="uid://u2y7my0ljbtr" path="res://assets/fonts/radical_font.ttf" id="3_racf3"]
 [ext_resource type="AudioStream" uid="uid://b1ynq6aip57ly" path="res://assets/sounds/music/mus_guitargameover.ogg" id="3_tbwuq"]
 
 [node name="GameOver" type="Node2D" unique_id=94513251]
@@ -18,24 +19,34 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="GameOverIcon" type="Sprite2D" parent="CanvasLayer" unique_id=956179190]
-position = Vector2(960, 540)
+position = Vector2(1137, 533)
 texture = ExtResource("1_xeevv")
 
 [node name="QuitButton" type="Button" parent="CanvasLayer" unique_id=859039060]
-offset_left = 721.0
-offset_top = 699.0
-offset_right = 840.0
-offset_bottom = 768.0
+offset_left = 713.0
+offset_top = 654.0
+offset_right = 832.0
+offset_bottom = 723.0
 theme_override_font_sizes/font_size = 60
 text = "Quit"
 
-[node name="MainMenuButton" type="Button" parent="CanvasLayer" unique_id=909937249]
-offset_left = 663.0
-offset_top = 614.0
-offset_right = 898.0
-offset_bottom = 683.0
+[node name="TitleScreenButton" type="Button" parent="CanvasLayer" unique_id=909937249]
+offset_left = 655.0
+offset_top = 569.0
+offset_right = 890.0
+offset_bottom = 638.0
 theme_override_font_sizes/font_size = 60
-text = "Main Menu"
+text = "Title Screen"
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=274973168]
+offset_left = 623.0
+offset_top = 368.0
+offset_right = 922.0
+offset_bottom = 537.0
+theme_override_fonts/font = ExtResource("3_racf3")
+theme_override_font_sizes/font_size = 90
+text = "GAME
+OVER"
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=565724385]
 stream = ExtResource("3_tbwuq")
@@ -43,4 +54,4 @@ volume_db = -5.0
 autoplay = true
 
 [connection signal="pressed" from="CanvasLayer/QuitButton" to="." method="_on_quit_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/TitleScreenButton" to="." method="_on_title_screen_button_pressed"]

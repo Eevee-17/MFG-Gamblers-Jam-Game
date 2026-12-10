@@ -18,7 +18,7 @@ func _on_options_button_pressed() -> void:
 
 
 func _on_credits_button_pressed() -> void:
-	pass
+	get_tree().change_scene_to_file("res://scenes/credits_page.tscn")
 
 
 func _on_exit_button_pressed() -> void:
