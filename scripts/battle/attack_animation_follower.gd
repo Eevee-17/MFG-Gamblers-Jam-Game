@@ -44,8 +44,10 @@ func go(from_enemy):
 	if (is_enemy_attack):
 		set_normal()
 		self.progress_ratio = 1.0
+		self.material.set_shader_parameter("make_color_adjustment", true)
 	else:
 		self.progress_ratio = 0.0
+		self.material.set_shader_parameter("make_color_adjustment", false)
 	
 	show()
 	animating = true
