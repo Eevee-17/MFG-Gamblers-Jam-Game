@@ -1,14 +1,16 @@
 extends Sprite2D
 
-@export var speed: float = 1200.0
+@export var speed: float = 1350.0
 @export var sprite_width: float = 1920
 @export var screen_width: float = 1920
 @export_range(0.0, 1.0, 0.01) var stop_chance: float = 0.25
 @export var min_wraps_before_stop: int = 3
 @export var run_bush: Node2D
-@export var bush_speed: float = 1200.0
+@export var bush_speed: float = 1350.0
 @export var transition_rect: ColorRect 
-@export var transition_duration: float = 0.65
+@export var transition_duration: float = 1.5
+@export var transition_delay: float = 0.5
+@export_file("*.tscn") var next_scene_path: String = ""
 
 static var is_stopped: bool = false
 static var wrap_count: int = 0
@@ -59,6 +61,11 @@ func _trigger_stripe_transition() -> void:
 		return
 
 	mat.set_shader_parameter("progress", 0.0)
+	transition_rect.visible = false
+
+	if transition_delay > 0.0:
+		await get_tree().create_timer(transition_delay).timeout
+
 	transition_rect.visible = true
 
 	var tween := create_tween()
@@ -69,6 +76,9 @@ func _trigger_stripe_transition() -> void:
 		transition_duration
 	)
 	await tween.finished
+
+	if next_scene_path != "":
+		get_tree().change_scene_to_file(next_scene_path)
 
 func _process(delta: float) -> void:
 	if is_stopped:

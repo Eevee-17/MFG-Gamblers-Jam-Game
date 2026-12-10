@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bjv4f7gdgk0ec" path="res://scenes/overworld/sprite_2d.gd" id="4_662u0"]
 [ext_resource type="Texture2D" uid="uid://b2snelclgf1q2" path="res://assets/environment/bush.png" id="5_dhsp4"]
 [ext_resource type="Shader" uid="uid://n7b8averrlrd" path="res://scenes/overworld/overworld.gdshader" id="6_b1b42"]
+[ext_resource type="Script" uid="uid://crwbgarok25wx" path="res://scenes/overworld/stick_spawner.gd" id="7_0wbp6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_662u0"]
 size = Vector2(205, 463)
@@ -24,6 +25,8 @@ shader_parameter/stripe_color = Color(0.05, 0.05, 0.05, 1)
 z_index = 20
 position = Vector2(-753, 263)
 script = ExtResource("1_n3lcv")
+normal_texture = ExtResource("2_jvs31")
+slide_texture = ExtResource("5_dhsp4")
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1493209000]
 position = Vector2(7.7558756, -244.31552)
@@ -46,12 +49,14 @@ shape = SubResource("WorldBoundaryShape2D_6213m")
 texture = ExtResource("3_662u0")
 script = ExtResource("4_662u0")
 transition_rect = NodePath("../CanvasLayer/ColorRect")
+next_scene_path = "uid://cg2wce7r4hcpr"
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1944125532 node_paths=PackedStringArray("transition_rect")]
 position = Vector2(1920, 0)
 texture = ExtResource("3_662u0")
 script = ExtResource("4_662u0")
 transition_rect = NodePath("../CanvasLayer/ColorRect")
+next_scene_path = "uid://cg2wce7r4hcpr"
 
 [node name="run_bush" type="Sprite2D" parent="." unique_id=743142263]
 position = Vector2(-4.7683716e-07, 0)
@@ -69,3 +74,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="StickSpawner" type="Node2D" parent="." unique_id=1562100648]
+script = ExtResource("7_0wbp6")
+prop_texture = ExtResource("5_dhsp4")
+spawn_chance = 0.4
