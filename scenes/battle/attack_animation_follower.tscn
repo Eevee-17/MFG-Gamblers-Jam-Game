@@ -6,6 +6,7 @@
 [ext_resource type="Shader" uid="uid://dpuaop1d23bwm" path="res://shaders/attack_animation_color.gdshader" id="2_wy1b0"]
 [ext_resource type="Texture2D" uid="uid://dkyiimj0fhxag" path="res://assets/misc/super_hit.png" id="3_a56xj"]
 [ext_resource type="Texture2D" uid="uid://biqiggyh687m5" path="res://assets/misc/attack_hit.png" id="5_a56xj"]
+[ext_resource type="AudioStream" uid="uid://qhsijccmxeqd" path="res://assets/sounds/hit.wav" id="7_shn1y"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_a0mwv"]
 shader = ExtResource("2_wy1b0")
@@ -43,3 +44,6 @@ frame_progress = 0.6480095
 material = SubResource("ShaderMaterial_a0mwv")
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("5_a56xj")
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=1997641903]
+stream = ExtResource("7_shn1y")
