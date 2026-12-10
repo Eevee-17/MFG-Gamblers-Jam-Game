@@ -1,12 +1,17 @@
 extends Node2D
 
 
+var SELECTING_BUTTON_MOVE_TIME = 0.5
+
+
 var enemies
 var battle_scene
 var finish_selecting_button
 var attacking = false
 var initial_enemy_count
 var enemies_responded_as_done = [false, false, false]
+var select_enemies_button_bottom_y
+var select_enemies_button_top_y
 
 
 func _ready() -> void:
@@ -24,10 +29,28 @@ func _ready() -> void:
 	battle_scene = get_parent()
 	finish_selecting_button = get_node("FinishSelectingButton")
 	
-	finish_selecting_button.hide()
-	
 	for enemy in enemies:
 		enemy.change_enemy_type(randi_range(0, 3))
+	
+	select_enemies_button_bottom_y = finish_selecting_button.position.y
+	select_enemies_button_top_y = -finish_selecting_button.icon.get_height()
+	
+	move_scroll(true)
+
+
+func move_scroll(to_top):
+	finish_selecting_button.disabled = to_top
+	
+	var y_pos
+	
+	if (to_top):
+		y_pos = select_enemies_button_top_y
+	else:
+		y_pos = select_enemies_button_bottom_y
+	
+	var boing_tween = create_tween()
+	boing_tween.tween_property(finish_selecting_button, "position", Vector2(finish_selecting_button.position.x, y_pos), SELECTING_BUTTON_MOVE_TIME)
+	boing_tween.set_trans(Tween.TRANS_BOUNCE)
 
 
 
@@ -45,7 +68,7 @@ func select_enemies():
 		enemies[0].force_selected()
 		_on_finish_selecting_button_pressed()
 	else:
-		finish_selecting_button.show()
+		move_scroll(false)
 
 
 func enemy_attack():
@@ -139,6 +162,6 @@ func _on_finish_selecting_button_pressed() -> void:
 		return
 	
 	enemies.map(func(enemy): enemy.done_selecting())
-	finish_selecting_button.hide()
+	move_scroll(true)
 	
 	battle_scene.done_selecting_enemies(enemies_selected)
