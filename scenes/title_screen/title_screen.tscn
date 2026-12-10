@@ -32,6 +32,7 @@
 [ext_resource type="Texture2D" uid="uid://dku3s3t12rvkb" path="res://assets/title_screen/wind/sky_blue_1.png" id="26_otspg"]
 [ext_resource type="Texture2D" uid="uid://cy7f57fuge0m2" path="res://assets/title_screen/wind/sky_blue_2.png" id="27_ao3wo"]
 [ext_resource type="Texture2D" uid="uid://dbnexj61rtlni" path="res://assets/title_screen/wind/sky_blue_3.png" id="28_1makc"]
+[ext_resource type="Shader" uid="uid://dx5ll6wedp0xy" path="res://shaders/shake.gdshader" id="29_1ednl"]
 [ext_resource type="PackedScene" uid="uid://cqo1a2q6dw23h" path="res://scenes/title_screen/title_screen_button.tscn" id="33_1ednl"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_h7skt"]
@@ -298,6 +299,15 @@ _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 2497, 416, 127.909775, 22.974087, -127.909775, -22.974087, 1887, 254, 63.954887, 4.346449, -63.954887, -4.346449, 1494, 219, 37.19008, 2.4793386, -37.19008, -2.4793386, 810, 186, 50.404266, 40.29493, -50.404266, -40.29493, 620, 141, 9.422296, 69.405594, -9.422296, -69.405594, 550, 11, 0, 0, 0, 0, 593, -571)
 }
 point_count = 7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rta6x"]
+shader = ExtResource("29_1ednl")
+shader_parameter/x_amplitude = 0.0
+shader_parameter/x_frequency = 0.0
+shader_parameter/x_time_offset = 0.0
+shader_parameter/y_amplitude = 4.0
+shader_parameter/y_frequency = 0.75
+shader_parameter/y_time_offset = 0.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ytj6p"]
 animations = [{
@@ -4937,6 +4947,8 @@ progress = 2602.4014
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="Circles" type="Sprite2D" parent="Background" unique_id=1776747981]
+material = SubResource("ShaderMaterial_rta6x")
+position = Vector2(0, -4)
 texture = ExtResource("7_yepnq")
 
 [node name="Cithara" type="AnimatedSprite2D" parent="Background" unique_id=213535563]

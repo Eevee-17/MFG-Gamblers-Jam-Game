@@ -35,6 +35,13 @@ offset_right = 150.0
 offset_bottom = 122.0
 text = "Enter Title Screen"
 
+[node name="GameOverButton" type="Button" parent="CanvasLayer/Control" unique_id=1315691639]
+layout_mode = 0
+offset_left = 168.0
+offset_right = 324.0
+offset_bottom = 38.0
+text = "Enter Game Over"
+
 [node name="QuitButton" type="Button" parent="CanvasLayer/Control" unique_id=662174903]
 layout_mode = 0
 offset_top = 126.0
@@ -45,4 +52,5 @@ text = "Quit Game"
 [connection signal="pressed" from="CanvasLayer/Control/BattleSceneButton" to="." method="_on_battle_scene_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/OverworldButton" to="." method="_on_overworld_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/TitleScreenButton" to="." method="_on_title_screen_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/GameOverButton" to="." method="_on_game_over_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/QuitButton" to="." method="_on_quit_button_pressed"]
