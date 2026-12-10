@@ -2,18 +2,22 @@ extends PathFollow2D
 
 
 @export var animation_movement_speed: float = 2.0
+@export var HIT_ANIMATION_TIME: float = 0.2
 
 var attack_sprite
 var animating = false
 var is_enemy_attack = false
+var hit_sprite
 
 
 func _ready() -> void:
 	attack_sprite = get_node("AttackSprite")
+	hit_sprite = get_node("HitSprite")
 	animating = false
 	is_enemy_attack = false
 	self.progress_ratio = 0
 	hide()
+	hit_sprite.hide()
 
 
 func _process(delta: float) -> void:
@@ -24,14 +28,12 @@ func _process(delta: float) -> void:
 			new_progress_ratio = self.progress_ratio - animation_movement_speed * delta
 			if (new_progress_ratio <= 0.0):
 				new_progress_ratio = 0.0
-				animating = false
-				hide()
+				hit_animation()
 		else:
 			new_progress_ratio = self.progress_ratio + animation_movement_speed * delta
 			if (new_progress_ratio >= 1.0):
 				new_progress_ratio = 1.0
-				animating = false
-				hide()
+				hit_animation()
 		
 		self.progress_ratio = new_progress_ratio
 
@@ -62,3 +64,17 @@ func set_normal():
 
 func set_strong():
 	attack_sprite.frame = 2
+
+
+func hit_animation():
+	hit_sprite.scale = Vector2.ZERO
+	hit_sprite.show()
+	var explode_tween = create_tween()
+	explode_tween.tween_property(hit_sprite, "scale", Vector2.ONE, HIT_ANIMATION_TIME)
+	explode_tween.set_trans(Tween.TRANS_SPRING)
+	explode_tween.set_ease(Tween.EASE_OUT)
+	explode_tween.tween_callback(func():
+		animating = false
+		hit_sprite.hide()
+		hide()
+	)

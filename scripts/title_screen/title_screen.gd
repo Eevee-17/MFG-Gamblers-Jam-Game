@@ -1,7 +1,7 @@
 extends Node2D
 
 
-@export var CREDITS_TRANSITION_TIME = 0.2
+@export var CREDITS_TRANSITION_TIME: float = 0.2
 
 var music
 var credits_layer
