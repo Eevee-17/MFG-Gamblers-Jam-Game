@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cqo1a2q6dw23h"]
+
+[ext_resource type="Script" uid="uid://chi52jnyne0vh" path="res://scripts/title_screen/title_screen_button.gd" id="1_35nex"]
+[ext_resource type="FontFile" uid="uid://u2y7my0ljbtr" path="res://assets/fonts/radical_font.ttf" id="1_dv01e"]
+[ext_resource type="Texture2D" uid="uid://b8kxln822y38d" path="res://assets/ui/buttons/default_button.png" id="2_xh25u"]
+[ext_resource type="Texture2D" uid="uid://dmcwojmxiaccr" path="res://assets/ui/buttons/default_button_hover.png" id="4_1drfi"]
+[ext_resource type="Texture2D" uid="uid://ckghrltmps6ns" path="res://assets/ui/buttons/default_button_clicked.png" id="5_g7ijd"]
+
+[node name="TitleScreenButton" type="Button" unique_id=1738586615]
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_colors/font_color = Color(0.007678536, 0.0389431, 0.02376004, 1)
+theme_override_colors/font_focus_color = Color(0.007843138, 0.039215688, 0.023529412, 1)
+theme_override_colors/font_pressed_color = Color(0.007843138, 0.039215688, 0.023529412, 1)
+theme_override_colors/font_hover_color = Color(0.007843138, 0.039215688, 0.023529412, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.007843138, 0.039215688, 0.023529412, 1)
+theme_override_colors/font_outline_color = Color(0.007843138, 0.039215688, 0.023529412, 1)
+theme_override_fonts/font = ExtResource("1_dv01e")
+theme_override_font_sizes/font_size = 50
+icon = ExtResource("2_xh25u")
+flat = true
+icon_alignment = 1
+script = ExtResource("1_35nex")
+icon_unpressed = ExtResource("2_xh25u")
+icon_hover = ExtResource("4_1drfi")
+icon_pressed = ExtResource("5_g7ijd")
+
+[connection signal="button_down" from="." to="." method="_on_button_down"]
+[connection signal="button_up" from="." to="." method="_on_button_up"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

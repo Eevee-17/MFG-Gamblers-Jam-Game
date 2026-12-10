@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 
 [audio]
 
+buses/default_bus_layout="uid://clxfeom83xfvf"
 general/default_playback_type.web=0
 
 [display]

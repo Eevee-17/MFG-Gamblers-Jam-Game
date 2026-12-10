@@ -9,5 +9,9 @@ func _on_overworld_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/overworld/overworld.tscn")
 
 
+func _on_title_screen_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/title_screen/title_screen.tscn")
+
+
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()
