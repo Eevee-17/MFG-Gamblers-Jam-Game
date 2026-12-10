@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://u331hgvgkf8x"]
+
+[ext_resource type="Texture2D" uid="uid://cnccev4xiotdg" path="res://assets/ui/scroll.png" id="1_imf6l"]
+[ext_resource type="FontFile" uid="uid://u2y7my0ljbtr" path="res://assets/fonts/radical_font.ttf" id="2_3ibls"]
+
+[node name="CreditsScroll" type="Sprite2D" unique_id=1120872087]
+texture = ExtResource("1_imf6l")
+
+[node name="Title" type="Label" parent="." unique_id=514968594]
+offset_left = -168.0
+offset_top = -276.0
+offset_right = 307.0
+offset_bottom = -193.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_3ibls")
+theme_override_font_sizes/font_size = 90
+text = "CREDITS"
+
+[node name="Name" type="Label" parent="." unique_id=380891606]
+visible = false
+offset_left = -149.0
+offset_top = -160.0
+offset_right = 285.0
+offset_bottom = 238.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_3ibls")
+theme_override_font_sizes/font_size = 55
+text = "Eevee 17
+
+Secretary Square
+
+Splattercup
+
+<paul>"
+
+[node name="Names" type="Node2D" parent="." unique_id=372759044]
+position = Vector2(-180, -138)
+
+[node name="Eevee" type="Label" parent="Names" unique_id=1586972613]
+offset_right = 434.0
+offset_bottom = 51.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_3ibls")
+theme_override_font_sizes/font_size = 55
+text = "Eevee 17"
+
+[node name="Roles" type="Label" parent="Names/Eevee" unique_id=1541700]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 186.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "Lead Programmer"
+
+[node name="Marc" type="Label" parent="Names" unique_id=2089371610]
+offset_top = 90.0
+offset_right = 499.0
+offset_bottom = 141.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_3ibls")
+theme_override_font_sizes/font_size = 55
+text = "MarceloTheFishMan"
+
+[node name="Roles" type="Label" parent="Names/Marc" unique_id=1615258343]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 186.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -10
+theme_override_font_sizes/font_size = 35
+text = "Music Artist
+Artist"
+
+[node name="Secretary" type="Label" parent="Names" unique_id=750216961]
+offset_top = 205.0
+offset_right = 434.0
+offset_bottom = 256.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_3ibls")
+theme_override_font_sizes/font_size = 55
+text = "Secretary Square"
+
+[node name="Roles" type="Label" parent="Names/Secretary" unique_id=1444594954]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 186.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "Programmer"
+
+[node name="Splatt" type="Label" parent="Names" unique_id=1181518774]
+offset_top = 295.0
+offset_right = 434.0
+offset_bottom = 346.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_3ibls")
+theme_override_font_sizes/font_size = 55
+text = "Splattercup"
+
+[node name="Roles" type="Label" parent="Names/Splatt" unique_id=1205525919]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 186.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -10
+theme_override_font_sizes/font_size = 35
+text = "Creative Design Lead
+Artist"
