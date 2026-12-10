@@ -26,6 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://dj2l6tt5hdh4a" path="res://assets/ui/buttons/ultimate_button_press_2.png" id="19_k0vga"]
 [ext_resource type="Texture2D" uid="uid://tk6q8mq0p0d0" path="res://assets/ui/buttons/shredit_1.png" id="23_vwcfl"]
 [ext_resource type="Texture2D" uid="uid://cf563nkbedhxm" path="res://assets/ui/buttons/shredit_2.png" id="24_nqid7"]
+[ext_resource type="Script" uid="uid://ded8jiqwxsy5y" path="res://scenes/battle/color_rect.gd" id="27_73faq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mjiip"]
 shader = ExtResource("3_22msv")
@@ -376,6 +377,20 @@ stream = ExtResource("13_puhd7")
 
 [node name="OverlayLayer" type="CanvasLayer" parent="." unique_id=1345167877]
 layer = 5
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=769478529]
+layer = 55
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=606617157]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("27_73faq")
 
 [connection signal="done_with_damage_or_death" from="Enemies/Enemy1RunPath/PathFollow2D/BattleEnemy" to="Enemies" method="_on_battle_enemy_1_done_with_damage_or_death"]
 [connection signal="done_with_damage_or_death" from="Enemies/Enemy2RunPath/PathFollow2D/BattleEnemy" to="Enemies" method="_on_battle_enemy_2_done_with_damage_or_death"]
