@@ -57,6 +57,7 @@ var shred_it_text
 var music
 var enemies_selected
 var overlay_layer
+var attack_animation_followers
 
 var shred_it_damage = 0
 
@@ -123,9 +124,9 @@ func change_state(s):
 			
 			music.bus = "Master"
 		State.ENEMY_ATTACKING:
-			pass
-		State.PLAYER_FINISHING_BATTLE:
 			music.bus = "Master"
+		State.PLAYER_FINISHING_BATTLE:
+			pass
 
 
 func _ready() -> void:
@@ -144,6 +145,7 @@ func _ready() -> void:
 	music.playing = true
 	overlay_layer = get_node("OverlayLayer")
 	player_dead = false
+	attack_animation_followers = get_node("AttackAnimations").get_children().map(func(attack_path): return attack_path.get_child(0))
 	
 	change_state(State.SELECT_ACTION)
 
@@ -233,7 +235,8 @@ func damage_done_to_player():
 		change_state(State.SELECT_ACTION)
 
 
-func attack_player(attack_damage):
+func attack_player(enemy, attack_damage):
+	await attack_animation_followers[enemy.get_enemy_i()].go(true)
 	player.damage(attack_damage)
 
 
@@ -431,7 +434,18 @@ func _on_note_select_finish(attack_damage: float, success: float) -> void:
 	change_state(State.PLAYER_ATTACKING)
 	print("attack damage: ", attack_damage, "; success: ", success)
 	
-	# TODO: animate attack done
+	# animate attack
+	for enemy_i in range(len(enemies_selected)):
+		if (enemies_selected[enemy_i]):
+			if (success < 0.5):
+				attack_animation_followers[enemy_i].set_weak()
+			if (success < 1.0):
+				attack_animation_followers[enemy_i].set_normal()
+			if (success >= 1.0):
+				attack_animation_followers[enemy_i].set_strong()
+			
+			await attack_animation_followers[enemies[enemy_i].get_enemy_i()].go(false)
+	
 	enemy_handler.damage_many(enemies_selected, attack_damage)
 	
 	# decrease/increase bar level based on success

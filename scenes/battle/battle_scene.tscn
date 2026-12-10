@@ -15,6 +15,7 @@
 [ext_resource type="Shader" uid="uid://dx5ll6wedp0xy" path="res://shaders/shake.gdshader" id="9_puhd7"]
 [ext_resource type="Texture2D" uid="uid://cnccev4xiotdg" path="res://assets/ui/scroll.png" id="9_vwcfl"]
 [ext_resource type="Script" uid="uid://daof4jgk5ex67" path="res://scripts/battle/crank_it_button.gd" id="10_3511k"]
+[ext_resource type="PackedScene" uid="uid://bapjs2qpl5b3i" path="res://scenes/battle/attack_animation_follower.tscn" id="11_nqid7"]
 [ext_resource type="Texture2D" uid="uid://bq7cbijwaay28" path="res://assets/ui/buttons/ultimate_button_1.png" id="13_7s01p"]
 [ext_resource type="AudioStream" uid="uid://6ff5utj570e" path="res://assets/sounds/music/mus_battle_1.ogg" id="13_puhd7"]
 [ext_resource type="Texture2D" uid="uid://c5k01ppx562lb" path="res://assets/ui/buttons/ultimate_button_2.png" id="15_43ebt"]
@@ -65,6 +66,24 @@ point_count = 10
 [sub_resource type="Curve2D" id="Curve2D_3511k"]
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1800, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_vwcfl"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 770, -224)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_73faq"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 882, 76)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_ceb08"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 558, 212)
 }
 point_count = 2
 
@@ -157,6 +176,7 @@ curve = SubResource("Curve2D_dddu7")
 [node name="PathFollow2D" type="PathFollow2D" parent="Enemies/Enemy2RunPath" unique_id=1925992613]
 
 [node name="BattleEnemy" parent="Enemies/Enemy2RunPath/PathFollow2D" unique_id=1167809214 instance=ExtResource("2_rca61")]
+enemy_i = 1
 
 [node name="Enemy3RunPath" type="Path2D" parent="Enemies" unique_id=1993269018]
 position = Vector2(1370, 869)
@@ -165,6 +185,7 @@ curve = SubResource("Curve2D_ww1p6")
 [node name="PathFollow2D" type="PathFollow2D" parent="Enemies/Enemy3RunPath" unique_id=1829162837]
 
 [node name="BattleEnemy" parent="Enemies/Enemy3RunPath/PathFollow2D" unique_id=877113449 instance=ExtResource("2_rca61")]
+enemy_i = 2
 
 [node name="FinishSelectingButton" type="Button" parent="Enemies" unique_id=165021670]
 offset_left = 1489.0
@@ -226,6 +247,30 @@ curve = SubResource("Curve2D_3511k")
 [node name="BattlePlayer" parent="PlayerRunPath/PathFollow2D" unique_id=277668497 instance=ExtResource("1_kinr6")]
 position = Vector2(-90.43118, 55.04507)
 scale = Vector2(1, 1)
+
+[node name="AttackAnimations" type="Node2D" parent="." unique_id=957229211]
+position = Vector2(756, 640)
+
+[node name="AttackEnemy1" type="Path2D" parent="AttackAnimations" unique_id=1243414521]
+curve = SubResource("Curve2D_vwcfl")
+
+[node name="AttackAnimationFollower" parent="AttackAnimations/AttackEnemy1" unique_id=1613253764 instance=ExtResource("11_nqid7")]
+visible = false
+rotation = -0.28309578
+
+[node name="AttackEnemy2" type="Path2D" parent="AttackAnimations" unique_id=1125480995]
+curve = SubResource("Curve2D_73faq")
+
+[node name="AttackAnimationFollower" parent="AttackAnimations/AttackEnemy2" unique_id=723947890 instance=ExtResource("11_nqid7")]
+visible = false
+rotation = 0.085955486
+
+[node name="AttackEnemy3" type="Path2D" parent="AttackAnimations" unique_id=996564160]
+curve = SubResource("Curve2D_ceb08")
+
+[node name="AttackAnimationFollower" parent="AttackAnimations/AttackEnemy3" unique_id=248328099 instance=ExtResource("11_nqid7")]
+visible = false
+rotation = 0.36308438
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=789540162]
 layer = 2

@@ -83,7 +83,7 @@ func enemy_attack():
 		
 		await tree.create_timer(1.0).timeout
 		# TODO: animate enemy attack
-		battle_scene.attack_player(enemy.attack()["amount"])
+		battle_scene.attack_player(enemy, enemy.attack()["amount"])
 	
 	await tree.create_timer(1.0).timeout
 

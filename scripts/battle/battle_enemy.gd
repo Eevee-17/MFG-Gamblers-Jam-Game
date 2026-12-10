@@ -10,6 +10,8 @@ enum AttackType {
 }
 
 
+@export var enemy_i: int
+
 @export var damage_popup_scene: PackedScene
 
 var RUN_PATH_SPEED = 1.0
@@ -55,7 +57,6 @@ func _ready() -> void:
 	hp_bar.show()
 	
 	select_flame.hide()
-	#select_button.hide()
 	battle_scene.fade_out_button(select_button, 0)
 	select_button.reset_selected()
 
@@ -141,11 +142,9 @@ func reset_selected():
 
 func ready_select():
 	reset_selected()
-	#select_button.show()
 	battle_scene.fade_in_button(select_button, battle_scene.BUTTON_FADE_LENGTH)
 
 func done_selecting():
-	#select_button.hide()
 	select_flame.hide()
 	battle_scene.fade_out_button(select_button, battle_scene.BUTTON_FADE_LENGTH)
 	select_button.reset_selected()
@@ -153,6 +152,9 @@ func done_selecting():
 
 func force_selected():
 	select_button.force_selected()
-	#select_button.hide()
 	select_flame.hide()
 	battle_scene.fade_out_button(select_button, 0)
+
+
+func get_enemy_i():
+	return enemy_i
