@@ -89,8 +89,8 @@ offset_bottom = 80.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_constants/line_spacing = -10
 theme_override_font_sizes/font_size = 35
-text = "Lead Music Artist
-Graphic Artist"
+text = "Music Artist
+Artist"
 
 [node name="Secretary" type="Label" parent="CanvasLayer/Scroll/Names" unique_id=206980579]
 offset_top = 205.0
@@ -130,7 +130,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_constants/line_spacing = -10
 theme_override_font_sizes/font_size = 35
 text = "Creative Design Lead
-Graphic Artist"
+Artist"
 
 [node name="TitleScreenButton" type="Button" parent="CanvasLayer" unique_id=1194996371]
 offset_left = 732.0
