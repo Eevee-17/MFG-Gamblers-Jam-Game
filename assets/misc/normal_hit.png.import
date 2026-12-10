@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b461tuiga3r4s"
-path="res://.godot/imported/PA-game_over.png-2641e93615bce6aeda3360cb85871e38.ctex"
+uid="uid://bvpwqwexr32cn"
+path="res://.godot/imported/normal_hit.png-c16e2c06338d62eb1a25483747175b7f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/PA-game_over.png"
-dest_files=["res://.godot/imported/PA-game_over.png-2641e93615bce6aeda3360cb85871e38.ctex"]
+source_file="res://assets/misc/normal_hit.png"
+dest_files=["res://.godot/imported/normal_hit.png-c16e2c06338d62eb1a25483747175b7f.ctex"]
 
 [params]
 

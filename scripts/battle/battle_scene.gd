@@ -21,6 +21,7 @@ enum Attack {
 
 
 @export var ELEVEN_FLASH_LENGTH = 0.5
+@export var BUTTON_FADE_LENGTH = 0.15
 @export var PLAYER_RUN_PATH_SPEED = 1.0
 @export var SHRED_IT_TIME = 11.0
 @export var SHRED_IT_MAX_DAMAGE = 300.0
@@ -56,6 +57,7 @@ var shred_it_text
 var music
 var enemies_selected
 var overlay_layer
+var attack_animation_followers
 
 var shred_it_damage = 0
 
@@ -66,59 +68,63 @@ func change_state(s):
 	match state:
 		State.SELECT_ACTION:
 			note_select.hide()
-			shred_it_button.hide()
+			fade_out_button(shred_it_button, 0)
 			
-			action_buttons[0].show()
-			action_buttons[1].show()
-			action_buttons[2].show()
-			action_buttons[3].show()
-			action_buttons[4].show()
+			fade_in_button(action_buttons[0], BUTTON_FADE_LENGTH)
+			fade_in_button(action_buttons[1], BUTTON_FADE_LENGTH)
+			fade_in_button(action_buttons[2], BUTTON_FADE_LENGTH)
+			fade_in_button(action_buttons[3], BUTTON_FADE_LENGTH)
+			fade_in_button(action_buttons[4], BUTTON_FADE_LENGTH)
 			action_buttons[0].text = "Attacks"
 			action_buttons[1].text = "Special"
 			action_buttons[2].text = "Crank"
 			action_buttons[3].text = "Defend"
-			action_buttons[4].text = "Quit"
+			action_buttons[4].text = "Quit to Title"
 			
-			music.volume_db = 0
+			music.bus = "Master"
 		State.SELECT_ATTACK:
+			# TODO: implement attacks BEND and SLIDE
+			fade_out_button(action_buttons[2], BUTTON_FADE_LENGTH)
+			fade_out_button(action_buttons[3], BUTTON_FADE_LENGTH)
+			
 			action_buttons[0].text = "PLUCK"
 			action_buttons[1].text = "POWER CHORD"
-			action_buttons[2].text = "BEND"
-			action_buttons[3].text = "SLIDE"
+			#action_buttons[2].text = "BEND"
+			#action_buttons[3].text = "SLIDE"
 			action_buttons[4].text = "Back"
 			
 			if (bar.get_level() == 11):
-				shred_it_button.show()
+				fade_in_button(shred_it_button, BUTTON_FADE_LENGTH)
 		State.SELECT_ENEMIES:
-			action_buttons[0].hide()
-			action_buttons[1].hide()
-			action_buttons[2].hide()
-			action_buttons[3].hide()
-			action_buttons[4].hide()
+			fade_out_button(action_buttons[0], BUTTON_FADE_LENGTH)
+			fade_out_button(action_buttons[1], BUTTON_FADE_LENGTH)
+			fade_out_button(action_buttons[2], BUTTON_FADE_LENGTH)
+			fade_out_button(action_buttons[3], BUTTON_FADE_LENGTH)
+			fade_out_button(action_buttons[4], BUTTON_FADE_LENGTH)
 			
 			enemy_handler.select_enemies()
 		State.NOTE_SELECT:
 			note_select.enable()
 			note_select.show()
 			
-			music.volume_db = -7
+			music.bus = "Muffle"
 		State.SHRED_IT_ATTACK:
-			shred_it_button.hide()
+			fade_out_button(shred_it_button, BUTTON_FADE_LENGTH)
 			
-			action_buttons[0].hide()
-			action_buttons[1].hide()
-			action_buttons[2].hide()
-			action_buttons[3].hide()
-			action_buttons[4].hide()
+			fade_out_button(action_buttons[0], BUTTON_FADE_LENGTH)
+			fade_out_button(action_buttons[1], BUTTON_FADE_LENGTH)
+			fade_out_button(action_buttons[2], BUTTON_FADE_LENGTH)
+			fade_out_button(action_buttons[3], BUTTON_FADE_LENGTH)
+			fade_out_button(action_buttons[4], BUTTON_FADE_LENGTH)
 			
-			music.volume_db = -7
+			music.bus = "Muffle"
 		State.PLAYER_ATTACKING:
 			note_select.disable()
 			note_select.hide()
 			
-			music.volume_db = 0
+			music.bus = "Master"
 		State.ENEMY_ATTACKING:
-			pass
+			music.bus = "Master"
 		State.PLAYER_FINISHING_BATTLE:
 			pass
 
@@ -139,6 +145,7 @@ func _ready() -> void:
 	music.playing = true
 	overlay_layer = get_node("OverlayLayer")
 	player_dead = false
+	attack_animation_followers = get_node("AttackAnimations").get_children().map(func(attack_path): return attack_path.get_child(0))
 	
 	change_state(State.SELECT_ACTION)
 
@@ -193,6 +200,24 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		)
 
 
+func fade_in_button(button, time):
+	button.disabled = false
+	
+	var fade_tween = create_tween()
+	fade_tween.set_trans(Tween.TRANS_SINE)
+	fade_tween.set_ease(Tween.EASE_OUT)
+	fade_tween.tween_property(button, "modulate:a", 1.0, time)
+
+
+func fade_out_button(button, time):
+	button.disabled = true
+	
+	var fade_tween = create_tween()
+	fade_tween.set_trans(Tween.TRANS_SINE)
+	fade_tween.set_ease(Tween.EASE_OUT)
+	fade_tween.tween_property(button, "modulate:a", 0.0, time)
+
+
 func damage_done_to_enemies(enemy_list):
 	enemies = enemy_handler.get_enemies_list()
 	if (len(enemies) == 0):
@@ -210,7 +235,8 @@ func damage_done_to_player():
 		change_state(State.SELECT_ACTION)
 
 
-func attack_player(attack_damage):
+func attack_player(enemy, attack_damage):
+	await attack_animation_followers[enemy.get_enemy_i()].go(true)
 	player.damage(attack_damage)
 
 
@@ -372,7 +398,7 @@ func _on_battle_action_button_4_pressed() -> void:
 func _on_battle_action_button_5_pressed() -> void:
 	match state:
 		State.SELECT_ACTION:
-			get_tree().quit()
+			get_tree().change_scene_to_file("res://scenes/title_screen/title_screen.tscn")
 		State.SELECT_ATTACK:
 			change_state(State.SELECT_ACTION)
 		State.SELECT_ENEMIES:
@@ -408,7 +434,18 @@ func _on_note_select_finish(attack_damage: float, success: float) -> void:
 	change_state(State.PLAYER_ATTACKING)
 	print("attack damage: ", attack_damage, "; success: ", success)
 	
-	# TODO: animate attack done
+	# animate attack
+	for enemy_i in range(len(enemies_selected)):
+		if (enemies_selected[enemy_i]):
+			if (success < 0.5):
+				attack_animation_followers[enemy_i].set_weak()
+			if (success < 1.0):
+				attack_animation_followers[enemy_i].set_normal()
+			if (success >= 1.0):
+				attack_animation_followers[enemy_i].set_strong()
+			
+			await attack_animation_followers[enemies[enemy_i].get_enemy_i()].go(false)
+	
 	enemy_handler.damage_many(enemies_selected, attack_damage)
 	
 	# decrease/increase bar level based on success

@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://c1x3k3xjnq1y8"]
+
+[ext_resource type="Script" uid="uid://c4fidle2mweqb" path="res://scripts/credits_page.gd" id="1_7sbpu"]
+[ext_resource type="FontFile" uid="uid://u2y7my0ljbtr" path="res://assets/fonts/radical_font.ttf" id="1_e60a7"]
+[ext_resource type="Texture2D" uid="uid://cnccev4xiotdg" path="res://assets/ui/scroll.png" id="1_o58sn"]
+[ext_resource type="AudioStream" uid="uid://b1ynq6aip57ly" path="res://assets/sounds/music/mus_guitargameover.ogg" id="2_o58sn"]
+
+[node name="CreditsPage" type="Node2D" unique_id=2132011511]
+script = ExtResource("1_7sbpu")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1374747113]
+
+[node name="Background" type="ColorRect" parent="CanvasLayer" unique_id=334382216]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Scroll" type="Sprite2D" parent="CanvasLayer" unique_id=2099511856]
+position = Vector2(867, 352)
+texture = ExtResource("1_o58sn")
+
+[node name="Title" type="Label" parent="CanvasLayer/Scroll" unique_id=1252168261]
+offset_left = -168.0
+offset_top = -276.0
+offset_right = 307.0
+offset_bottom = -193.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_e60a7")
+theme_override_font_sizes/font_size = 90
+text = "CREDITS"
+
+[node name="Name" type="Label" parent="CanvasLayer/Scroll" unique_id=2003589310]
+visible = false
+offset_left = -149.0
+offset_top = -160.0
+offset_right = 285.0
+offset_bottom = 238.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_e60a7")
+theme_override_font_sizes/font_size = 55
+text = "Eevee 17
+
+Secretary Square
+
+Splattercup
+
+<paul>"
+
+[node name="Names" type="Node2D" parent="CanvasLayer/Scroll" unique_id=841234250]
+position = Vector2(-180, -138)
+
+[node name="Eevee" type="Label" parent="CanvasLayer/Scroll/Names" unique_id=686986582]
+offset_right = 434.0
+offset_bottom = 51.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_e60a7")
+theme_override_font_sizes/font_size = 55
+text = "Eevee 17"
+
+[node name="Roles" type="Label" parent="CanvasLayer/Scroll/Names/Eevee" unique_id=1213024307]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 186.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "Lead Programmer"
+
+[node name="Marc" type="Label" parent="CanvasLayer/Scroll/Names" unique_id=461012757]
+offset_top = 90.0
+offset_right = 499.0
+offset_bottom = 141.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_e60a7")
+theme_override_font_sizes/font_size = 55
+text = "MarceloTheFishMan"
+
+[node name="Roles" type="Label" parent="CanvasLayer/Scroll/Names/Marc" unique_id=993122751]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 186.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -10
+theme_override_font_sizes/font_size = 35
+text = "Music
+Art"
+
+[node name="Secretary" type="Label" parent="CanvasLayer/Scroll/Names" unique_id=206980579]
+offset_top = 205.0
+offset_right = 434.0
+offset_bottom = 256.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_e60a7")
+theme_override_font_sizes/font_size = 55
+text = "Secretary Square"
+
+[node name="Roles" type="Label" parent="CanvasLayer/Scroll/Names/Secretary" unique_id=1453326117]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 186.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "Programmer"
+
+[node name="Splatt" type="Label" parent="CanvasLayer/Scroll/Names" unique_id=1705745985]
+offset_top = 295.0
+offset_right = 434.0
+offset_bottom = 346.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_e60a7")
+theme_override_font_sizes/font_size = 55
+text = "Splattercup"
+
+[node name="Roles" type="Label" parent="CanvasLayer/Scroll/Names/Splatt" unique_id=1526789891]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 186.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -10
+theme_override_font_sizes/font_size = 35
+text = "Creative Design Lead
+Art"
+
+[node name="TitleScreenButton" type="Button" parent="CanvasLayer" unique_id=1194996371]
+offset_left = 732.0
+offset_top = 936.0
+offset_right = 1169.0
+offset_bottom = 1005.0
+theme_override_font_sizes/font_size = 60
+text = "Return to Title Screen"
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=702688651]
+stream = ExtResource("2_o58sn")
+volume_db = -5.0
+autoplay = true
+
+[connection signal="pressed" from="CanvasLayer/TitleScreenButton" to="." method="_on_title_screen_button_pressed"]
