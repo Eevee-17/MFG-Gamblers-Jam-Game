@@ -69,6 +69,7 @@ func set_strong():
 func hit_animation():
 	hit_sprite.scale = Vector2.ZERO
 	hit_sprite.show()
+	attack_sprite.hide()
 	var explode_tween = create_tween()
 	explode_tween.tween_property(hit_sprite, "scale", Vector2.ONE, HIT_ANIMATION_TIME)
 	explode_tween.set_trans(Tween.TRANS_SPRING)
@@ -77,4 +78,5 @@ func hit_animation():
 		animating = false
 		hit_sprite.hide()
 		hide()
+		attack_sprite.show()
 	)
