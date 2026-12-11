@@ -41,16 +41,20 @@ animations = [{
 script = ExtResource("1_bb0yx")
 
 [node name="CutsceneText" type="Label" parent="." unique_id=842024913]
-offset_top = 790.0
-offset_right = 1920.0
-offset_bottom = 910.0
+custom_maximum_size = Vector2(1200, -1)
+offset_left = 350.0
+offset_top = 751.0
+offset_right = 1550.0
+offset_bottom = 932.0
 theme_override_constants/line_spacing = 20
 theme_override_constants/shadow_outline_size = -74
 theme_override_fonts/font = ExtResource("1_edmg7")
 theme_override_font_sizes/font_size = 50
 text = "Line 1
-Line 2"
+Line 2
+Line 3"
 horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="CutsceneArt" type="AnimatedSprite2D" parent="." unique_id=1493098511]
 position = Vector2(950, 421)

@@ -1,8 +1,14 @@
 extends Node2D
 
 
-@export var cutscene: int = 0
-@export var cutscene_frame: int = 0
+var FADE_TIME = 0.2
+var WAIT_BEFORE_CUTSCENE = 0.0
+
+var cutscene_frame = 0
+var cutscene_text_in_frame = 0
+var cutscene_text
+var cutscene_art
+var cutscene_started = false
 
 var CUTSCENE_TEXT = [
 	[ # start
@@ -46,52 +52,72 @@ var CUTSCENE_TEXT = [
 	],
 ]
 
-var CUTSCENE_TIMING = [
-	[ # start
-		[
-			12.0,
-		],
-		[
-			10.0,
-			8.5,
-		],
-		[
-			14.5,
-			18.0,
-		],
-		[
-			12.0,
-		],
-	],
-	[ # fake end
-		[
-			6.0,
-			8.5,
-		],
-		[
-			5.5,
-			5.0,
-		],
-	],
-	[ # end
-		[
-			13.0,
-			8.5,
-		],
-		[
-			10.5,
-			15.0,
-		],
-		[
-			7.0,
-		],
-	],
-]
-
 
 func _ready() -> void:
-	pass
+	cutscene_text = get_node("CutsceneText")
+	cutscene_art = get_node("CutsceneArt")
+	
+	cutscene_text.text = ""
+	
+	cutscene_art.modulate.a = 0.0
+	var fade_in_tween = create_tween()
+	fade_in_tween.set_trans(Tween.TRANS_SINE)
+	fade_in_tween.set_ease(Tween.EASE_OUT)
+	fade_in_tween.tween_property(cutscene_art, "modulate:a", 1.0, FADE_TIME)
+	
+	await get_tree().create_timer(WAIT_BEFORE_CUTSCENE).timeout
+	
+	display_scene()
 
 
 func _process(delta: float) -> void:
-	pass
+	if (Input.is_action_just_pressed("LeftClick")):
+		next_frame()
+
+
+func display_scene():
+	var fade_out_tween = create_tween()
+	fade_out_tween.set_trans(Tween.TRANS_SINE)
+	fade_out_tween.set_ease(Tween.EASE_OUT)
+	fade_out_tween.tween_property(cutscene_text, "modulate:a", 0.0, FADE_TIME)
+	fade_out_tween.tween_callback(func():
+		cutscene_text.text = CUTSCENE_TEXT[GlobalState.cutscene_num][cutscene_frame][cutscene_text_in_frame]
+		
+		var fade_in_tween = create_tween()
+		fade_in_tween.set_trans(Tween.TRANS_SINE)
+		fade_in_tween.set_ease(Tween.EASE_OUT)
+		fade_in_tween.tween_property(cutscene_text, "modulate:a", 1.0, FADE_TIME)
+	)
+	
+	if (cutscene_art.frame != cutscene_frame):
+		fade_out_tween = create_tween()
+		fade_out_tween.set_trans(Tween.TRANS_SINE)
+		fade_out_tween.set_ease(Tween.EASE_OUT)
+		fade_out_tween.tween_property(cutscene_art, "modulate:a", 0.0, FADE_TIME)
+		fade_out_tween.tween_callback(func():
+			cutscene_art.frame = cutscene_frame
+			
+			var fade_in_tween = create_tween()
+			fade_in_tween.set_trans(Tween.TRANS_SINE)
+			fade_in_tween.set_ease(Tween.EASE_OUT)
+			fade_in_tween.tween_property(cutscene_art, "modulate:a", 1.0, FADE_TIME)
+		)
+
+
+func next_frame():
+	cutscene_text_in_frame += 1
+	if (cutscene_text_in_frame >= len(CUTSCENE_TEXT[GlobalState.cutscene_num][cutscene_frame])):
+		cutscene_text_in_frame = 0
+		cutscene_frame += 1
+	if (cutscene_frame >= len(CUTSCENE_TEXT[GlobalState.cutscene_num])):
+		cutscene_frame = 0
+		end_cutscene()
+	else:
+		display_scene()
+
+
+func end_cutscene():
+	GlobalState.cutscene_num += 1
+	cutscene_started = false
+	
+	get_tree().change_scene_to_file(GlobalState.CUTSCENE_EXIT_SCENE_PATHS[GlobalState.cutscene_num - 1])
