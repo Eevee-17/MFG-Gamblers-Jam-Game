@@ -417,3 +417,4 @@ script = ExtResource("27_73faq")
 [connection signal="mouse_entered" from="UI/ActionStation/ShredItButton" to="UI/ActionStation/ShredItButton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="UI/ActionStation/ShredItButton" to="UI/ActionStation/ShredItButton" method="_on_mouse_exited"]
 [connection signal="pressed" from="UI/ActionStation/ShredItButton" to="." method="_on_shred_it_button_pressed"]
+[connection signal="go_back" from="UI/Crank" to="." method="_on_crank_go_back"]

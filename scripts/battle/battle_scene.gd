@@ -71,17 +71,18 @@ func change_state(s):
 	match state:
 		State.SELECT_ACTION:
 			note_select.hide()
+			crank.hide()
 			fade_out_button(shred_it_button, 0)
 			
 			fade_in_button(action_buttons[0], BUTTON_FADE_LENGTH)
 			fade_in_button(action_buttons[1], BUTTON_FADE_LENGTH)
-			fade_in_button(action_buttons[2], BUTTON_FADE_LENGTH)
-			fade_in_button(action_buttons[3], BUTTON_FADE_LENGTH)
+			fade_out_button(action_buttons[2], 0.0)#fade_in_button(action_buttons[2], BUTTON_FADE_LENGTH)
+			fade_out_button(action_buttons[3], 0.0)#fade_in_button(action_buttons[3], BUTTON_FADE_LENGTH)
 			fade_in_button(action_buttons[4], BUTTON_FADE_LENGTH)
 			action_buttons[0].text = "Attacks"
-			action_buttons[1].text = "Special"
-			action_buttons[2].text = "Crank"
-			action_buttons[3].text = "Defend"
+			action_buttons[1].text = "Crank"
+			#action_buttons[2].text = "Special"
+			#action_buttons[3].text = "Defend"
 			action_buttons[4].text = "Quit to Title"
 			
 			music.bus = "Master"
@@ -162,7 +163,6 @@ func _ready() -> void:
 	attack_animation_followers = get_node("AttackAnimations").get_children().map(func(attack_path): return attack_path.get_child(0))
 	bar_max_sound = get_node("BarMaxSound")
 	crank = get_node("UI/Crank")
-	crank.hide()
 	
 	change_state(State.SELECT_ACTION)
 
@@ -365,7 +365,7 @@ func _on_battle_action_button_1_pressed() -> void:
 func _on_battle_action_button_2_pressed() -> void:
 	match state:
 		State.SELECT_ACTION:
-			pass
+			change_state(State.CRANK)
 		State.SELECT_ATTACK:
 			selected_attack = Attack.POWER_CHORD
 			change_state(State.SELECT_ENEMIES)
@@ -388,7 +388,7 @@ func _on_battle_action_button_2_pressed() -> void:
 func _on_battle_action_button_3_pressed() -> void:
 	match state:
 		State.SELECT_ACTION:
-			change_state(State.CRANK)
+			pass
 		State.SELECT_ATTACK:
 			selected_attack = Attack.VIBRATO
 			change_state(State.SELECT_ENEMIES)
@@ -495,3 +495,7 @@ func _on_note_select_finish(attack_damage: float, success: float) -> void:
 		bar.increase_level(1)
 	elif (success >= 1.0):
 		bar.increase_level(2)
+
+
+func _on_crank_go_back() -> void:
+	change_state(State.SELECT_ACTION)

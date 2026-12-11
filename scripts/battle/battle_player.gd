@@ -26,7 +26,6 @@ func damage(attack_damage, dont_signal_back := false):
 	add_child(damage_popup)
 	
 	current_health -= attack_damage
-	# TODO: damage animation
 	hp_bar.update(current_health, max_health)
 	
 	if (current_health <= 0):

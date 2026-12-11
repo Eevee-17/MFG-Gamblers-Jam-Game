@@ -1,6 +1,9 @@
 extends Node2D
 
 
+signal go_back
+
+
 @export var crank_ding_sound: AudioStream
 @export var CRANK_BAR_MOVE_TIME: float = 0.4
 @export var CRANK_BAR_DOWN_TIME: float = 0.2
@@ -82,3 +85,7 @@ func _on_crank_button_pressed() -> void:
 		rot_up_tween.set_ease(Tween.EASE_IN_OUT)
 		rot_up_tween.tween_property(crank, "rotation", 0.0, CRANK_BAR_MOVE_TIME)
 	)
+
+
+func _on_back_button_pressed() -> void:
+	go_back.emit()

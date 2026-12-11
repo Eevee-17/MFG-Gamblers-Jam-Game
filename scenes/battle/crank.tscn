@@ -120,4 +120,13 @@ flat = true
 [node name="Machine" type="Sprite2D" parent="." unique_id=819295636]
 texture = ExtResource("3_qpsum")
 
+[node name="BackButton" type="Button" parent="." unique_id=1991138689]
+offset_left = -13.0
+offset_top = 211.0
+offset_right = 79.0
+offset_bottom = 260.0
+theme_override_font_sizes/font_size = 40
+text = "Back"
+
 [connection signal="pressed" from="Crank/CrankButton" to="." method="_on_crank_button_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
