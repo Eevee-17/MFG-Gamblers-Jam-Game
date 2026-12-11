@@ -22,7 +22,7 @@ var CUTSCENE_TEXT = [
 			"Shiny and truly magical, passing limits that no guitar could ever achieve.",
 		],
 		[
-			"In a little village nearby, there is a young spirit, Cithara, an enthusiastic musician, always wanting to venture into the wild world.",
+			"In a little village nearby, there is a young wisp, Cithara, an enthusiastic musician, always wanting to venture into the wild world.",
 			"Having abandoned the love for guitar long ago, Cithara picks the old thing back up, and is destined to rediscover the love for music and become a rockstar.",
 		],
 		[
