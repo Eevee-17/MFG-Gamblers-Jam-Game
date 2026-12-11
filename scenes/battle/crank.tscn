@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://b6xuug5mf5rso"]
+
+[ext_resource type="Script" uid="uid://ddubr1n4t1qc4" path="res://scripts/battle/crank.gd" id="1_s87a2"]
+[ext_resource type="Texture2D" uid="uid://c1lwxt5qfso1m" path="res://assets/ui/PA-crank.png" id="2_isjm0"]
+[ext_resource type="AudioStream" uid="uid://mwwb1f1qvuy" path="res://assets/sounds/sound_effects/crank_ding.wav" id="2_kuaoi"]
+[ext_resource type="PackedScene" uid="uid://dsrgm4ejcf0lw" path="res://scenes/battle/crank_text.tscn" id="2_qpsum"]
+[ext_resource type="FontFile" uid="uid://u2y7my0ljbtr" path="res://assets/fonts/radical_font.ttf" id="3_kuaoi"]
+[ext_resource type="Texture2D" uid="uid://coqy2iadt0csp" path="res://assets/ui/PA-crank_machine.png" id="3_qpsum"]
+
+[node name="Crank" type="Node2D" unique_id=1209922422]
+script = ExtResource("1_s87a2")
+crank_ding_sound = ExtResource("2_kuaoi")
+
+[node name="CrankActions" type="Node2D" parent="." unique_id=165334603]
+position = Vector2(-194, -189)
+
+[node name="CrankText" parent="CrankActions" unique_id=327626661 instance=ExtResource("2_qpsum")]
+theme_override_fonts/font = ExtResource("3_kuaoi")
+theme_override_font_sizes/font_size = 35
+text = "LARGE ATTACK"
+attack_damage = 100.0
+
+[node name="CrankText2" parent="CrankActions" unique_id=1711155079 instance=ExtResource("2_qpsum")]
+offset_top = 40.0
+offset_right = 327.0
+offset_bottom = 77.0
+theme_override_fonts/font = ExtResource("3_kuaoi")
+theme_override_font_sizes/font_size = 35
+text = "ATTACK SELF"
+attack_damage = 20.0
+attack_self = true
+
+[node name="CrankText3" parent="CrankActions" unique_id=1879749402 instance=ExtResource("2_qpsum")]
+offset_top = 80.0
+offset_right = 379.0
+offset_bottom = 117.0
+theme_override_fonts/font = ExtResource("3_kuaoi")
+theme_override_font_sizes/font_size = 35
+text = "LARGE HEAL"
+heal_amount = 100.0
+heal_self = true
+
+[node name="CrankText4" parent="CrankActions" unique_id=349076315 instance=ExtResource("2_qpsum")]
+offset_top = 120.0
+offset_right = 293.0
+offset_bottom = 157.0
+theme_override_fonts/font = ExtResource("3_kuaoi")
+theme_override_font_sizes/font_size = 35
+text = "SMALL ATTACK"
+attack_damage = 20.0
+
+[node name="CrankText5" parent="CrankActions" unique_id=67713014 instance=ExtResource("2_qpsum")]
+offset_top = 160.0
+offset_right = 302.0
+offset_bottom = 197.0
+theme_override_fonts/font = ExtResource("3_kuaoi")
+theme_override_font_sizes/font_size = 35
+text = "SMALL HEAL"
+heal_amount = 20.0
+heal_self = true
+
+[node name="CrankText6" parent="CrankActions" unique_id=512200854 instance=ExtResource("2_qpsum")]
+offset_top = 200.0
+offset_right = 289.0
+offset_bottom = 237.0
+theme_override_fonts/font = ExtResource("3_kuaoi")
+theme_override_font_sizes/font_size = 35
+text = "HEAL ENEMY"
+heal_amount = 50.0
+
+[node name="Crank" type="Node2D" parent="." unique_id=1274901656]
+position = Vector2(-261, -12)
+
+[node name="CrankSprite" type="Sprite2D" parent="Crank" unique_id=950357076]
+position = Vector2(-92, -82)
+texture = ExtResource("2_isjm0")
+
+[node name="CrankButton" type="Button" parent="Crank" unique_id=1056971754]
+offset_left = -203.0
+offset_top = -190.0
+offset_right = -122.0
+offset_bottom = -111.0
+flat = true
+
+[node name="Machine" type="Sprite2D" parent="." unique_id=819295636]
+texture = ExtResource("3_qpsum")
+
+[connection signal="pressed" from="Crank/CrankButton" to="." method="_on_crank_button_pressed"]
