@@ -2,6 +2,7 @@ extends Node2D
 
 
 var FADE_TIME = 0.2
+var EXIT_FADE_TIME = 0.5
 var WAIT_BEFORE_CUTSCENE = 0.0
 
 var cutscene_frame = 0
@@ -9,6 +10,7 @@ var cutscene_text_in_frame = 0
 var cutscene_text
 var cutscene_art
 var cutscene_started = false
+var disable_click = false
 
 var CUTSCENE_TEXT = [
 	[ # start
@@ -57,8 +59,8 @@ func _ready() -> void:
 	cutscene_text = get_node("CutsceneText")
 	cutscene_art = get_node("CutsceneArt")
 	
+	# reset cutscene
 	cutscene_text.text = ""
-	
 	cutscene_art.modulate.a = 0.0
 	var fade_in_tween = create_tween()
 	fade_in_tween.set_trans(Tween.TRANS_SINE)
@@ -71,11 +73,12 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if (Input.is_action_just_pressed("LeftClick")):
+	if (Input.is_action_just_pressed("LeftClick") and !disable_click):
 		next_frame()
 
 
 func display_scene():
+	disable_click = true
 	var fade_out_tween = create_tween()
 	fade_out_tween.set_trans(Tween.TRANS_SINE)
 	fade_out_tween.set_ease(Tween.EASE_OUT)
@@ -87,6 +90,8 @@ func display_scene():
 		fade_in_tween.set_trans(Tween.TRANS_SINE)
 		fade_in_tween.set_ease(Tween.EASE_OUT)
 		fade_in_tween.tween_property(cutscene_text, "modulate:a", 1.0, FADE_TIME)
+		
+		disable_click = false
 	)
 	
 	if (cutscene_art.frame != cutscene_frame):
@@ -117,7 +122,17 @@ func next_frame():
 
 
 func end_cutscene():
+	disable_click = true
+	
 	GlobalState.cutscene_num += 1
 	cutscene_started = false
 	
-	get_tree().change_scene_to_file(GlobalState.CUTSCENE_EXIT_SCENE_PATHS[GlobalState.cutscene_num - 1])
+	var fade_out_tween = create_tween().set_parallel(true)
+	fade_out_tween.set_trans(Tween.TRANS_SINE)
+	fade_out_tween.set_ease(Tween.EASE_OUT)
+	fade_out_tween.tween_property(cutscene_text, "modulate:a", 0.0, EXIT_FADE_TIME)
+	fade_out_tween.tween_property(cutscene_art, "modulate:a", 0.0, EXIT_FADE_TIME)
+	fade_out_tween.chain().tween_callback(func():
+		disable_click = false
+		get_tree().change_scene_to_file(GlobalState.CUTSCENE_EXIT_SCENE_PATHS[GlobalState.cutscene_num - 1])
+	)
