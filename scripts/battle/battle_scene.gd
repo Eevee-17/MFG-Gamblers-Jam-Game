@@ -157,7 +157,6 @@ func _ready() -> void:
 	shred_it_text = ui.get_node("ShredItText")
 	shred_it_text.hide()
 	music = get_node("Music")
-	music.playing = true
 	overlay_layer = get_node("OverlayLayer")
 	player_dead = false
 	attack_animation_followers = get_node("AttackAnimations").get_children().map(func(attack_path): return attack_path.get_child(0))

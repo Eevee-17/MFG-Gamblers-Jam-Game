@@ -379,6 +379,7 @@ position = Vector2(967, 549)
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1775335719]
 stream = ExtResource("13_puhd7")
+autoplay = true
 
 [node name="BarMaxSound" type="AudioStreamPlayer" parent="." unique_id=1310069025]
 stream = ExtResource("27_ceb08")
