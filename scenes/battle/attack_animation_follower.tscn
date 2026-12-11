@@ -3,7 +3,14 @@
 [ext_resource type="Script" uid="uid://bt3bc10m2fslh" path="res://scripts/battle/attack_animation_follower.gd" id="1_0e1iq"]
 [ext_resource type="Texture2D" uid="uid://el2hedfm50gi" path="res://assets/misc/weak_hit.png" id="1_vx07d"]
 [ext_resource type="Texture2D" uid="uid://bvpwqwexr32cn" path="res://assets/misc/normal_hit.png" id="2_0e1iq"]
+[ext_resource type="Shader" uid="uid://dpuaop1d23bwm" path="res://shaders/attack_animation_color.gdshader" id="2_wy1b0"]
 [ext_resource type="Texture2D" uid="uid://dkyiimj0fhxag" path="res://assets/misc/super_hit.png" id="3_a56xj"]
+[ext_resource type="Texture2D" uid="uid://biqiggyh687m5" path="res://assets/misc/attack_hit.png" id="5_a56xj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a0mwv"]
+shader = ExtResource("2_wy1b0")
+shader_parameter/color_adjustment = Vector3(0.7, 0.7, 1.5)
+shader_parameter/make_color_adjustment = false
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_h7skt"]
 animations = [{
@@ -23,9 +30,16 @@ animations = [{
 }]
 
 [node name="AttackAnimationFollower" type="PathFollow2D" unique_id=1613253764]
+material = SubResource("ShaderMaterial_a0mwv")
 script = ExtResource("1_0e1iq")
 
 [node name="AttackSprite" type="AnimatedSprite2D" parent="." unique_id=23959923]
+material = SubResource("ShaderMaterial_a0mwv")
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_h7skt")
 frame_progress = 0.6480095
+
+[node name="HitSprite" type="Sprite2D" parent="." unique_id=621508810]
+material = SubResource("ShaderMaterial_a0mwv")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_a56xj")

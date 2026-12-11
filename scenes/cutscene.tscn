@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cq0awvbit80yq"]
+
+[ext_resource type="Script" uid="uid://d2oiiyckelmbl" path="res://scenes/cutscene.gd" id="1_bb0yx"]
+[ext_resource type="FontFile" uid="uid://u2y7my0ljbtr" path="res://assets/fonts/radical_font.ttf" id="1_edmg7"]
+[ext_resource type="Texture2D" uid="uid://c14223aae5g8k" path="res://assets/misc/cutscenes/PA-start_1.png" id="2_fs8wb"]
+[ext_resource type="Texture2D" uid="uid://canbep2g1kpve" path="res://assets/misc/cutscenes/PA-start_2.png" id="3_bb0yx"]
+[ext_resource type="Texture2D" uid="uid://cmdrcwmk5iq2r" path="res://assets/misc/cutscenes/PA-start_3.png" id="4_3ptll"]
+[ext_resource type="Texture2D" uid="uid://ork870kn6p0y" path="res://assets/misc/cutscenes/PA-start_4.png" id="5_d18fx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h7skt"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"end",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"fake_end",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fs8wb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_bb0yx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_3ptll")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_d18fx")
+}],
+"loop": 1,
+"name": &"start",
+"speed": 5.0
+}]
+
+[node name="Cutscene" type="Node2D" unique_id=341982787]
+script = ExtResource("1_bb0yx")
+
+[node name="CutsceneText" type="Label" parent="." unique_id=842024913]
+custom_maximum_size = Vector2(1200, -1)
+offset_left = 350.0
+offset_top = 751.0
+offset_right = 1550.0
+offset_bottom = 932.0
+theme_override_constants/line_spacing = 20
+theme_override_constants/shadow_outline_size = -74
+theme_override_fonts/font = ExtResource("1_edmg7")
+theme_override_font_sizes/font_size = 50
+text = "Line 1
+Line 2
+Line 3"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="CutsceneArt" type="AnimatedSprite2D" parent="." unique_id=1493098511]
+position = Vector2(950, 421)
+sprite_frames = SubResource("SpriteFrames_h7skt")
+animation = &"start"

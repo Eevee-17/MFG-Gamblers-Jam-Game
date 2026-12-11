@@ -20,6 +20,10 @@ config/icon="res://icon.svg"
 buses/default_bus_layout="uid://clxfeom83xfvf"
 general/default_playback_type.web=0
 
+[autoload]
+
+GlobalState="*uid://m2cgk17y840r"
+
 [display]
 
 window/size/viewport_width=1920

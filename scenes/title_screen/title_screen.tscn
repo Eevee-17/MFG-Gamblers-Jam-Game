@@ -157,7 +157,7 @@ animations = [{
 
 [sub_resource type="Curve2D" id="Curve2D_nj8cf"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 2031, 612, 53.289406, 25.67761, -53.289406, -25.67761, 1790, 527, 71.3749, 9.767092, -71.3749, -9.767092, 1564, 458, 52.592033, 0.75131476, -52.592033, -0.75131476, 1316, 442, 69.87228, -0.75131476, -69.87228, 0.75131476, 1027, 456, 64.61307, 6.7618327, -64.61307, -6.7618327, 792, 444, 62.359123, 18.031555, -62.359123, -18.031555, 631, 422, 57.85124, 48.83546, -57.85124, -48.83546, 423, 320, 18.031555, 48.83546, -18.031555, -48.83546, 321, 188, 3.005259, 63.861755, -3.005259, -63.861755, 292, 38, 0, 0, 0, 0, 335, -545)
+"points": PackedVector2Array(0, 0, 0, 0, 2031, 612, 61.485565, 18.847477, -61.485565, -18.847477, 1759, 521, 74.78997, 15.914212, -74.78997, -15.914212, 1534, 462, 52.592033, 0.75131476, -52.592033, -0.75131476, 1349, 421, 69.87228, -0.75131476, -69.87228, 0.75131476, 1027, 456, 64.61307, 6.7618327, -64.61307, -6.7618327, 792, 444, 62.359123, 18.031555, -62.359123, -18.031555, 631, 422, 57.85124, 48.83546, -57.85124, -48.83546, 423, 320, 18.031555, 48.83546, -18.031555, -48.83546, 321, 188, 3.005259, 63.861755, -3.005259, -63.861755, 292, 38, 0, 0, 0, 0, 335, -545)
 }
 point_count = 11
 
@@ -209,19 +209,19 @@ point_count = 12
 
 [sub_resource type="Curve2D" id="Curve2D_f5c17"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 2424, 702, 48.83546, 18.031555, -48.83546, -18.031555, 1968, 523, 56.348606, 12.021036, -56.348606, -12.021036, 1768, 465, 112.69721, 12.772351, -112.69721, -12.772351, 1505, 408, 84.147255, -3.005259, -84.147255, 3.005259, 1109, 391, 102.93012, 0.75131476, -102.93012, -0.75131476, 799, 410, 111.9459, 42.073627, -111.9459, -42.073627, 427, 379, 18.78287, 42.82494, -18.78287, -42.82494, 275, 249, -0.75131476, 57.099922, 0.75131476, -57.099922, 244, 108, 0, 0, 0, 0, 263, -85)
+"points": PackedVector2Array(0, 0, 0, 0, 2424, 702, 48.83546, 18.031555, -48.83546, -18.031555, 1974, 553, 58.397648, 20.217197, -58.397648, -20.217197, 1832, 506, 112.69721, 12.772351, -112.69721, -12.772351, 1505, 408, 84.147255, -3.005259, -84.147255, 3.005259, 1109, 391, 102.93012, 0.75131476, -102.93012, -0.75131476, 799, 410, 111.9459, 42.073627, -111.9459, -42.073627, 427, 379, 18.78287, 42.82494, -18.78287, -42.82494, 275, 249, -0.75131476, 57.099922, 0.75131476, -57.099922, 244, 108, 0, 0, 0, 0, 263, -85)
 }
 point_count = 10
 
 [sub_resource type="Curve2D" id="Curve2D_hhw6k"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 2143, 633, 90.880295, 28.788166, -90.880295, -28.788166, 1708, 477, 86.92898, 7.902634, -86.92898, -7.902634, 1459, 428, 51.931595, 5.6447387, -51.931595, -5.6447387, 1177, 410, 72.81713, 5.080265, -72.81713, -5.080265, 872, 385, 51.931595, 7.902634, -51.931595, -7.902634, 610, 377, 47.980278, 34.99738, -47.980278, -34.99738, 442, 289, 19.192112, 40.077644, -19.192112, -40.077644, 360, 177, 3.3868432, 50.802647, -3.3868432, -50.802647, 325, 45, 0, 0, 0, 0, 378, -454)
+"points": PackedVector2Array(0, 0, 0, 0, 2155, 565, 112.05371, 8.297764, -112.05371, -8.297764, 1804, 464, 86.92898, 7.902634, -86.92898, -7.902634, 1457, 467, 51.931595, 5.6447387, -51.931595, -5.6447387, 1161, 429, 72.81713, 5.080265, -72.81713, -5.080265, 872, 385, 51.931595, 7.902634, -51.931595, -7.902634, 610, 377, 47.980278, 34.99738, -47.980278, -34.99738, 442, 289, 19.192112, 40.077644, -19.192112, -40.077644, 360, 177, 3.3868432, 50.802647, -3.3868432, -50.802647, 325, 45, 0, 0, 0, 0, 378, -454)
 }
 point_count = 10
 
 [sub_resource type="Curve2D" id="Curve2D_fdkeb"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 1964, 541, 103.29872, 41.771065, -103.29872, -41.771065, 1792, 423, 75.07503, 7.902634, -75.07503, -7.902634, 1517, 361, 66.60792, 0, -66.60792, 0, 1244, 352, 69.99476, 8.467108, -69.99476, -8.467108, 768, 345, 39.513172, 17.49869, -39.513172, -17.49869, 569, 286, 33.86843, 27.65922, -33.86843, -27.65922, 449, 219, 9.596056, 50.802647, -9.596056, -50.802647, 373, 97, 0, 0, 0, 0, 373, -701)
+"points": PackedVector2Array(0, 0, 0, 0, 1964, 541, 103.29872, 41.771065, -103.29872, -41.771065, 1792, 423, 75.75804, 13.366741, -75.75804, -13.366741, 1509, 352, 125.34707, -4.7810936, -125.34707, 4.7810936, 1104, 356, 75.45886, 8.467108, -75.45886, -8.467108, 768, 345, 39.513172, 17.49869, -39.513172, -17.49869, 569, 286, 32.904118, 24.117443, -32.904118, -24.117443, 444, 220, 8.085882, 59.10315, -8.085882, -59.10315, 380, 90, 0, 0, 0, 0, 373, -701)
 }
 point_count = 9
 
@@ -250,19 +250,19 @@ point_count = 7
 
 [sub_resource type="Curve2D" id="Curve2D_ao3wo"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 2218, 537, 78.136734, 27.798647, -78.136734, -27.798647, 1894, 420, 80.39068, 15.77761, -80.39068, -15.77761, 1660, 348, 61.60781, 4.507889, -61.60781, -4.507889, 1389, 316, 48.83546, 0, -48.83546, 0, 1067, 315, 62.359123, 7.5131474, -62.359123, -7.5131474, 807, 309, 54.845978, 24.793386, -54.845978, -24.793386, 586, 234, 19.534184, 28.549961, -19.534184, -28.549961, 461, 146, 6.010518, 60.10518, -6.010518, -60.10518, 422, 28, 0, 0, 0, 0, 422, -476)
+"points": PackedVector2Array(0, 0, 0, 0, 2218, 537, 78.136734, 27.798647, -78.136734, -27.798647, 1899, 348, 86.4012, 1.5026293, -86.4012, -1.5026293, 1651, 290, 69.80398, -8.469366, -69.80398, 8.469366, 1385, 296, 77.863525, -8.19616, -77.863525, 8.19616, 1222, 313, 104.43275, 11.064816, -104.43275, -11.064816, 1021, 309, 76.15599, 12.977255, -76.15599, -12.977255, 831, 267, 54.845978, 24.793386, -54.845978, -24.793386, 591, 220, 25.047451, 34.911423, -25.047451, -34.911423, 461, 146, 6.010518, 60.10518, -6.010518, -60.10518, 422, 28, 0, 0, 0, 0, 422, -476)
 }
-point_count = 10
+point_count = 11
 
 [sub_resource type="Curve2D" id="Curve2D_1makc"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 2103, 435, 67.007416, 19.08439, -67.007416, -19.08439, 1788, 340, 98.814735, 12.298829, -98.814735, -12.298829, 1520, 287, 72.94478, 2.5445855, -72.94478, -2.5445855, 1132, 271, 78.45805, 28.838634, -78.45805, -28.838634, 549, 239, 22.053074, 19.932585, -22.053074, -19.932585, 445, 177, 4.240976, 44.106148, -4.240976, -44.106148, 390, 39, 0, 0, 0, 0, 402, -700)
+"points": PackedVector2Array(0, 0, 0, 0, 2067, 511, 68.37344, 26.597538, -68.37344, -26.597538, 1792, 364, 98.814735, 12.298829, -98.814735, -12.298829, 1512, 290, 161.59991, -14.735654, -161.59991, 14.735654, 1100, 277, 96.16829, 3.005259, -96.16829, -3.005259, 839, 305, 78.45805, 28.838634, -78.45805, -28.838634, 549, 239, 21.628975, 33.07961, -21.628975, -33.07961, 426, 157, 3.6560016, 80.52561, -3.6560016, -80.52561, 388, -91, 0, 0, 0, 0, 402, -700)
 }
-point_count = 8
+point_count = 9
 
 [sub_resource type="Curve2D" id="Curve2D_wmj2m"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 2019, 382, 88.18181, 27.272726, -88.18181, -27.272726, 1783, 279, 92.72727, 6.363636, -92.72727, -6.363636, 1579, 248, 82.72727, 6.363636, -82.72727, -6.363636, 1335, 232, 85.454544, -2.7272725, -85.454544, 2.7272725, 934, 225, 89.090904, 29.999998, -89.090904, -29.999998, 686, 217, 29.759577, 69.090904, -29.759577, -69.090904, 514, 102, 0, 0, 0, 0, 495, -176, 0, 0, 0, 0, 472, -1058)
+"points": PackedVector2Array(0, 0, 0, 0, 2019, 382, 76.05262, 30.538277, -76.05262, -30.538277, 1800, 273, 92.72727, 6.363636, -92.72727, -6.363636, 1580, 221, 82.72727, 6.363636, -82.72727, -6.363636, 1329, 215, 85.454544, -2.7272725, -85.454544, 2.7272725, 934, 225, 89.090904, 29.999998, -89.090904, -29.999998, 686, 217, 29.759577, 69.090904, -29.759577, -69.090904, 514, 102, 0, 0, 0, 0, 495, -176, 0, 0, 0, 0, 472, -1058)
 }
 point_count = 9
 
@@ -285,7 +285,7 @@ animations = [{
 
 [sub_resource type="Curve2D" id="Curve2D_ynj2y"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 1948, 296, 125.46957, 12.772351, -125.46957, -12.772351, 1709, 232, 79.639366, 15.026295, -79.639366, -15.026295, 753, 216, 30.05259, 24.793386, -30.05259, -24.793386, 569, 156, 9.015778, 65.36439, -9.015778, -65.36439, 515, 45, 0, 0, 0, 0, 530, -960)
+"points": PackedVector2Array(0, 0, 0, 0, 1990, 321, 125.46957, 12.772351, -125.46957, -12.772351, 1709, 232, 79.639366, 15.026295, -79.639366, -15.026295, 753, 216, 40.076714, 36.745224, -40.076714, -36.745224, 575, 161, 8.244691, 50.3282, -8.244691, -50.3282, 515, 45, 0, 0, 0, 0, 451, -958)
 }
 point_count = 6
 
@@ -297,7 +297,7 @@ point_count = 8
 
 [sub_resource type="Curve2D" id="Curve2D_1ednl"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 2497, 416, 127.909775, 22.974087, -127.909775, -22.974087, 1887, 254, 63.954887, 4.346449, -63.954887, -4.346449, 1494, 219, 37.19008, 2.4793386, -37.19008, -2.4793386, 810, 186, 50.404266, 40.29493, -50.404266, -40.29493, 620, 141, 9.422296, 69.405594, -9.422296, -69.405594, 550, 11, 0, 0, 0, 0, 593, -571)
+"points": PackedVector2Array(0, 0, 0, 0, 2497, 416, 127.909775, 22.974087, -127.909775, -22.974087, 1887, 254, 83.548195, 2.4804196, -83.548195, -2.4804196, 1457, 242, 37.19008, 2.4793386, -37.19008, -2.4793386, 810, 186, 50.404266, 40.29493, -50.404266, -40.29493, 620, 141, 9.422296, 69.405594, -9.422296, -69.405594, 550, 11, 0, 0, 0, 0, 593, -571)
 }
 point_count = 7
 
@@ -351,7 +351,7 @@ texture = ExtResource("6_xetrx")
 position = Vector2(-960, -540)
 script = ExtResource("10_4u6ih")
 WIND_SPEED = 100.0
-WIND_PATH_SPEED_MULTIPLIERS = Array[float]([1.0, 0.8, 1.2, 0.6, 1.0, 1.1, 1.0, 1.5, 1.0, 1.3, 0.7, 0.6, 1.0, 1.2, 0.9, 0.7, 1.1, 0.8, 0.8, 0.9, 0.7, 0.6])
+WIND_PATH_SPEED_MULTIPLIERS = Array[float]([1.0, 0.8, 1.2, 0.6, 1.0, 1.1, 1.0, 1.5, 1.0, 1.3, 0.7, 0.6, 1.0, 1.2, 0.9, 0.7, 1.1, 0.6, 0.8, 0.9, 0.5, 0.6])
 
 [node name="LightPinkPath1" type="Path2D" parent="Background/Wind" unique_id=1344645685]
 curve = SubResource("Curve2D_k2vsc")
@@ -2198,207 +2198,207 @@ curve = SubResource("Curve2D_nj8cf")
 
 [node name="WindFollower" parent="Background/Wind/VioletPath1" unique_id=1005685495 instance=ExtResource("11_xetrx")]
 position = Vector2(2031, 612)
-rotation = -2.835494
+rotation = -2.8113966
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower2" parent="Background/Wind/VioletPath1" unique_id=1383690257 instance=ExtResource("11_xetrx")]
-position = Vector2(1945.9388, 584.3061)
-rotation = -2.8198154
+position = Vector2(1946.3262, 583.1432)
+rotation = -2.8144958
 progress = 89.45826
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower3" parent="Background/Wind/VioletPath1" unique_id=397063724 instance=ExtResource("11_xetrx")]
-position = Vector2(1847.4896, 550.1433)
-rotation = -2.7895622
+position = Vector2(1847.458, 549.83215)
+rotation = -2.8194451
 progress = 193.78351
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower4" parent="Background/Wind/VioletPath1" unique_id=336873774 instance=ExtResource("11_xetrx")]
-position = Vector2(1805.7755, 533.9994)
-rotation = -2.7460155
+position = Vector2(1805.1201, 535.80096)
+rotation = -2.8243103
 progress = 238.38448
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower5" parent="Background/Wind/VioletPath1" unique_id=633106653 instance=ExtResource("11_xetrx")]
-position = Vector2(1751.0455, 510.17346)
-rotation = -2.7659428
+position = Vector2(1748.2078, 517.721)
+rotation = -2.8489988
 progress = 298.10876
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower6" parent="Background/Wind/VioletPath1" unique_id=1846990263 instance=ExtResource("11_xetrx")]
-position = Vector2(1694.8164, 490.0561)
-rotation = -2.8271961
+position = Vector2(1690.8378, 501.1084)
+rotation = -2.8695617
 progress = 357.83304
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower7" parent="Background/Wind/VioletPath1" unique_id=1433032589 instance=ExtResource("11_xetrx")]
-position = Vector2(1623.3558, 469.6366)
-rotation = -2.9027936
+position = Vector2(1619.0098, 481.9713)
+rotation = -2.8932936
 progress = 432.16797
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower8" parent="Background/Wind/VioletPath1" unique_id=1410885668 instance=ExtResource("11_xetrx")]
-position = Vector2(1535.263, 454.5658)
-rotation = -3.0365794
+position = Vector2(1531.9158, 461.5528)
+rotation = -2.9291055
 progress = 521.6262
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower9" parent="Background/Wind/VioletPath1" unique_id=2024005467 instance=ExtResource("11_xetrx")]
-position = Vector2(1451.4685, 447.74182)
-rotation = -3.0780323
+position = Vector2(1450.5164, 440.5754)
+rotation = -2.8703897
 progress = 605.70166
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower10" parent="Background/Wind/VioletPath1" unique_id=1984083821 instance=ExtResource("11_xetrx")]
-position = Vector2(1391.829, 444.4933)
-rotation = -3.0958586
+position = Vector2(1392.5951, 426.06833)
+rotation = -2.9466074
 progress = 665.42596
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower11" parent="Background/Wind/VioletPath1" unique_id=1266620196 instance=ExtResource("11_xetrx")]
-position = Vector2(1317.5365, 442.02255)
-rotation = -3.126008
+position = Vector2(1318.6732, 422.62646)
+rotation = 3.0520475
 progress = 739.76086
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower12" parent="Background/Wind/VioletPath1" unique_id=995119933 instance=ExtResource("11_xetrx")]
-position = Vector2(1228.0918, 445.42258)
-rotation = 3.0840278
+position = Vector2(1229.8462, 433.20465)
+rotation = 3.0097325
 progress = 829.2191
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower13" parent="Background/Wind/VioletPath1" unique_id=21458387 instance=ExtResource("11_xetrx")]
-position = Vector2(1049.7813, 455.43604)
-rotation = 3.1063933
+position = Vector2(1052.4911, 454.74857)
+rotation = 3.0662775
 progress = 1007.87933
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower14" parent="Background/Wind/VioletPath1" unique_id=2014666906 instance=ExtResource("11_xetrx")]
-position = Vector2(1139.1255, 450.81122)
-rotation = 3.0814776
+position = Vector2(1141.4185, 444.95255)
+rotation = 3.0137312
 progress = 918.421
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower15" parent="Background/Wind/VioletPath1" unique_id=1593149735 instance=ExtResource("11_xetrx")]
-position = Vector2(960.35236, 455.10657)
-rotation = -3.1093473
+position = Vector2(963.09717, 455.19342)
+rotation = -3.1106207
 progress = 1097.3375
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower16" parent="Background/Wind/VioletPath1" unique_id=2094933979 instance=ExtResource("11_xetrx")]
-position = Vector2(841.35034, 448.461)
-rotation = -3.0632188
+position = Vector2(844.0884, 448.6745)
+rotation = -3.0643437
 progress = 1216.5298
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower17" parent="Background/Wind/VioletPath1" unique_id=1791953686 instance=ExtResource("11_xetrx")]
-position = Vector2(752.24677, 440.53244)
-rotation = -3.0674345
+position = Vector2(754.9858, 440.73724)
+rotation = -3.0664294
 progress = 1305.9882
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower18" parent="Background/Wind/VioletPath1" unique_id=1050428247 instance=ExtResource("11_xetrx")]
-position = Vector2(648.9894, 426.83304)
-rotation = -2.8992584
+position = Vector2(651.65753, 427.48373)
+rotation = -2.9055707
 progress = 1410.3132
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower19" parent="Background/Wind/VioletPath1" unique_id=1330147210 instance=ExtResource("11_xetrx")]
-position = Vector2(577.88184, 404.4177)
-rotation = -2.7854128
+position = Vector2(580.45605, 405.37024)
+rotation = -2.7889524
 progress = 1484.9045
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower20" parent="Background/Wind/VioletPath1" unique_id=911409676 instance=ExtResource("11_xetrx")]
-position = Vector2(509.63727, 375.02966)
-rotation = -2.680387
+position = Vector2(512.0997, 376.2465)
+rotation = -2.6848192
 progress = 1559.2395
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower21" parent="Background/Wind/VioletPath1" unique_id=1209419893 instance=ExtResource("11_xetrx")]
-position = Vector2(421.889, 319.06204)
-rotation = -2.4388769
+position = Vector2(423.99142, 320.83173)
+rotation = -2.4449189
 progress = 1663.5647
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower22" parent="Background/Wind/VioletPath1" unique_id=863116872 instance=ExtResource("11_xetrx")]
-position = Vector2(358.73618, 256.1375)
-rotation = -2.2366955
+position = Vector2(360.42352, 258.2693)
+rotation = -2.2469106
 progress = 1753.0231
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower23" parent="Background/Wind/VioletPath1" unique_id=2061746789 instance=ExtResource("11_xetrx")]
-position = Vector2(317.1424, 177.28122)
-rotation = -1.9073455
+position = Vector2(318.05606, 179.87366)
+rotation = -1.9118254
 progress = 1842.4813
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower24" parent="Background/Wind/VioletPath1" unique_id=1482838620 instance=ExtResource("11_xetrx")]
-position = Vector2(296.3259, 90.47479)
-rotation = -1.6979699
+position = Vector2(296.68262, 93.201935)
+rotation = -1.7038374
 progress = 1931.9396
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower25" parent="Background/Wind/VioletPath1" unique_id=1778535400 instance=ExtResource("11_xetrx")]
-position = Vector2(292.67023, 1.482146)
-rotation = -1.5271584
+position = Vector2(292.55264, 4.2335196)
+rotation = -1.5291009
 progress = 2021.1415
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower26" parent="Background/Wind/VioletPath1" unique_id=426488020 instance=ExtResource("11_xetrx")]
-position = Vector2(296.97885, -72.98826)
-rotation = -1.504424
+position = Vector2(296.79727, -70.24784)
+rotation = -1.50484
 progress = 2095.733
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower27" parent="Background/Wind/VioletPath1" unique_id=413597071 instance=ExtResource("11_xetrx")]
-position = Vector2(303.37326, -162.47566)
-rotation = -1.495696
+position = Vector2(303.1674, -159.73648)
+rotation = -1.4958769
 progress = 2185.4473
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower28" parent="Background/Wind/VioletPath1" unique_id=352433861 instance=ExtResource("11_xetrx")]
-position = Vector2(309.12534, -236.84526)
-rotation = -1.491793
+position = Vector2(308.90878, -234.1071)
+rotation = -1.4919105
 progress = 2260.0386
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower29" parent="Background/Wind/VioletPath1" unique_id=1011126509 instance=ExtResource("11_xetrx")]
-position = Vector2(315.11795, -311.19632)
-rotation = -1.4890867
+position = Vector2(314.89392, -308.4588)
+rotation = -1.4891732
 progress = 2334.63
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower30" parent="Background/Wind/VioletPath1" unique_id=1227289822 instance=ExtResource("11_xetrx")]
-position = Vector2(321.26523, -385.2779)
-rotation = -1.4869978
+position = Vector2(321.03543, -382.54077)
+rotation = -1.4870682
 progress = 2408.9648
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower31" parent="Background/Wind/VioletPath1" unique_id=1091424368 instance=ExtResource("11_xetrx")]
-position = Vector2(327.57733, -459.6103)
-rotation = -1.4851918
+position = Vector2(327.3425, -456.87302)
+rotation = -1.4852567
 progress = 2483.5562
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
@@ -2831,207 +2831,207 @@ curve = SubResource("Curve2D_f5c17")
 
 [node name="WindFollower" parent="Background/Wind/VioletPath2" unique_id=2090904764 instance=ExtResource("11_xetrx")]
 position = Vector2(2424, 702)
-rotation = -2.76511
+rotation = -2.8260312
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower2" parent="Background/Wind/VioletPath2" unique_id=812133096 instance=ExtResource("11_xetrx")]
-position = Vector2(2340.7998, 669.13806)
-rotation = -2.7656457
+position = Vector2(2338.982, 674.1909)
+rotation = -2.825075
 progress = 89.45826
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower3" parent="Background/Wind/VioletPath2" unique_id=1625274070 instance=ExtResource("11_xetrx")]
-position = Vector2(2243.748, 630.8586)
-rotation = -2.7661836
+position = Vector2(2239.8474, 641.6702)
+rotation = -2.8240945
 progress = 193.78351
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower4" parent="Background/Wind/VioletPath2" unique_id=1943355848 instance=ExtResource("11_xetrx")]
-position = Vector2(2202.2502, 614.51135)
-rotation = -2.766481
+position = Vector2(2197.479, 627.73486)
+rotation = -2.8235419
 progress = 238.38448
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower5" parent="Background/Wind/VioletPath2" unique_id=1159665743 instance=ExtResource("11_xetrx")]
-position = Vector2(2146.6729, 592.6433)
-rotation = -2.767008
+position = Vector2(2140.758, 609.03156)
+rotation = -2.82254
 progress = 298.10876
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower6" parent="Background/Wind/VioletPath2" unique_id=232369933 instance=ExtResource("11_xetrx")]
-position = Vector2(2091.0854, 570.8134)
-rotation = -2.7678254
+position = Vector2(2084.0562, 590.2544)
+rotation = -2.8209157
 progress = 357.83304
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower7" parent="Background/Wind/VioletPath2" unique_id=343052547 instance=ExtResource("11_xetrx")]
-position = Vector2(2021.8473, 543.73236)
-rotation = -2.7701342
+position = Vector2(2013.5623, 566.68066)
+rotation = -2.815614
 progress = 432.16797
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower8" parent="Background/Wind/VioletPath2" unique_id=1811816522 instance=ExtResource("11_xetrx")]
-position = Vector2(1938.0193, 512.5715)
-rotation = -2.821281
+position = Vector2(1929.0115, 537.4731)
+rotation = -2.8277106
 progress = 521.6262
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower9" parent="Background/Wind/VioletPath2" unique_id=357851520 instance=ExtResource("11_xetrx")]
-position = Vector2(1857.6315, 487.94568)
-rotation = -2.8640847
+position = Vector2(1848.9648, 511.7811)
+rotation = -2.8179846
 progress = 605.70166
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower10" parent="Background/Wind/VioletPath2" unique_id=1192445370 instance=ExtResource("11_xetrx")]
-position = Vector2(1799.9525, 472.458)
-rotation = -2.8971972
+position = Vector2(1792.7499, 491.64618)
+rotation = -2.7843964
 progress = 665.42596
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower11" parent="Background/Wind/VioletPath2" unique_id=87329042 instance=ExtResource("11_xetrx")]
-position = Vector2(1727.6819, 455.11835)
-rotation = -2.8844821
+position = Vector2(1722.957, 466.0333)
+rotation = -2.8001904
 progress = 739.76086
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower12" parent="Background/Wind/VioletPath2" unique_id=650704902 instance=ExtResource("11_xetrx")]
-position = Vector2(1641.07, 432.7245)
-rotation = -2.9062624
+position = Vector2(1638.0426, 437.90747)
+rotation = -2.8483107
 progress = 829.2191
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower13" parent="Background/Wind/VioletPath2" unique_id=154538113 instance=ExtResource("11_xetrx")]
-position = Vector2(1464.9254, 403.99118)
-rotation = -3.052902
+position = Vector2(1463.0889, 403.82864)
+rotation = -3.0537472
 progress = 1007.87933
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower14" parent="Background/Wind/VioletPath2" unique_id=1551784571 instance=ExtResource("11_xetrx")]
-position = Vector2(1553.7025, 414.81253)
-rotation = -2.9776924
+position = Vector2(1551.7073, 415.5948)
+rotation = -2.9397044
 progress = 918.421
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower15" parent="Background/Wind/VioletPath2" unique_id=652101616 instance=ExtResource("11_xetrx")]
-position = Vector2(1375.7043, 397.52628)
-rotation = -3.0826187
+position = Vector2(1373.8619, 397.41788)
+rotation = -3.0830855
 progress = 1097.3375
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower16" parent="Background/Wind/VioletPath2" unique_id=1661001674 instance=ExtResource("11_xetrx")]
-position = Vector2(1256.6348, 392.14346)
-rotation = -3.1097832
+position = Vector2(1254.7915, 392.08517)
+rotation = -3.1102114
 progress = 1216.5298
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower17" parent="Background/Wind/VioletPath2" unique_id=905133936 instance=ExtResource("11_xetrx")]
-position = Vector2(1167.1978, 390.3588)
-rotation = -3.1360018
+position = Vector2(1165.3495, 390.34912)
+rotation = -3.1367743
 progress = 1305.9882
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower18" parent="Background/Wind/VioletPath2" unique_id=224667071 instance=ExtResource("11_xetrx")]
-position = Vector2(1062.9565, 393.5745)
-rotation = 3.0708566
+position = Vector2(1061.1182, 393.70554)
+rotation = 3.0700314
 progress = 1410.3132
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower19" parent="Background/Wind/VioletPath2" unique_id=1675180852 instance=ExtResource("11_xetrx")]
-position = Vector2(988.4476, 399.60452)
-rotation = 3.0567844
+position = Vector2(986.6585, 399.75656)
+rotation = 3.05683
 progress = 1484.9045
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower20" parent="Background/Wind/VioletPath2" unique_id=1369080095 instance=ExtResource("11_xetrx")]
-position = Vector2(914.50903, 405.51462)
-rotation = 3.0708728
+position = Vector2(912.6679, 405.64447)
+rotation = 3.0715277
 progress = 1559.2395
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower21" parent="Background/Wind/VioletPath2" unique_id=822605973 instance=ExtResource("11_xetrx")]
-position = Vector2(810.29675, 410.01407)
-rotation = 3.1370215
+position = Vector2(808.4536, 410.02087)
+rotation = 3.1388597
 progress = 1663.5647
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower22" parent="Background/Wind/VioletPath2" unique_id=2114935726 instance=ExtResource("11_xetrx")]
-position = Vector2(720.847, 410.66544)
-rotation = 3.1291895
+position = Vector2(719.0002, 410.68805)
+rotation = 3.1294456
 progress = 1753.0231
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower23" parent="Background/Wind/VioletPath2" unique_id=973618946 instance=ExtResource("11_xetrx")]
-position = Vector2(631.3933, 410.45544)
-rotation = -3.1163778
+position = Vector2(629.5486, 410.4077)
+rotation = -3.115097
 progress = 1842.4813
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower24" parent="Background/Wind/VioletPath2" unique_id=452055669 instance=ExtResource("11_xetrx")]
-position = Vector2(542.1499, 404.68176)
-rotation = -3.0280473
+position = Vector2(540.3161, 404.47034)
+rotation = -3.025559
 progress = 1931.9396
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower25" parent="Background/Wind/VioletPath2" unique_id=1517969616 instance=ExtResource("11_xetrx")]
-position = Vector2(454.60846, 388.0754)
-rotation = -2.863031
+position = Vector2(452.83496, 387.56378)
+rotation = -2.858382
 progress = 2021.1415
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower26" parent="Background/Wind/VioletPath2" unique_id=307707241 instance=ExtResource("11_xetrx")]
-position = Vector2(385.12177, 361.18954)
-rotation = -2.6901562
+position = Vector2(383.45496, 360.3766)
+rotation = -2.6854339
 progress = 2095.733
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower27" parent="Background/Wind/VioletPath2" unique_id=430169591 instance=ExtResource("11_xetrx")]
-position = Vector2(312.0348, 310.06665)
-rotation = -2.3161418
+position = Vector2(310.78867, 308.7011)
+rotation = -2.304893
 progress = 2185.4473
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower28" parent="Background/Wind/VioletPath2" unique_id=486280077 instance=ExtResource("11_xetrx")]
-position = Vector2(273.88306, 246.43874)
-rotation = -1.9799705
+position = Vector2(273.1516, 244.74637)
+rotation = -1.977181
 progress = 2260.0386
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower29" parent="Background/Wind/VioletPath2" unique_id=813432117 instance=ExtResource("11_xetrx")]
-position = Vector2(250.34973, 175.79872)
-rotation = -1.7793652
+position = Vector2(249.97377, 173.9937)
+rotation = -1.7729595
 progress = 2334.63
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower30" parent="Background/Wind/VioletPath2" unique_id=844729792 instance=ExtResource("11_xetrx")]
-position = Vector2(244.13594, 101.90948)
-rotation = -1.5403155
+position = Vector2(244.19629, 100.06546)
+rotation = -1.5360343
 progress = 2408.9648
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower31" parent="Background/Wind/VioletPath2" unique_id=1882282792 instance=ExtResource("11_xetrx")]
-position = Vector2(249.76239, 27.536264)
-rotation = -1.4705439
+position = Vector2(249.94785, 25.699533)
+rotation = -1.4697934
 progress = 2483.5562
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
@@ -3040,208 +3040,208 @@ frame = 2
 curve = SubResource("Curve2D_hhw6k")
 
 [node name="WindFollower" parent="Background/Wind/VioletPath3" unique_id=1623768362 instance=ExtResource("11_xetrx")]
-position = Vector2(2143, 633)
-rotation = -2.7875004
+position = Vector2(2155, 565)
+rotation = -2.771506
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower2" parent="Background/Wind/VioletPath3" unique_id=1988519280 instance=ExtResource("11_xetrx")]
-position = Vector2(2059.049, 602.1165)
-rotation = -2.790172
+position = Vector2(2070.9624, 534.35046)
+rotation = -2.806442
 progress = 89.45826
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower3" parent="Background/Wind/VioletPath3" unique_id=1048847393 instance=ExtResource("11_xetrx")]
-position = Vector2(1961.0486, 566.32947)
-rotation = -2.7928922
+position = Vector2(1971.8252, 501.87524)
+rotation = -2.8464532
 progress = 193.78351
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower4" parent="Background/Wind/VioletPath3" unique_id=1480812421 instance=ExtResource("11_xetrx")]
-position = Vector2(1919.119, 551.1205)
-rotation = -2.7944148
+position = Vector2(1929.0011, 489.41147)
+rotation = -2.8715758
 progress = 238.38448
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower5" parent="Background/Wind/VioletPath3" unique_id=648921526 instance=ExtResource("11_xetrx")]
-position = Vector2(1862.9315, 530.8714)
-rotation = -2.7971537
+position = Vector2(1871.0887, 474.84244)
+rotation = -2.9237583
 progress = 298.10876
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower6" parent="Background/Wind/VioletPath3" unique_id=1322389618 instance=ExtResource("11_xetrx")]
-position = Vector2(1806.6729, 510.8149)
-rotation = -2.801524
+position = Vector2(1812.256, 464.7381)
+rotation = -3.0382123
 progress = 357.83304
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower7" parent="Background/Wind/VioletPath3" unique_id=650527221 instance=ExtResource("11_xetrx")]
-position = Vector2(1736.4656, 486.39297)
-rotation = -2.8150318
+position = Vector2(1738.005, 461.87274)
+rotation = 3.1409667
 progress = 432.16797
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower8" parent="Background/Wind/VioletPath3" unique_id=2036309946 instance=ExtResource("11_xetrx")]
-position = Vector2(1650.8983, 460.3689)
-rotation = -2.8835096
+position = Vector2(1648.5819, 464.1508)
+rotation = 3.0998495
 progress = 521.6262
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower9" parent="Background/Wind/VioletPath3" unique_id=859255808 instance=ExtResource("11_xetrx")]
-position = Vector2(1568.8264, 442.23245)
-rotation = -2.9655972
+position = Vector2(1564.5839, 467.75146)
+rotation = 3.1051037
 progress = 605.70166
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower10" parent="Background/Wind/VioletPath3" unique_id=241014340 instance=ExtResource("11_xetrx")]
-position = Vector2(1509.768, 433.39365)
-rotation = -3.0183663
+position = Vector2(1504.868, 468.94458)
+rotation = -3.1376002
 progress = 665.42596
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower11" parent="Background/Wind/VioletPath3" unique_id=425627433 instance=ExtResource("11_xetrx")]
-position = Vector2(1435.8088, 426.06473)
-rotation = -3.064654
+position = Vector2(1430.7289, 464.3576)
+rotation = -3.0334377
 progress = 739.76086
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower12" parent="Background/Wind/VioletPath3" unique_id=449764110 instance=ExtResource("11_xetrx")]
-position = Vector2(1346.5247, 420.38965)
-rotation = -3.0864422
+position = Vector2(1341.9447, 453.40652)
+rotation = -3.0092924
 progress = 829.2191
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower13" parent="Background/Wind/VioletPath3" unique_id=751682182 instance=ExtResource("11_xetrx")]
-position = Vector2(1168.257, 409.08875)
-rotation = -3.0412102
+position = Vector2(1164.8829, 429.43433)
+rotation = -3.0274515
 progress = 1007.87933
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower14" parent="Background/Wind/VioletPath3" unique_id=1946164355 instance=ExtResource("11_xetrx")]
-position = Vector2(1257.4473, 415.61746)
-rotation = -3.08644
+position = Vector2(1253.7261, 441.30463)
+rotation = -3.0032928
 progress = 918.421
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower15" parent="Background/Wind/VioletPath3" unique_id=2126700854 instance=ExtResource("11_xetrx")]
-position = Vector2(1079.1406, 401.13834)
-rotation = -3.058068
+position = Vector2(1076.395, 415.7357)
+rotation = -2.9715745
 progress = 1097.3375
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower16" parent="Background/Wind/VioletPath3" unique_id=1651009205 instance=ExtResource("11_xetrx")]
-position = Vector2(960.3293, 391.5853)
-rotation = -3.064255
+position = Vector2(958.9614, 396.02618)
+rotation = -2.9867868
 progress = 1216.5298
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower17" parent="Background/Wind/VioletPath3" unique_id=509408479 instance=ExtResource("11_xetrx")]
-position = Vector2(871.1198, 384.93994)
-rotation = -3.073451
+position = Vector2(870.23224, 384.87912)
+rotation = -3.0749848
 progress = 1305.9882
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower18" parent="Background/Wind/VioletPath3" unique_id=99351387 instance=ExtResource("11_xetrx")]
-position = Vector2(766.8436, 382.29065)
-rotation = -3.134348
+position = Vector2(765.9489, 382.2842)
+rotation = -3.134423
 progress = 1410.3132
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower19" parent="Background/Wind/VioletPath3" unique_id=11936401 instance=ExtResource("11_xetrx")]
-position = Vector2(692.2543, 381.59537)
-rotation = -3.1245635
+position = Vector2(691.3577, 381.57993)
+rotation = -3.124201
 progress = 1484.9045
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower20" parent="Background/Wind/VioletPath3" unique_id=439606835 instance=ExtResource("11_xetrx")]
-position = Vector2(618.026, 378.0487)
-rotation = -3.029541
+position = Vector2(617.13, 377.94623)
+rotation = -3.02597
 progress = 1559.2395
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower21" parent="Background/Wind/VioletPath3" unique_id=2127843409 instance=ExtResource("11_xetrx")]
-position = Vector2(521.1941, 341.27112)
-rotation = -2.6213086
+position = Vector2(520.4187, 340.82602)
+rotation = -2.6197348
 progress = 1663.5647
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower22" parent="Background/Wind/VioletPath3" unique_id=77180476 instance=ExtResource("11_xetrx")]
-position = Vector2(446.43082, 292.21863)
-rotation = -2.5153525
+position = Vector2(445.7042, 291.69263)
+rotation = -2.5146956
 progress = 1753.0231
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower23" parent="Background/Wind/VioletPath3" unique_id=388713976 instance=ExtResource("11_xetrx")]
-position = Vector2(385.6259, 227.5619)
-rotation = -2.1101344
+position = Vector2(385.16733, 226.79254)
+rotation = -2.1066325
 progress = 1842.4813
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower24" parent="Background/Wind/VioletPath3" unique_id=1929317831 instance=ExtResource("11_xetrx")]
-position = Vector2(347.035, 146.93698)
-rotation = -1.9355808
+position = Vector2(346.717, 146.1012)
+rotation = -1.9331163
 progress = 1931.9396
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower25" parent="Background/Wind/VioletPath3" unique_id=768041492 instance=ExtResource("11_xetrx")]
-position = Vector2(326.33548, 60.435528)
-rotation = -1.6773309
+position = Vector2(326.2412, 59.543625)
+rotation = -1.6749339
 progress = 2021.1415
 sprites = SubResource("SpriteFrames_seoxh")
 
 [node name="WindFollower26" parent="Background/Wind/VioletPath3" unique_id=470226854 instance=ExtResource("11_xetrx")]
-position = Vector2(328.1189, -13.976627)
-rotation = -1.4856448
+position = Vector2(328.19534, -14.869838)
+rotation = -1.4852494
 progress = 2095.733
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 1
 
 [node name="WindFollower27" parent="Background/Wind/VioletPath3" unique_id=1002303719 instance=ExtResource("11_xetrx")]
-position = Vector2(336.846, -103.27464)
-rotation = -1.465421
+position = Vector2(336.94003, -104.16333)
+rotation = -1.4653134
 progress = 2185.4473
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower28" parent="Background/Wind/VioletPath3" unique_id=695587193 instance=ExtResource("11_xetrx")]
-position = Vector2(344.96613, -177.4225)
-rotation = -1.4586484
+position = Vector2(345.06625, -178.3112)
+rotation = -1.4585867
 progress = 2260.0386
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower29" parent="Background/Wind/VioletPath3" unique_id=460479597 instance=ExtResource("11_xetrx")]
-position = Vector2(353.48135, -251.52695)
-rotation = -1.4543942
+position = Vector2(353.5853, -252.4158)
+rotation = -1.4543517
 progress = 2334.63
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower30" parent="Background/Wind/VioletPath3" unique_id=1432309940 instance=ExtResource("11_xetrx")]
-position = Vector2(362.23492, -325.34833)
-rotation = -1.4512683
+position = Vector2(362.34192, -326.23898)
+rotation = -1.4512347
 progress = 2408.9648
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
 
 [node name="WindFollower31" parent="Background/Wind/VioletPath3" unique_id=1240001856 instance=ExtResource("11_xetrx")]
-position = Vector2(371.23068, -399.4007)
-rotation = -1.4485743
+position = Vector2(371.34012, -400.29172)
+rotation = -1.4485418
 progress = 2483.5562
 sprites = SubResource("SpriteFrames_seoxh")
 frame = 2
@@ -3268,190 +3268,190 @@ sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower4" parent="Background/Wind/DarkCyanPath1" unique_id=838594835 instance=ExtResource("11_xetrx")]
-position = Vector2(1765.5559, 412.87848)
-rotation = -2.7946079
+position = Vector2(1765.563, 412.8595)
+rotation = -2.7928762
 progress = 238.38448
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower5" parent="Background/Wind/DarkCyanPath1" unique_id=331743397 instance=ExtResource("11_xetrx")]
-position = Vector2(1708.6715, 394.71823)
-rotation = -2.869546
+position = Vector2(1708.78, 394.37823)
+rotation = -2.8589437
 progress = 298.10876
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower6" parent="Background/Wind/DarkCyanPath1" unique_id=1977133691 instance=ExtResource("11_xetrx")]
-position = Vector2(1650.6348, 380.6679)
-rotation = -2.9370623
+position = Vector2(1650.9906, 379.32428)
+rotation = -2.9123442
 progress = 357.83304
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower7" parent="Background/Wind/DarkCyanPath1" unique_id=1263112468 instance=ExtResource("11_xetrx")]
-position = Vector2(1577.3724, 368.18286)
-rotation = -3.0047338
+position = Vector2(1578.2072, 364.24982)
+rotation = -2.957938
 progress = 432.16797
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower8" parent="Background/Wind/DarkCyanPath1" unique_id=227673926 instance=ExtResource("11_xetrx")]
-position = Vector2(1488.4623, 358.49133)
-rotation = -3.0679753
+position = Vector2(1490.0184, 349.43057)
+rotation = -3.038478
 progress = 521.6262
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower9" parent="Background/Wind/DarkCyanPath1" unique_id=1145207762 instance=ExtResource("11_xetrx")]
-position = Vector2(1404.4899, 354.31366)
-rotation = -3.1091044
+position = Vector2(1406.0315, 346.03958)
+rotation = -3.138723
 progress = 605.70166
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower10" parent="Background/Wind/DarkCyanPath1" unique_id=412720301 instance=ExtResource("11_xetrx")]
-position = Vector2(1344.7825, 352.84808)
-rotation = -3.1240194
+position = Vector2(1346.31, 346.6749)
+rotation = 3.120037
 progress = 665.42596
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower11" parent="Background/Wind/DarkCyanPath1" unique_id=1493563407 instance=ExtResource("11_xetrx")]
-position = Vector2(1270.4448, 352.05676)
-rotation = -3.1373124
+position = Vector2(1272.0101, 348.92996)
+rotation = 3.1043377
 progress = 739.76086
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower12" parent="Background/Wind/DarkCyanPath1" unique_id=941745956 instance=ExtResource("11_xetrx")]
-position = Vector2(1180.9978, 352.07993)
-rotation = 3.1406047
+position = Vector2(1182.628, 352.65707)
+rotation = 3.0974357
 progress = 829.2191
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower13" parent="Background/Wind/DarkCyanPath1" unique_id=2111995147 instance=ExtResource("11_xetrx")]
-position = Vector2(1002.3357, 351.64087)
-rotation = -3.134468
+position = Vector2(1004.0593, 357.45975)
+rotation = -3.134935
 progress = 1007.87933
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower14" parent="Background/Wind/DarkCyanPath1" unique_id=850083343 instance=ExtResource("11_xetrx")]
-position = Vector2(1091.7933, 352.03955)
-rotation = -3.1394286
+position = Vector2(1093.5057, 356.37155)
+rotation = 3.1088955
 progress = 918.421
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower15" parent="Background/Wind/DarkCyanPath1" unique_id=86151757 instance=ExtResource("11_xetrx")]
-position = Vector2(912.881, 350.661)
-rotation = -3.1258738
+position = Vector2(914.63007, 355.3634)
+rotation = -3.1017747
 progress = 1097.3375
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower16" parent="Background/Wind/DarkCyanPath1" unique_id=1429430628 instance=ExtResource("11_xetrx")]
-position = Vector2(793.7448, 347.094)
-rotation = -3.083065
+position = Vector2(795.6842, 347.80267)
+rotation = -3.0501964
 progress = 1216.5298
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower17" parent="Background/Wind/DarkCyanPath1" unique_id=1091951928 instance=ExtResource("11_xetrx")]
-position = Vector2(705.59595, 332.85104)
-rotation = -2.8931499
+position = Vector2(707.42487, 333.89603)
+rotation = -2.9019063
 progress = 1305.9882
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower18" parent="Background/Wind/DarkCyanPath1" unique_id=1180788140 instance=ExtResource("11_xetrx")]
-position = Vector2(606.2536, 301.15784)
-rotation = -2.779177
+position = Vector2(608.11035, 302.17038)
+rotation = -2.7724915
 progress = 1410.3132
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower19" parent="Background/Wind/DarkCyanPath1" unique_id=2050996966 instance=ExtResource("11_xetrx")]
-position = Vector2(537.7337, 271.7503)
-rotation = -2.69945
+position = Vector2(539.6088, 272.71106)
+rotation = -2.7073884
 progress = 1484.9045
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower20" parent="Background/Wind/DarkCyanPath1" unique_id=1994344052 instance=ExtResource("11_xetrx")]
-position = Vector2(472.54953, 236.13579)
-rotation = -2.5611994
+position = Vector2(473.4083, 238.93022)
+rotation = -2.6160407
 progress = 1559.2395
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower21" parent="Background/Wind/DarkCyanPath1" unique_id=1268990258 instance=ExtResource("11_xetrx")]
-position = Vector2(399.4587, 162.87459)
-rotation = -2.1306973
+position = Vector2(401.65997, 165.9878)
+rotation = -2.0161028
 progress = 1663.5647
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower22" parent="Background/Wind/DarkCyanPath1" unique_id=2013314545 instance=ExtResource("11_xetrx")]
-position = Vector2(371.38443, 79.04124)
-rotation = -1.6249137
+position = Vector2(379.0825, 79.909386)
+rotation = -1.6376961
 progress = 1753.0231
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower23" parent="Background/Wind/DarkCyanPath1" unique_id=318787076 instance=ExtResource("11_xetrx")]
-position = Vector2(369.2617, -10.400249)
-rotation = -1.5813307
+position = Vector2(376.26584, -9.5005665)
+rotation = -1.589261
 progress = 1842.4813
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower24" parent="Background/Wind/DarkCyanPath1" unique_id=1493161818 instance=ExtResource("11_xetrx")]
-position = Vector2(368.7641, -99.85813)
-rotation = -1.5726469
+position = Vector2(375.0069, -98.95244)
+rotation = -1.5816413
 progress = 1931.9396
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower25" parent="Background/Wind/DarkCyanPath1" unique_id=864375374 instance=ExtResource("11_xetrx")]
-position = Vector2(368.8082, -189.06096)
-rotation = -1.5683411
+position = Vector2(374.21814, -188.15157)
+rotation = -1.5779724
 progress = 2021.1415
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower26" parent="Background/Wind/DarkCyanPath1" unique_id=1793412258 instance=ExtResource("11_xetrx")]
-position = Vector2(369.08386, -263.65347)
-rotation = -1.5659864
+position = Vector2(373.7608, -262.74228)
+rotation = -1.5759896
 progress = 2095.733
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower27" parent="Background/Wind/DarkCyanPath1" unique_id=355794114 instance=ExtResource("11_xetrx")]
-position = Vector2(369.61337, -353.36765)
-rotation = -1.5639044
+position = Vector2(373.37692, -352.45712)
+rotation = -1.5742483
 progress = 2185.4473
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower28" parent="Background/Wind/DarkCyanPath1" unique_id=1152512201 instance=ExtResource("11_xetrx")]
-position = Vector2(370.17996, -427.95703)
-rotation = -1.5625374
+position = Vector2(373.16318, -427.04858)
+rotation = -1.5731103
 progress = 2260.0386
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower29" parent="Background/Wind/DarkCyanPath1" unique_id=1317808599 instance=ExtResource("11_xetrx")]
-position = Vector2(370.84055, -502.54587)
-rotation = -1.5613676
+position = Vector2(373.02756, -501.6396)
+rotation = -1.5721397
 progress = 2334.63
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower30" parent="Background/Wind/DarkCyanPath1" unique_id=1138574517 instance=ExtResource("11_xetrx")]
-position = Vector2(371.5812, -576.8768)
-rotation = -1.5603065
+position = Vector2(372.96066, -575.973)
+rotation = -1.571262
 progress = 2408.9648
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower31" parent="Background/Wind/DarkCyanPath1" unique_id=2124962676 instance=ExtResource("11_xetrx")]
-position = Vector2(372.40335, -651.4686)
-rotation = -1.5592211
+position = Vector2(372.95865, -650.5862)
+rotation = -1.5703677
 progress = 2483.5562
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
@@ -3665,200 +3665,200 @@ curve = SubResource("Curve2D_ao3wo")
 
 [node name="WindFollower" parent="Background/Wind/DarkCyanPath2" unique_id=2047228263 instance=ExtResource("11_xetrx")]
 position = Vector2(2218, 537)
-rotation = -2.7935529
+rotation = -2.5517933
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower2" parent="Background/Wind/DarkCyanPath2" unique_id=817444555 instance=ExtResource("11_xetrx")]
-position = Vector2(2133.899, 506.51773)
-rotation = -2.7941067
+position = Vector2(2143.133, 488.03833)
+rotation = -2.5701265
 progress = 89.45826
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower3" parent="Background/Wind/DarkCyanPath2" unique_id=293173240 instance=ExtResource("11_xetrx")]
-position = Vector2(2035.7941, 471.02118)
-rotation = -2.7948074
+position = Vector2(2054.8188, 432.50217)
+rotation = -2.5921013
 progress = 193.78351
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower4" parent="Background/Wind/DarkCyanPath2" unique_id=1978413002 instance=ExtResource("11_xetrx")]
-position = Vector2(1993.8448, 455.87216)
-rotation = -2.7953014
+position = Vector2(2016.6241, 409.4693)
+rotation = -2.6066408
 progress = 238.38448
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower5" parent="Background/Wind/DarkCyanPath2" unique_id=1015945076 instance=ExtResource("11_xetrx")]
-position = Vector2(1937.651, 435.62958)
-rotation = -2.7965536
+position = Vector2(1964.8077, 379.76895)
+rotation = -2.6394875
 progress = 298.10876
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower6" parent="Background/Wind/DarkCyanPath2" unique_id=42045214 instance=ExtResource("11_xetrx")]
-position = Vector2(1881.4208, 415.51352)
-rotation = -2.7983975
+position = Vector2(1911.4706, 352.95264)
+rotation = -2.7350216
 progress = 357.83304
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower7" parent="Background/Wind/DarkCyanPath2" unique_id=512608206 instance=ExtResource("11_xetrx")]
-position = Vector2(1811.3451, 390.71494)
-rotation = -2.8101761
+position = Vector2(1841.4363, 328.07983)
+rotation = -2.8228257
 progress = 432.16797
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower8" parent="Background/Wind/DarkCyanPath2" unique_id=618488211 instance=ExtResource("11_xetrx")]
-position = Vector2(1726.0464, 363.79932)
-rotation = -2.8700905
+position = Vector2(1755.432, 303.5824)
+rotation = -2.9174795
 progress = 521.6262
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower9" parent="Background/Wind/DarkCyanPath2" unique_id=1443607898 instance=ExtResource("11_xetrx")]
-position = Vector2(1644.1263, 345.04413)
-rotation = -2.966291
+position = Vector2(1672.4032, 290.91687)
+rotation = -3.074024
 progress = 605.70166
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower10" parent="Background/Wind/DarkCyanPath2" unique_id=406290077 instance=ExtResource("11_xetrx")]
-position = Vector2(1585.0997, 335.97577)
-rotation = -3.0071015
+position = Vector2(1612.7062, 289.41458)
+rotation = -3.1288753
 progress = 665.42596
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower11" parent="Background/Wind/DarkCyanPath2" unique_id=41647824 instance=ExtResource("11_xetrx")]
-position = Vector2(1511.2933, 327.1061)
-rotation = -3.0345786
+position = Vector2(1538.3718, 289.03073)
+rotation = 3.1373641
 progress = 739.76086
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower12" parent="Background/Wind/DarkCyanPath2" unique_id=930327217 instance=ExtResource("11_xetrx")]
-position = Vector2(1422.2416, 318.61798)
-rotation = -3.0581112
+position = Vector2(1448.9392, 291.03296)
+rotation = 3.0951872
 progress = 829.2191
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower13" parent="Background/Wind/DarkCyanPath2" unique_id=15888194 instance=ExtResource("11_xetrx")]
-position = Vector2(1243.7266, 313.73248)
-rotation = 3.138849
+position = Vector2(1271.0107, 308.0273)
+rotation = 3.044319
 progress = 1007.87933
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower14" parent="Background/Wind/DarkCyanPath2" unique_id=268872755 instance=ExtResource("11_xetrx")]
-position = Vector2(1333.184, 314.11285)
-rotation = -3.1267273
+position = Vector2(1360.1139, 298.94498)
+rotation = 3.0271745
 progress = 918.421
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower15" parent="Background/Wind/DarkCyanPath2" unique_id=653296537 instance=ExtResource("11_xetrx")]
-position = Vector2(1154.2683, 314.29434)
-rotation = 3.1328104
+position = Vector2(1182.0886, 316.7289)
+rotation = 3.0665934
 progress = 1097.3375
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower16" parent="Background/Wind/DarkCyanPath2" unique_id=293035752 instance=ExtResource("11_xetrx")]
-position = Vector2(1035.0919, 315.07736)
-rotation = 3.1388507
+position = Vector2(1063.1443, 313.35486)
+rotation = -3.0432904
 progress = 1216.5298
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower17" parent="Background/Wind/DarkCyanPath2" unique_id=1134563450 instance=ExtResource("11_xetrx")]
-position = Vector2(945.62476, 314.85495)
-rotation = -3.131433
+position = Vector2(974.3309, 302.672)
+rotation = -2.9715416
 progress = 1305.9882
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower18" parent="Background/Wind/DarkCyanPath2" unique_id=1588927434 instance=ExtResource("11_xetrx")]
-position = Vector2(841.34644, 311.87128)
-rotation = -3.082785
+position = Vector2(873.5122, 276.22006)
+rotation = -2.8800228
 progress = 1410.3132
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower19" parent="Background/Wind/DarkCyanPath2" unique_id=1943271722 instance=ExtResource("11_xetrx")]
-position = Vector2(767.66187, 301.29034)
-rotation = -2.8935883
+position = Vector2(800.30493, 262.1576)
+rotation = -2.9943008
 progress = 1484.9045
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower20" parent="Background/Wind/DarkCyanPath2" unique_id=1513508092 instance=ExtResource("11_xetrx")]
-position = Vector2(696.74725, 279.08588)
-rotation = -2.796729
+position = Vector2(726.722, 251.59114)
+rotation = -2.9939878
 progress = 1559.2395
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower21" parent="Background/Wind/DarkCyanPath2" unique_id=1815747220 instance=ExtResource("11_xetrx")]
-position = Vector2(599.95074, 240.22034)
-rotation = -2.7270951
+position = Vector2(624.3707, 231.70903)
+rotation = -2.8684723
 progress = 1663.5647
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower22" parent="Background/Wind/DarkCyanPath2" unique_id=344408054 instance=ExtResource("11_xetrx")]
-position = Vector2(520.9002, 198.58063)
-rotation = -2.564605
+position = Vector2(541.294, 198.75589)
+rotation = -2.738361
 progress = 1753.0231
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower23" parent="Background/Wind/DarkCyanPath2" unique_id=1717875559 instance=ExtResource("11_xetrx")]
-position = Vector2(455.86795, 138.24013)
-rotation = -2.1377993
+position = Vector2(465.84262, 152.14684)
+rotation = -2.2819645
 progress = 1842.4813
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower24" parent="Background/Wind/DarkCyanPath2" unique_id=1570333141 instance=ExtResource("11_xetrx")]
-position = Vector2(425.48593, 54.822533)
-rotation = -1.733788
+position = Vector2(428.0885, 72.13183)
+rotation = -1.765351
 progress = 1931.9396
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower25" parent="Background/Wind/DarkCyanPath2" unique_id=1896301476 instance=ExtResource("11_xetrx")]
-position = Vector2(419.85617, -34.10043)
-rotation = -1.5848132
+position = Vector2(420.15192, -16.59068)
+rotation = -1.591031
 progress = 2021.1415
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower26" parent="Background/Wind/DarkCyanPath2" unique_id=1240772862 instance=ExtResource("11_xetrx")]
-position = Vector2(419.34686, -108.69801)
-rotation = -1.5726161
+position = Vector2(419.39456, -91.18528)
+rotation = -1.5744842
 progress = 2095.733
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower27" parent="Background/Wind/DarkCyanPath2" unique_id=741058092 instance=ExtResource("11_xetrx")]
-position = Vector2(419.4885, -198.41267)
-rotation = -1.5665188
+position = Vector2(419.4213, -180.90219)
+rotation = -1.5674183
 progress = 2185.4473
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower28" parent="Background/Wind/DarkCyanPath2" unique_id=889791071 instance=ExtResource("11_xetrx")]
-position = Vector2(419.92664, -273.00394)
-rotation = -1.5635072
+position = Vector2(419.80435, -255.49338)
+rotation = -1.5641227
 progress = 2260.0386
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower29" parent="Background/Wind/DarkCyanPath2" unique_id=827486168 instance=ExtResource("11_xetrx")]
-position = Vector2(420.55698, -347.5932)
-rotation = -1.5612704
+position = Vector2(420.39435, -330.08286)
+rotation = -1.5617527
 progress = 2334.63
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower30" parent="Background/Wind/DarkCyanPath2" unique_id=813407224 instance=ExtResource("11_xetrx")]
-position = Vector2(421.33728, -421.9326)
-rotation = -1.5593429
+position = Vector2(421.1407, -404.42267)
+rotation = -1.559795
 progress = 2408.9648
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
@@ -3874,208 +3874,208 @@ frame = 2
 curve = SubResource("Curve2D_1makc")
 
 [node name="WindFollower" parent="Background/Wind/DarkCyanPath3" unique_id=81262102 instance=ExtResource("11_xetrx")]
-position = Vector2(2103, 435)
-rotation = -2.84453
+position = Vector2(2067, 511)
+rotation = -2.6139867
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower2" parent="Background/Wind/DarkCyanPath3" unique_id=1912124016 instance=ExtResource("11_xetrx")]
-position = Vector2(2017.4398, 408.88934)
-rotation = -2.8460467
+position = Vector2(1989.3394, 466.6051)
+rotation = -2.628565
 progress = 89.45826
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower3" parent="Background/Wind/DarkCyanPath3" unique_id=1715878852 instance=ExtResource("11_xetrx")]
-position = Vector2(1917.6069, 378.5941)
-rotation = -2.848101
+position = Vector2(1897.9788, 416.2319)
+rotation = -2.6492467
 progress = 193.78351
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower4" parent="Background/Wind/DarkCyanPath3" unique_id=684604558 instance=ExtResource("11_xetrx")]
-position = Vector2(1874.9036, 365.72214)
-rotation = -2.84968
+position = Vector2(1858.5156, 395.45197)
+rotation = -2.6661646
 progress = 238.38448
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower5" parent="Background/Wind/DarkCyanPath3" unique_id=1805895424 instance=ExtResource("11_xetrx")]
-position = Vector2(1817.7301, 348.66183)
-rotation = -2.8544908
+position = Vector2(1804.7844, 369.33862)
+rotation = -2.7269912
 progress = 298.10876
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower6" parent="Background/Wind/DarkCyanPath3" unique_id=1366060702 instance=ExtResource("11_xetrx")]
-position = Vector2(1760.1923, 332.46085)
-rotation = -2.8882887
+position = Vector2(1748.9514, 348.249)
+rotation = -2.808984
 progress = 357.83304
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower7" parent="Background/Wind/DarkCyanPath3" unique_id=1197940955 instance=ExtResource("11_xetrx")]
-position = Vector2(1687.8223, 315.49338)
-rotation = -2.9316838
+position = Vector2(1678.0961, 325.79974)
+rotation = -2.860076
 progress = 432.16797
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower8" parent="Background/Wind/DarkCyanPath3" unique_id=1677378748 instance=ExtResource("11_xetrx")]
-position = Vector2(1599.9502, 298.75543)
-rotation = -2.9748578
+position = Vector2(1591.4056, 303.7796)
+rotation = -2.9286048
 progress = 521.6262
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower9" parent="Background/Wind/DarkCyanPath3" unique_id=540410063 instance=ExtResource("11_xetrx")]
-position = Vector2(1516.7782, 286.60825)
-rotation = -3.023009
+position = Vector2(1508.5762, 289.57492)
+rotation = -3.0185869
 progress = 605.70166
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower10" parent="Background/Wind/DarkCyanPath3" unique_id=1530050165 instance=ExtResource("11_xetrx")]
-position = Vector2(1457.274, 281.40326)
-rotation = -3.0758708
+position = Vector2(1449.237, 282.77197)
+rotation = -3.0376172
 progress = 665.42596
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower11" parent="Background/Wind/DarkCyanPath3" unique_id=833773564 instance=ExtResource("11_xetrx")]
-position = Vector2(1383.0381, 277.5941)
-rotation = -3.1014218
+position = Vector2(1375.1971, 276.1801)
+rotation = -3.0690327
 progress = 739.76086
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower12" parent="Background/Wind/DarkCyanPath3" unique_id=109587687 instance=ExtResource("11_xetrx")]
-position = Vector2(1293.6246, 274.7301)
-rotation = -3.1159089
+position = Vector2(1285.8602, 271.65387)
+rotation = -3.1141284
 progress = 829.2191
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower13" parent="Background/Wind/DarkCyanPath3" unique_id=1257682843 instance=ExtResource("11_xetrx")]
-position = Vector2(1115.0266, 270.55365)
-rotation = -3.120274
+position = Vector2(1107.3567, 276.3493)
+rotation = 3.056073
 progress = 1007.87933
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower14" parent="Background/Wind/DarkCyanPath3" unique_id=138030934 instance=ExtResource("11_xetrx")]
-position = Vector2(1204.443, 272.74014)
-rotation = -3.1210701
+position = Vector2(1196.6687, 271.48117)
+rotation = 3.1167338
 progress = 918.421
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower15" parent="Background/Wind/DarkCyanPath3" unique_id=1068325837 instance=ExtResource("11_xetrx")]
-position = Vector2(1025.5724, 269.05505)
-rotation = -3.1250868
+position = Vector2(1018.4333, 286.0744)
+rotation = 3.007287
 progress = 1097.3375
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower16" parent="Background/Wind/DarkCyanPath3" unique_id=1063147721 instance=ExtResource("11_xetrx")]
-position = Vector2(906.4024, 266.6645)
-rotation = -3.1168208
+position = Vector2(900.58026, 303.7131)
+rotation = 3.0527031
 progress = 1216.5298
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower17" parent="Background/Wind/DarkCyanPath3" unique_id=886377846 instance=ExtResource("11_xetrx")]
-position = Vector2(816.9834, 263.99142)
-rotation = -3.1057496
+position = Vector2(811.2262, 303.34055)
+rotation = -3.0554583
 progress = 1305.9882
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower18" parent="Background/Wind/DarkCyanPath3" unique_id=1196503229 instance=ExtResource("11_xetrx")]
-position = Vector2(712.77014, 259.1985)
-rotation = -3.082844
+position = Vector2(708.32434, 286.64694)
+rotation = -2.9195576
 progress = 1410.3132
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower19" parent="Background/Wind/DarkCyanPath3" unique_id=1490486537 instance=ExtResource("11_xetrx")]
-position = Vector2(638.3811, 253.6973)
-rotation = -3.047992
+position = Vector2(636.16284, 267.81418)
+rotation = -2.8557441
 progress = 1484.9045
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower20" parent="Background/Wind/DarkCyanPath3" unique_id=277710763 instance=ExtResource("11_xetrx")]
-position = Vector2(564.8027, 243.4557)
-rotation = -2.9198697
+position = Vector2(565.443, 244.92531)
+rotation = -2.802027
 progress = 1559.2395
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower21" parent="Background/Wind/DarkCyanPath3" unique_id=718086811 instance=ExtResource("11_xetrx")]
-position = Vector2(470.31396, 200.554)
-rotation = -2.4749007
+position = Vector2(470.40857, 202.44893)
+rotation = -2.5606163
 progress = 1663.5647
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower22" parent="Background/Wind/DarkCyanPath3" unique_id=502963720 instance=ExtResource("11_xetrx")]
-position = Vector2(416.4512, 130.53688)
-rotation = -1.9873897
+position = Vector2(416.2083, 133.66435)
+rotation = -1.8654752
 progress = 1753.0231
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower23" parent="Background/Wind/DarkCyanPath3" unique_id=252738381 instance=ExtResource("11_xetrx")]
-position = Vector2(390.7149, 45.103123)
-rotation = -1.7063038
+position = Vector2(399.614, 45.840088)
+rotation = -1.6984621
 progress = 1842.4813
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower24" parent="Background/Wind/DarkCyanPath3" unique_id=1953666133 instance=ExtResource("11_xetrx")]
-position = Vector2(389.52103, -44.27345)
-rotation = -1.5620285
+position = Vector2(390.85403, -43.18354)
+rotation = -1.6435184
 progress = 1931.9396
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower25" parent="Background/Wind/DarkCyanPath3" unique_id=381379282 instance=ExtResource("11_xetrx")]
-position = Vector2(390.62265, -133.4728)
-rotation = -1.5559298
+position = Vector2(387.51447, -132.2869)
+rotation = -1.5675365
 progress = 2021.1415
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower26" parent="Background/Wind/DarkCyanPath3" unique_id=785558244 instance=ExtResource("11_xetrx")]
-position = Vector2(391.82672, -208.05318)
-rotation = -1.553579
+position = Vector2(388.40463, -206.87207)
+rotation = -1.5532941
 progress = 2095.733
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower27" parent="Background/Wind/DarkCyanPath3" unique_id=346633496 instance=ExtResource("11_xetrx")]
-position = Vector2(393.45602, -297.75452)
-rotation = -1.551818
+position = Vector2(390.28156, -296.5682)
+rotation = -1.5472401
 progress = 2185.4473
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower28" parent="Background/Wind/DarkCyanPath3" unique_id=994105373 instance=ExtResource("11_xetrx")]
-position = Vector2(394.91193, -372.33197)
-rotation = -1.550782
+position = Vector2(392.14944, -371.1359)
+rotation = -1.544455
 progress = 2260.0386
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower29" parent="Background/Wind/DarkCyanPath3" unique_id=54248693 instance=ExtResource("11_xetrx")]
-position = Vector2(396.43637, -446.90863)
-rotation = -1.5499604
+position = Vector2(394.1904, -445.69928)
+rotation = -1.5425047
 progress = 2334.63
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower30" parent="Background/Wind/DarkCyanPath3" unique_id=1685243077 instance=ExtResource("11_xetrx")]
-position = Vector2(398.01144, -521.22906)
-rotation = -1.5492684
+position = Vector2(396.3512, -520.0041)
+rotation = -1.5409968
 progress = 2408.9648
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower31" parent="Background/Wind/DarkCyanPath3" unique_id=1217030734 instance=ExtResource("11_xetrx")]
-position = Vector2(399.64087, -595.804)
-rotation = -1.5486369
+position = Vector2(398.62262, -594.5624)
+rotation = -1.5397077
 progress = 2483.5562
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
@@ -4085,216 +4085,216 @@ curve = SubResource("Curve2D_wmj2m")
 
 [node name="WindFollower" parent="Background/Wind/SkyBlue1" unique_id=517776260 instance=ExtResource("11_xetrx")]
 position = Vector2(2019, 382)
-rotation = -2.6681535
+rotation = -2.6396055
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower2" parent="Background/Wind/SkyBlue1" unique_id=1435961539 instance=ExtResource("11_xetrx")]
-position = Vector2(1963.5123, 354.64682)
-rotation = -2.6943772
+position = Vector2(1964.4827, 352.77875)
+rotation = -2.6566558
 progress = 61.867107
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower3" parent="Background/Wind/SkyBlue1" unique_id=1342492911 instance=ExtResource("11_xetrx")]
-position = Vector2(1850.9031, 304.04535)
-rotation = -2.7516725
+position = Vector2(1854.2524, 297.13928)
+rotation = -2.6983721
 progress = 185.3358
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower4" parent="Background/Wind/SkyBlue1" unique_id=1679463889 instance=ExtResource("11_xetrx")]
-position = Vector2(1757.1663, 271.3383)
-rotation = -2.866944
+position = Vector2(1762.7363, 258.61984)
+rotation = -2.7906318
 progress = 284.67294
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower5" parent="Background/Wind/SkyBlue1" unique_id=544300501 instance=ExtResource("11_xetrx")]
-position = Vector2(1645.4395, 252.2181)
-rotation = -3.0722747
+position = Vector2(1653.2057, 229.1294)
+rotation = -2.9790623
 progress = 398.28613
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 2
 
 [node name="WindFollower6" parent="Background/Wind/SkyBlue1" unique_id=1647819358 instance=ExtResource("11_xetrx")]
-position = Vector2(1568.321, 247.27339)
-rotation = -3.074228
+position = Vector2(1576.4214, 220.76031)
+rotation = -3.0763373
 progress = 475.55362
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 2
 
 [node name="WindFollower7" parent="Background/Wind/SkyBlue1" unique_id=745432962 instance=ExtResource("11_xetrx")]
-position = Vector2(1471.6436, 241.13039)
-rotation = -3.08032
+position = Vector2(1479.6012, 217.97804)
+rotation = -3.1394644
 progress = 572.43054
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 2
 
 [node name="WindFollower8" parent="Background/Wind/SkyBlue1" unique_id=1004560032 instance=ExtResource("11_xetrx")]
-position = Vector2(1372.2183, 234.73334)
-rotation = -3.0715654
+position = Vector2(1379.9746, 217.5091)
+rotation = -3.1162524
 progress = 672.0629
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 1
 
 [node name="WindFollower9" parent="Background/Wind/SkyBlue1" unique_id=429299075 instance=ExtResource("11_xetrx")]
-position = Vector2(1301.2179, 229.94125)
-rotation = -3.0917945
+position = Vector2(1308.9246, 213.9224)
+rotation = -3.1059005
 progress = 743.23114
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 2
 
 [node name="WindFollower10" parent="Background/Wind/SkyBlue1" unique_id=2047483369 instance=ExtResource("11_xetrx")]
-position = Vector2(1230.0997, 227.22667)
-rotation = -3.1118813
+position = Vector2(1237.7438, 213.58583)
+rotation = 3.1265738
 progress = 814.3994
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower11" parent="Background/Wind/SkyBlue1" unique_id=1653567081 instance=ExtResource("11_xetrx")]
-position = Vector2(1144.7686, 225.24727)
-rotation = -3.1241157
+position = Vector2(1152.4225, 215.86067)
+rotation = 3.1063151
 progress = 899.7524
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower12" parent="Background/Wind/SkyBlue1" unique_id=789069882 instance=ExtResource("11_xetrx")]
-position = Vector2(1031.0529, 224.06577)
-rotation = -3.139005
+position = Vector2(1038.7942, 220.55028)
+rotation = 3.096663
 progress = 1013.4748
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 2
 
 [node name="WindFollower13" parent="Background/Wind/SkyBlue1" unique_id=2022162676 instance=ExtResource("11_xetrx")]
-position = Vector2(969.1535, 224.29277)
-rotation = 3.129842
+position = Vector2(976.9573, 223.31793)
+rotation = 3.0983348
 progress = 1075.3724
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 2
 
 [node name="WindFollower14" parent="Background/Wind/SkyBlue1" unique_id=1709279070 instance=ExtResource("11_xetrx")]
-position = Vector2(888.8092, 227.70113)
-rotation = 3.0619218
+position = Vector2(896.6151, 227.09541)
+rotation = 3.0667396
 progress = 1155.8113
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 1
 
 [node name="WindFollower15" parent="Background/Wind/SkyBlue1" unique_id=1488246069 instance=ExtResource("11_xetrx")]
-position = Vector2(811.73584, 233.25957)
-rotation = 3.1059287
+position = Vector2(819.5582, 232.93098)
+rotation = 3.0936332
 progress = 1233.0938
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 1
 
 [node name="WindFollower16" parent="Background/Wind/SkyBlue1" unique_id=1173450553 instance=ExtResource("11_xetrx")]
-position = Vector2(732.76807, 228.79756)
-rotation = -2.972619
+position = Vector2(740.5013, 230.01794)
+rotation = -2.9973958
 progress = 1312.3324
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 2
 
 [node name="WindFollower17" parent="Background/Wind/SkyBlue1" unique_id=395290661 instance=ExtResource("11_xetrx")]
-position = Vector2(650.8787, 205.11926)
-rotation = -2.8092394
+position = Vector2(658.286, 207.65755)
+rotation = -2.8133636
 progress = 1397.6854
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower18" parent="Background/Wind/SkyBlue1" unique_id=2015375887 instance=ExtResource("11_xetrx")]
-position = Vector2(572.76733, 171.16074)
-rotation = -2.5844889
+position = Vector2(579.49457, 175.16142)
+rotation = -2.624769
 progress = 1483.0385
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 2
 
 [node name="WindFollower19" parent="Background/Wind/SkyBlue1" unique_id=1566301818 instance=ExtResource("11_xetrx")]
-position = Vector2(528.42194, 128.84976)
-rotation = -2.1594307
+position = Vector2(532.9437, 135.23912)
+rotation = -2.214362
 progress = 1544.819
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 2
 
 [node name="WindFollower20" parent="Background/Wind/SkyBlue1" unique_id=467518654 instance=ExtResource("11_xetrx")]
-position = Vector2(504.1601, 67.85655)
-rotation = -1.7671529
+position = Vector2(505.79007, 75.50785)
+rotation = -1.7954501
 progress = 1610.9456
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 1
 
 [node name="WindFollower21" parent="Background/Wind/SkyBlue1" unique_id=351794024 instance=ExtResource("11_xetrx")]
-position = Vector2(494.87823, -16.935991)
-rotation = -1.6228731
+position = Vector2(495.31467, -9.118325)
+rotation = -1.6303673
 progress = 1696.2986
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 2
 
 [node name="WindFollower22" parent="Background/Wind/SkyBlue1" unique_id=1961592858 instance=ExtResource("11_xetrx")]
-position = Vector2(493.12485, -99.88843)
-rotation = -1.5661893
+position = Vector2(493.1053, -92.05859)
+rotation = -1.5704372
 progress = 1779.2767
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower23" parent="Background/Wind/SkyBlue1" unique_id=1608382599 instance=ExtResource("11_xetrx")]
-position = Vector2(494.5701, -192.48677)
+position = Vector2(494.77097, -184.78285)
 rotation = -1.5968676
 progress = 1871.9447
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower24" parent="Background/Wind/SkyBlue1" unique_id=1901976426 instance=ExtResource("11_xetrx")]
-position = Vector2(492.84933, -258.47412)
+position = Vector2(493.0534, -250.64914)
 rotation = -1.5968676
 progress = 1937.9281
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 1
 
 [node name="WindFollower25" parent="Background/Wind/SkyBlue1" unique_id=590812124 instance=ExtResource("11_xetrx")]
-position = Vector2(491.2331, -320.4535)
+position = Vector2(491.4372, -312.6266)
 rotation = -1.5968676
 progress = 1999.9272
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 1
 
 [node name="WindFollower26" parent="Background/Wind/SkyBlue1" unique_id=329592051 instance=ExtResource("11_xetrx")]
-position = Vector2(489.51492, -386.34)
+position = Vector2(489.71906, -378.51257)
 rotation = -1.5968676
 progress = 2065.8352
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 1
 
 [node name="WindFollower27" parent="Background/Wind/SkyBlue1" unique_id=1312187256 instance=ExtResource("11_xetrx")]
-position = Vector2(487.6597, -457.48422)
+position = Vector2(487.86377, -449.65894)
 rotation = -1.5968676
 progress = 2137.0034
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 2
 
 [node name="WindFollower28" parent="Background/Wind/SkyBlue1" unique_id=1109415840 instance=ExtResource("11_xetrx")]
-position = Vector2(485.80444, -528.6305)
+position = Vector2(486.00854, -520.80365)
 rotation = -1.5968676
 progress = 2208.1716
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 1
 
 [node name="WindFollower29" parent="Background/Wind/SkyBlue1" unique_id=285394827 instance=ExtResource("11_xetrx")]
-position = Vector2(483.57944, -613.9545)
+position = Vector2(483.78348, -606.12805)
 rotation = -1.5968676
 progress = 2293.5247
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower30" parent="Background/Wind/SkyBlue1" unique_id=810334107 instance=ExtResource("11_xetrx")]
-position = Vector2(481.16177, -706.6632)
+position = Vector2(481.3659, -698.83655)
 rotation = -1.5968676
 progress = 2386.265
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower31" parent="Background/Wind/SkyBlue1" unique_id=49255122 instance=ExtResource("11_xetrx")]
-position = Vector2(478.7461, -799.30176)
+position = Vector2(478.95016, -791.4756)
 rotation = -1.5968676
 progress = 2478.9329
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower32" parent="Background/Wind/SkyBlue1" unique_id=809383477 instance=ExtResource("11_xetrx")]
-position = Vector2(476.73184, -876.5444)
+position = Vector2(476.9359, -868.7182)
 rotation = -1.5968676
 progress = 2556.2002
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower33" parent="Background/Wind/SkyBlue1" unique_id=620286829 instance=ExtResource("11_xetrx")]
-position = Vector2(475.5274, -922.7306)
+position = Vector2(475.73154, -914.904)
 rotation = -1.5968676
 progress = 2602.4014
 sprites = SubResource("SpriteFrames_fdkeb")
@@ -4303,208 +4303,208 @@ sprites = SubResource("SpriteFrames_fdkeb")
 curve = SubResource("Curve2D_ynj2y")
 
 [node name="WindFollower" parent="Background/Wind/DarkCyanPath4" unique_id=995641792 instance=ExtResource("11_xetrx")]
-position = Vector2(1948, 296)
-rotation = -2.7177212
+position = Vector2(1990, 321)
+rotation = -2.685885
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower2" parent="Background/Wind/DarkCyanPath4" unique_id=317073834 instance=ExtResource("11_xetrx")]
-position = Vector2(1864.0925, 265.12357)
-rotation = -2.8382337
+position = Vector2(1907.8566, 285.6305)
+rotation = -2.7702646
 progress = 89.45826
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower3" parent="Background/Wind/DarkCyanPath4" unique_id=913634276 instance=ExtResource("11_xetrx")]
-position = Vector2(1762.9471, 239.78745)
-rotation = -2.959188
+position = Vector2(1809.072, 252.1987)
+rotation = -2.866959
 progress = 193.78351
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower4" parent="Background/Wind/DarkCyanPath4" unique_id=805113447 instance=ExtResource("11_xetrx")]
-position = Vector2(1718.8601, 233.08441)
-rotation = -3.0240836
+position = Vector2(1765.8218, 241.331)
+rotation = -2.926713
 progress = 238.38448
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower5" parent="Background/Wind/DarkCyanPath4" unique_id=1100015749 instance=ExtResource("11_xetrx")]
-position = Vector2(1659.295, 229.051)
-rotation = -3.1038673
+position = Vector2(1706.9194, 231.796)
+rotation = -3.0470397
 progress = 298.10876
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower6" parent="Background/Wind/DarkCyanPath4" unique_id=1564429129 instance=ExtResource("11_xetrx")]
-position = Vector2(1599.5913, 227.41222)
-rotation = -3.1215234
+position = Vector2(1647.2683, 228.62978)
+rotation = -3.109063
 progress = 357.83304
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower7" parent="Background/Wind/DarkCyanPath4" unique_id=1106175739 instance=ExtResource("11_xetrx")]
-position = Vector2(1525.2648, 226.30324)
-rotation = -3.1306436
+position = Vector2(1572.9545, 226.93536)
+rotation = -3.1256435
 progress = 432.16797
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower8" parent="Background/Wind/DarkCyanPath4" unique_id=1285339518 instance=ExtResource("11_xetrx")]
-position = Vector2(1435.8093, 225.58456)
-rotation = -3.1358376
+position = Vector2(1483.5002, 225.91019)
+rotation = -3.1335459
 progress = 521.6262
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower9" parent="Background/Wind/DarkCyanPath4" unique_id=374215948 instance=ExtResource("11_xetrx")]
-position = Vector2(1351.7334, 225.21251)
-rotation = -3.1382067
+position = Vector2(1399.4281, 225.39891)
+rotation = -3.1370776
 progress = 605.70166
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower10" parent="Background/Wind/DarkCyanPath4" unique_id=946798489 instance=ExtResource("11_xetrx")]
-position = Vector2(1292.0087, 225.03688)
-rotation = -3.1389914
+position = Vector2(1339.7032, 225.17307)
+rotation = -3.1384168
 progress = 665.42596
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower11" parent="Background/Wind/DarkCyanPath4" unique_id=2121666372 instance=ExtResource("11_xetrx")]
-position = Vector2(1217.6731, 224.85469)
-rotation = -3.1391466
+position = Vector2(1265.3678, 224.96992)
+rotation = -3.1391468
 progress = 739.76086
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower12" parent="Background/Wind/DarkCyanPath4" unique_id=1467719548 instance=ExtResource("11_xetrx")]
-position = Vector2(1128.214, 224.60164)
-rotation = -3.138155
+position = Vector2(1175.9087, 224.74738)
+rotation = -3.138852
 progress = 829.2191
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower13" parent="Background/Wind/DarkCyanPath4" unique_id=1361137235 instance=ExtResource("11_xetrx")]
-position = Vector2(949.5564, 223.4439)
-rotation = -3.1302142
+position = Vector2(997.24976, 223.90207)
+rotation = -3.133537
 progress = 1007.87933
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower14" parent="Background/Wind/DarkCyanPath4" unique_id=784999216 instance=ExtResource("11_xetrx")]
-position = Vector2(1039.0135, 224.19391)
-rotation = -3.135563
+position = Vector2(1086.7069, 224.44019)
+rotation = -3.1371887
 progress = 918.421
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower15" parent="Background/Wind/DarkCyanPath4" unique_id=158865042 instance=ExtResource("11_xetrx")]
-position = Vector2(860.1135, 221.96352)
-rotation = -3.1179082
+position = Vector2(907.7958, 222.88449)
+rotation = -3.1258936
 progress = 1097.3375
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower16" parent="Background/Wind/DarkCyanPath4" unique_id=817575002 instance=ExtResource("11_xetrx")]
-position = Vector2(741.363, 213.75938)
-rotation = -2.9475555
+position = Vector2(788.6473, 219.37375)
+rotation = -3.0845087
 progress = 1216.5298
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower17" parent="Background/Wind/DarkCyanPath4" unique_id=558242862 instance=ExtResource("11_xetrx")]
-position = Vector2(654.3195, 193.22696)
-rotation = -2.8606381
+position = Vector2(700.1898, 206.74521)
+rotation = -2.9714403
 progress = 1305.9882
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower18" parent="Background/Wind/DarkCyanPath4" unique_id=1981903964 instance=ExtResource("11_xetrx")]
-position = Vector2(560.87933, 149.03773)
-rotation = -2.4101806
+position = Vector2(600.15594, 178.79869)
+rotation = -2.645624
 progress = 1410.3132
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower19" parent="Background/Wind/DarkCyanPath4" unique_id=60456139 instance=ExtResource("11_xetrx")]
-position = Vector2(522.95605, 86.21595)
-rotation = -1.8353499
+position = Vector2(545.5824, 128.78036)
+rotation = -2.1969652
 progress = 1484.9045
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower20" parent="Background/Wind/DarkCyanPath4" unique_id=1199288164 instance=ExtResource("11_xetrx")]
-position = Vector2(513.4264, 12.746709)
-rotation = -1.5914551
+position = Vector2(517.80725, 60.516216)
+rotation = -1.7695532
 progress = 1559.2395
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower21" parent="Background/Wind/DarkCyanPath4" unique_id=1066758959 instance=ExtResource("11_xetrx")]
-position = Vector2(513.1395, -91.60551)
-rotation = -1.564489
+position = Vector2(507.64667, -43.246292)
+rotation = -1.6418025
 progress = 1663.5647
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower22" parent="Background/Wind/DarkCyanPath4" unique_id=834784251 instance=ExtResource("11_xetrx")]
-position = Vector2(514.009, -181.05823)
-rotation = -1.5584016
+position = Vector2(501.5516, -132.50114)
+rotation = -1.6369709
 progress = 1753.0231
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower23" parent="Background/Wind/DarkCyanPath4" unique_id=1534725731 instance=ExtResource("11_xetrx")]
-position = Vector2(515.27924, -270.50946)
-rotation = -1.5550591
+position = Vector2(495.74277, -221.7717)
+rotation = -1.6347924
 progress = 1842.4813
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower24" parent="Background/Wind/DarkCyanPath4" unique_id=1415311948 instance=ExtResource("11_xetrx")]
-position = Vector2(516.7917, -359.95584)
-rotation = -1.5528494
+position = Vector2(490.08466, -311.0516)
+rotation = -1.6334714
 progress = 1931.9396
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower25" parent="Background/Wind/DarkCyanPath4" unique_id=1181847433 instance=ExtResource("11_xetrx")]
-position = Vector2(518.46765, -449.14206)
-rotation = -1.5512348
+position = Vector2(484.54053, -400.08105)
+rotation = -1.6325536
 progress = 2021.1415
 sprites = SubResource("SpriteFrames_ue80m")
 
 [node name="WindFollower26" parent="Background/Wind/DarkCyanPath4" unique_id=1058910855 instance=ExtResource("11_xetrx")]
-position = Vector2(519.96814, -523.71857)
-rotation = -1.5501577
+position = Vector2(479.9597, -474.53217)
+rotation = -1.6319609
 progress = 2095.733
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 1
 
 [node name="WindFollower27" parent="Background/Wind/DarkCyanPath4" unique_id=513345315 instance=ExtResource("11_xetrx")]
-position = Vector2(521.8695, -613.4131)
-rotation = -1.5490744
+position = Vector2(474.50275, -564.0801)
+rotation = -1.63138
 progress = 2185.4473
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower28" parent="Background/Wind/DarkCyanPath4" unique_id=1587240422 instance=ExtResource("11_xetrx")]
-position = Vector2(523.5194, -687.98694)
-rotation = -1.5482917
+position = Vector2(470.002, -638.53577)
+rotation = -1.6309704
 progress = 2260.0386
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower29" parent="Background/Wind/DarkCyanPath4" unique_id=419222951 instance=ExtResource("11_xetrx")]
-position = Vector2(525.22504, -762.5617)
-rotation = -1.547575
+position = Vector2(465.53018, -712.9926)
+rotation = -1.6306044
 progress = 2334.63
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower30" parent="Background/Wind/DarkCyanPath4" unique_id=1794506709 instance=ExtResource("11_xetrx")]
-position = Vector2(526.9766, -836.875)
-rotation = -1.5468868
+position = Vector2(461.0996, -787.19666)
+rotation = -1.6302655
 progress = 2408.9648
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
 
 [node name="WindFollower31" parent="Background/Wind/DarkCyanPath4" unique_id=924829027 instance=ExtResource("11_xetrx")]
-position = Vector2(528.7868, -911.4467)
-rotation = -1.546144
+position = Vector2(456.6785, -861.66034)
+rotation = -1.6299286
 progress = 2483.5562
 sprites = SubResource("SpriteFrames_ue80m")
 frame = 2
@@ -4776,174 +4776,174 @@ sprites = SubResource("SpriteFrames_fdkeb")
 frame = 2
 
 [node name="WindFollower8" parent="Background/Wind/SkyBlue3" unique_id=1078028913 instance=ExtResource("11_xetrx")]
-position = Vector2(1846.7228, 247.56633)
-rotation = -2.9998384
+position = Vector2(1846.6317, 248.20459)
+rotation = -3.028679
 progress = 672.0629
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 1
 
 [node name="WindFollower9" parent="Background/Wind/SkyBlue3" unique_id=1920963958 instance=ExtResource("11_xetrx")]
-position = Vector2(1776.0787, 238.97177)
-rotation = -3.0376616
+position = Vector2(1775.6886, 242.68636)
+rotation = -3.0923965
 progress = 743.23114
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 2
 
 [node name="WindFollower10" parent="Background/Wind/SkyBlue3" unique_id=1703515922 instance=ExtResource("11_xetrx")]
-position = Vector2(1705.2092, 232.46512)
-rotation = -3.0607598
+position = Vector2(1704.5542, 240.56705)
+rotation = -3.1281028
 progress = 814.3994
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower11" parent="Background/Wind/SkyBlue3" unique_id=240466683 instance=ExtResource("11_xetrx")]
-position = Vector2(1620.072, 226.38719)
-rotation = -3.0784152
+position = Vector2(1619.2015, 240.54907)
+rotation = 3.1313746
 progress = 899.7524
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower12" parent="Background/Wind/SkyBlue3" unique_id=640544335 instance=ExtResource("11_xetrx")]
-position = Vector2(1506.5247, 219.79547)
-rotation = -3.0813565
+position = Vector2(1505.4912, 242.19226)
+rotation = 3.1313488
 progress = 1013.4748
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 2
 
 [node name="WindFollower13" parent="Background/Wind/SkyBlue3" unique_id=342947179 instance=ExtResource("11_xetrx")]
-position = Vector2(1444.7598, 216.28143)
-rotation = -3.0905058
+position = Vector2(1443.6299, 241.40698)
+rotation = -3.0874488
 progress = 1075.3724
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 2
 
 [node name="WindFollower14" parent="Background/Wind/SkyBlue3" unique_id=1303211587 instance=ExtResource("11_xetrx")]
-position = Vector2(1364.4072, 212.31206)
-rotation = -3.0933146
+position = Vector2(1363.385, 235.63756)
+rotation = -3.0613432
 progress = 1155.8113
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 1
 
 [node name="WindFollower15" parent="Background/Wind/SkyBlue3" unique_id=912525578 instance=ExtResource("11_xetrx")]
-position = Vector2(1287.2106, 208.6228)
-rotation = -3.0942447
+position = Vector2(1286.3707, 229.18718)
+rotation = -3.0555327
 progress = 1233.0938
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 1
 
 [node name="WindFollower16" parent="Background/Wind/SkyBlue3" unique_id=1198563951 instance=ExtResource("11_xetrx")]
-position = Vector2(1208.0599, 204.89311)
-rotation = -3.0947149
+position = Vector2(1207.4366, 222.24864)
+rotation = -3.0525799
 progress = 1312.3324
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 2
 
 [node name="WindFollower17" parent="Background/Wind/SkyBlue3" unique_id=1049540320 instance=ExtResource("11_xetrx")]
-position = Vector2(1122.7991, 200.90503)
-rotation = -3.094951
+position = Vector2(1122.4281, 214.57516)
+rotation = -3.0507162
 progress = 1397.6854
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower18" parent="Background/Wind/SkyBlue3" unique_id=1844298125 instance=ExtResource("11_xetrx")]
-position = Vector2(1037.5378, 196.92787)
-rotation = -3.0949714
+position = Vector2(1037.4313, 206.7777)
+rotation = -3.0496101
 progress = 1483.0385
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 2
 
 [node name="WindFollower19" parent="Background/Wind/SkyBlue3" unique_id=1655079203 instance=ExtResource("11_xetrx")]
-position = Vector2(975.82495, 194.04485)
-rotation = -3.094816
+position = Vector2(975.912, 201.08858)
+rotation = -3.049206
 progress = 1544.819
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 2
 
 [node name="WindFollower20" parent="Background/Wind/SkyBlue3" unique_id=1658557209 instance=ExtResource("11_xetrx")]
-position = Vector2(909.7717, 190.93927)
-rotation = -3.0943213
+position = Vector2(910.0682, 194.98752)
+rotation = -3.049321
 progress = 1610.9456
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 1
 
 [node name="WindFollower21" parent="Background/Wind/SkyBlue3" unique_id=1154669742 instance=ExtResource("11_xetrx")]
-position = Vector2(824.6082, 186.80933)
-rotation = -3.0899813
+position = Vector2(825.1786, 187.24495)
+rotation = -3.0547051
 progress = 1696.2986
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 2
 
 [node name="WindFollower22" parent="Background/Wind/SkyBlue3" unique_id=1400673335 instance=ExtResource("11_xetrx")]
-position = Vector2(741.7832, 180.71916)
-rotation = -3.0233984
+position = Vector2(742.35675, 180.78697)
+rotation = -3.0243702
 progress = 1779.2767
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower23" parent="Background/Wind/SkyBlue3" unique_id=443233137 instance=ExtResource("11_xetrx")]
-position = Vector2(651.89557, 159.4126)
-rotation = -2.7405388
+position = Vector2(652.42865, 159.6376)
+rotation = -2.7436583
 progress = 1871.9447
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower24" parent="Background/Wind/SkyBlue3" unique_id=2031922626 instance=ExtResource("11_xetrx")]
-position = Vector2(598.04333, 122.26417)
-rotation = -2.3900607
+position = Vector2(598.4588, 122.65165)
+rotation = -2.3925002
 progress = 1937.9281
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 1
 
 [node name="WindFollower25" parent="Background/Wind/SkyBlue3" unique_id=1361481582 instance=ExtResource("11_xetrx")]
-position = Vector2(562.9061, 71.75547)
-rotation = -1.9209312
+position = Vector2(563.1055, 72.29798)
+rotation = -1.925223
 progress = 1999.9272
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 1
 
 [node name="WindFollower26" parent="Background/Wind/SkyBlue3" unique_id=1365625856 instance=ExtResource("11_xetrx")]
-position = Vector2(549.5958, 7.343951)
-rotation = -1.6604398
+position = Vector2(549.6524, 7.946902)
+rotation = -1.667174
 progress = 2065.8352
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 1
 
 [node name="WindFollower27" parent="Background/Wind/SkyBlue3" unique_id=841200079 instance=ExtResource("11_xetrx")]
-position = Vector2(550.248, -63.788937)
-rotation = -1.5247617
+position = Vector2(550.2212, -63.20618)
+rotation = -1.5250566
 progress = 2137.0034
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 2
 
 [node name="WindFollower28" parent="Background/Wind/SkyBlue3" unique_id=614444453 instance=ExtResource("11_xetrx")]
-position = Vector2(554.41095, -134.83328)
-rotation = -1.5030675
+position = Vector2(554.3719, -134.25766)
+rotation = -1.5031797
 progress = 2208.1716
 sprites = SubResource("SpriteFrames_fdkeb")
 frame = 1
 
 [node name="WindFollower29" parent="Background/Wind/SkyBlue3" unique_id=1102871306 instance=ExtResource("11_xetrx")]
-position = Vector2(560.7534, -219.95091)
-rotation = -1.4910432
+position = Vector2(560.7075, -219.37527)
+rotation = -1.4911027
 progress = 2293.5247
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower30" parent="Background/Wind/SkyBlue3" unique_id=2054591623 instance=ExtResource("11_xetrx")]
-position = Vector2(568.5207, -312.36563)
-rotation = -1.4834123
+position = Vector2(568.4702, -311.79016)
+rotation = -1.4834509
 progress = 2386.265
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower31" parent="Background/Wind/SkyBlue3" unique_id=2078882219 instance=ExtResource("11_xetrx")]
-position = Vector2(576.86426, -404.65787)
-rotation = -1.4781106
+position = Vector2(576.81085, -404.08313)
+rotation = -1.4781396
 progress = 2478.9329
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower32" parent="Background/Wind/SkyBlue3" unique_id=839415224 instance=ExtResource("11_xetrx")]
-position = Vector2(584.1589, -481.58762)
-rotation = -1.4744622
+position = Vector2(584.1029, -481.0088)
+rotation = -1.4744885
 progress = 2556.2002
 sprites = SubResource("SpriteFrames_fdkeb")
 
 [node name="WindFollower33" parent="Background/Wind/SkyBlue3" unique_id=1557167003 instance=ExtResource("11_xetrx")]
-position = Vector2(588.65204, -527.57086)
-rotation = -1.4722918
+position = Vector2(588.5944, -526.98773)
+rotation = -1.4723208
 progress = 2602.4014
 sprites = SubResource("SpriteFrames_fdkeb")
 
