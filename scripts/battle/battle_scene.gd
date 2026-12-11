@@ -97,7 +97,7 @@ func change_state(s):
 			#action_buttons[3].text = "SLIDE"
 			action_buttons[4].text = "Back"
 			
-			if (bar.get_level() == 11):
+			if (GlobalState.bar_level == 11):
 				fade_in_button(shred_it_button, BUTTON_FADE_LENGTH)
 		State.SELECT_ENEMIES:
 			fade_out_button(shred_it_button, BUTTON_FADE_LENGTH)
