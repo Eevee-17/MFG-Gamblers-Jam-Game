@@ -2,6 +2,7 @@ extends Node2D
 
 
 var SELECTING_BUTTON_MOVE_TIME = 0.5
+var WAIT_TIME_AFTER_ENEMY_ATTACKS = 0.5
 
 
 var enemies
@@ -82,10 +83,11 @@ func enemy_attack():
 			attacking = false
 		
 		await tree.create_timer(1.0).timeout
-		# TODO: animate enemy attack
 		battle_scene.attack_player(enemy, enemy.attack()["amount"])
 	
-	await tree.create_timer(1.0).timeout
+	await tree.create_timer(WAIT_TIME_AFTER_ENEMY_ATTACKS).timeout
+	
+	battle_scene.damage_done_to_player()
 
 
 func damage_many(enemies_selected, attack_damage, dont_split_damage := false):

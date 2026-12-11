@@ -7,6 +7,7 @@ enum State {
 	SELECT_ENEMIES,
 	NOTE_SELECT,
 	SHRED_IT_ATTACK,
+	CRANK,
 	PLAYER_ATTACKING,
 	ENEMY_ATTACKING,
 	PLAYER_FINISHING_BATTLE,
@@ -59,6 +60,7 @@ var enemies_selected
 var overlay_layer
 var attack_animation_followers
 var bar_max_sound
+var crank
 
 var shred_it_damage = 0
 
@@ -121,6 +123,15 @@ func change_state(s):
 			fade_out_button(action_buttons[4], BUTTON_FADE_LENGTH)
 			
 			music.bus = "Muffle"
+		State.CRANK:
+			fade_out_button(action_buttons[0], BUTTON_FADE_LENGTH)
+			fade_out_button(action_buttons[1], BUTTON_FADE_LENGTH)
+			fade_out_button(action_buttons[2], BUTTON_FADE_LENGTH)
+			fade_out_button(action_buttons[3], BUTTON_FADE_LENGTH)
+			fade_out_button(action_buttons[4], BUTTON_FADE_LENGTH)
+			
+			crank.enable()
+			crank.show()
 		State.PLAYER_ATTACKING:
 			note_select.disable()
 			note_select.hide()
@@ -150,6 +161,8 @@ func _ready() -> void:
 	player_dead = false
 	attack_animation_followers = get_node("AttackAnimations").get_children().map(func(attack_path): return attack_path.get_child(0))
 	bar_max_sound = get_node("BarMaxSound")
+	crank = get_node("UI/Crank")
+	crank.hide()
 	
 	change_state(State.SELECT_ACTION)
 
@@ -161,24 +174,6 @@ func _process(delta: float) -> void:
 			get_tree().quit()
 		else:
 			player_path_follower.progress_ratio = player_path_progress
-	
-	match state:
-		State.SELECT_ACTION:
-			pass
-		State.SELECT_ATTACK:
-			pass
-		State.SELECT_ENEMIES:
-			pass
-		State.NOTE_SELECT:
-			pass
-		State.SHRED_IT_ATTACK:
-			pass
-		State.PLAYER_ATTACKING:
-			pass
-		State.ENEMY_ATTACKING:
-			pass
-		State.PLAYER_FINISHING_BATTLE:
-			pass
 	
 	# TODO: remove this debug stuff
 	if (Input.is_action_just_pressed("ui_up")):
@@ -234,7 +229,7 @@ func damage_done_to_enemies(enemy_list):
 
 
 func damage_done_to_player():
-	if (!enemy_handler.is_attacking()):
+	if (!enemy_handler.is_attacking() and state == State.ENEMY_ATTACKING):
 		await get_tree().create_timer(1.0).timeout
 		change_state(State.SELECT_ACTION)
 
@@ -302,6 +297,33 @@ func done_selecting_enemies(new_enemies_selected):
 			pass
 
 
+func crank_selected(crank_text):
+	crank.hide()
+	
+	if (crank_text.attack_damage != 0.0):
+		if (crank_text.attack_self):
+			player_damage_self(crank_text.attack_damage)
+		else:
+			enemies_selected = [true, false, false]
+			enemy_handler.damage_many(enemies_selected, crank_text.attack_damage)
+	elif (crank_text.heal_amount != 0.0):
+		if (crank_text.heal_self):
+			player_damage_self(-crank_text.heal_amount)
+		else:
+			enemies_selected = [true, false, false]
+			enemy_handler.damage_many(enemies_selected, -crank_text.heal_amount)
+	elif (crank_text.bar_fill != 0):
+		bar.increase_level(5)
+		change_state(State.ENEMY_ATTACKING)
+		enemy_handler.enemy_attack()
+
+
+func player_damage_self(attack_damage):
+	player.damage(attack_damage, true)
+	change_state(State.ENEMY_ATTACKING)
+	enemy_handler.enemy_attack()
+
+
 func _on_bar_eleven() -> void:
 	bar_max_sound.play()
 	
@@ -330,6 +352,8 @@ func _on_battle_action_button_1_pressed() -> void:
 			pass
 		State.SHRED_IT_ATTACK:
 			pass
+		State.CRANK:
+			pass
 		State.PLAYER_ATTACKING:
 			pass
 		State.ENEMY_ATTACKING:
@@ -351,6 +375,8 @@ func _on_battle_action_button_2_pressed() -> void:
 			pass
 		State.SHRED_IT_ATTACK:
 			pass
+		State.CRANK:
+			pass
 		State.PLAYER_ATTACKING:
 			pass
 		State.ENEMY_ATTACKING:
@@ -362,7 +388,7 @@ func _on_battle_action_button_2_pressed() -> void:
 func _on_battle_action_button_3_pressed() -> void:
 	match state:
 		State.SELECT_ACTION:
-			pass
+			change_state(State.CRANK)
 		State.SELECT_ATTACK:
 			selected_attack = Attack.VIBRATO
 			change_state(State.SELECT_ENEMIES)
@@ -371,6 +397,8 @@ func _on_battle_action_button_3_pressed() -> void:
 		State.NOTE_SELECT:
 			pass
 		State.SHRED_IT_ATTACK:
+			pass
+		State.CRANK:
 			pass
 		State.PLAYER_ATTACKING:
 			pass
@@ -393,6 +421,8 @@ func _on_battle_action_button_4_pressed() -> void:
 			pass
 		State.SHRED_IT_ATTACK:
 			pass
+		State.CRANK:
+			pass
 		State.PLAYER_ATTACKING:
 			pass
 		State.ENEMY_ATTACKING:
@@ -412,6 +442,8 @@ func _on_battle_action_button_5_pressed() -> void:
 		State.NOTE_SELECT:
 			pass
 		State.SHRED_IT_ATTACK:
+			pass
+		State.CRANK:
 			pass
 		State.PLAYER_ATTACKING:
 			pass

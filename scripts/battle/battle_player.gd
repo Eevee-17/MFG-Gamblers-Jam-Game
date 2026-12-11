@@ -19,7 +19,7 @@ func _ready() -> void:
 	hp_bar.show()
 
 
-func damage(attack_damage):
+func damage(attack_damage, dont_signal_back := false):
 	var damage_popup = damage_popup_scene.instantiate()
 	damage_popup.set_player_font()
 	damage_popup.set_amount(-attack_damage)
@@ -32,8 +32,6 @@ func damage(attack_damage):
 	if (current_health <= 0):
 		hp_bar.update(0, max_health)
 		die()
-	else:
-		battle_scene.damage_done_to_player()
 
 
 func die():

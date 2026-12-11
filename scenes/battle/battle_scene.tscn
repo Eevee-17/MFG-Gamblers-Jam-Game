@@ -26,6 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://dj2l6tt5hdh4a" path="res://assets/ui/buttons/ultimate_button_press_2.png" id="19_k0vga"]
 [ext_resource type="Texture2D" uid="uid://tk6q8mq0p0d0" path="res://assets/ui/buttons/shredit_1.png" id="23_vwcfl"]
 [ext_resource type="Texture2D" uid="uid://cf563nkbedhxm" path="res://assets/ui/buttons/shredit_2.png" id="24_nqid7"]
+[ext_resource type="PackedScene" uid="uid://b6xuug5mf5rso" path="res://scenes/battle/crank.tscn" id="26_d7qte"]
 [ext_resource type="Script" uid="uid://ded8jiqwxsy5y" path="res://scenes/overworld/color_rect.gd" id="27_73faq"]
 [ext_resource type="AudioStream" uid="uid://knqywfj36i1f" path="res://assets/sounds/sound_effects/snd_pickslide.ogg" id="27_ceb08"]
 
@@ -373,12 +374,15 @@ scale = Vector2(0.7175926, 0.7175926)
 sprite_frames = SubResource("SpriteFrames_ytj6p")
 autoplay = "default"
 
+[node name="Crank" parent="UI" unique_id=1209922422 instance=ExtResource("26_d7qte")]
+position = Vector2(967, 549)
+
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1775335719]
 stream = ExtResource("13_puhd7")
 
 [node name="BarMaxSound" type="AudioStreamPlayer" parent="." unique_id=1310069025]
 stream = ExtResource("27_ceb08")
-volume_db = 5.0
+volume_db = 10.0
 
 [node name="OverlayLayer" type="CanvasLayer" parent="." unique_id=1345167877]
 layer = 5

@@ -4,9 +4,10 @@ extends Node2D
 @export var crank_ding_sound: AudioStream
 @export var CRANK_BAR_MOVE_TIME: float = 0.4
 @export var CRANK_BAR_DOWN_TIME: float = 0.2
-@export var SPIN_COUNT_RANGE: Array[int] = [10, 20]
+@export var SPIN_COUNT_RANGE: Array[int] = [11, 25]
 @export var SPIN_TEXT_TIME: float = 0.1
 @export var CRANK_TEXT_OFFSET: float = 40.0
+@export var WAIT_SEE_TIME: float = 1.0
 
 var crank
 var crank_button
@@ -14,12 +15,15 @@ var crank_texts
 var crank_text_bottom
 var count_scrolls = 0
 var scroll_num = 0
+var battle_scene
 
 
 func _ready() -> void:
 	crank = get_node("Crank")
 	crank_button = crank.get_node("CrankButton")
 	crank_button.disabled = false
+	
+	battle_scene = get_parent().get_parent()
 	
 	crank_texts = get_node("CrankActions").get_children()
 	crank_text_bottom = crank_texts[-1].position.y + CRANK_TEXT_OFFSET
@@ -52,9 +56,11 @@ func scroll_text():
 		else:
 			var selected_text = null
 			for crank_text in crank_texts:
-				if (crank_text.position.y >= CRANK_TEXT_OFFSET * 2):
+				if (crank_text.position.y == CRANK_TEXT_OFFSET * 2):
 					selected_text = crank_text
-			#battle_scene.crank_selected(crank_text)
+			
+			await get_tree().create_timer(WAIT_SEE_TIME).timeout
+			battle_scene.crank_selected(selected_text)
 	)
 
 
