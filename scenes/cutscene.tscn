@@ -4,7 +4,9 @@
 [ext_resource type="FontFile" uid="uid://u2y7my0ljbtr" path="res://assets/fonts/radical_font.ttf" id="1_edmg7"]
 [ext_resource type="Texture2D" uid="uid://c14223aae5g8k" path="res://assets/misc/cutscenes/PA-start_1.png" id="2_fs8wb"]
 [ext_resource type="Texture2D" uid="uid://canbep2g1kpve" path="res://assets/misc/cutscenes/PA-start_2.png" id="3_bb0yx"]
+[ext_resource type="Texture2D" uid="uid://bhp0werpuqybd" path="res://assets/misc/cutscenes/PA-fake_end_1.png" id="3_d18fx"]
 [ext_resource type="Texture2D" uid="uid://cmdrcwmk5iq2r" path="res://assets/misc/cutscenes/PA-start_3.png" id="4_3ptll"]
+[ext_resource type="Texture2D" uid="uid://j73v55scfhxb" path="res://assets/misc/cutscenes/PA-fake_end_2.png" id="4_75brc"]
 [ext_resource type="Texture2D" uid="uid://ork870kn6p0y" path="res://assets/misc/cutscenes/PA-start_4.png" id="5_d18fx"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_h7skt"]
@@ -14,7 +16,13 @@ animations = [{
 "name": &"end",
 "speed": 5.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_d18fx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_75brc")
+}],
 "loop": 1,
 "name": &"fake_end",
 "speed": 5.0
@@ -59,4 +67,4 @@ autowrap_mode = 2
 [node name="CutsceneArt" type="AnimatedSprite2D" parent="." unique_id=1493098511]
 position = Vector2(950, 421)
 sprite_frames = SubResource("SpriteFrames_h7skt")
-animation = &"start"
+animation = &"fake_end"
