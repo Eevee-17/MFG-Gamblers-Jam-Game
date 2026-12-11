@@ -101,15 +101,15 @@ position = Vector2(20, 379)
 texture = ExtResource("14_xt7r6")
 
 [node name="2" type="Sprite2D" parent="." unique_id=1900940485]
-position = Vector2(72, 325)
+position = Vector2(57, 337)
 texture = ExtResource("15_pjll2")
 
 [node name="3" type="Sprite2D" parent="." unique_id=900243203]
-position = Vector2(116, 274)
+position = Vector2(108, 280)
 texture = ExtResource("16_53o4m")
 
 [node name="4" type="Sprite2D" parent="." unique_id=23116070]
-position = Vector2(157, 218)
+position = Vector2(147, 225)
 texture = ExtResource("17_sgjit")
 
 [node name="5" type="Sprite2D" parent="." unique_id=1452298768]
@@ -125,7 +125,7 @@ position = Vector2(118, -7)
 texture = ExtResource("20_ggpxt")
 
 [node name="8" type="Sprite2D" parent="." unique_id=1953560431]
-position = Vector2(122, -71)
+position = Vector2(123, -65)
 texture = ExtResource("21_47wy2")
 
 [node name="9" type="Sprite2D" parent="." unique_id=2137828233]
