@@ -9,6 +9,7 @@ var CUTSCENE_EXIT_SCENE_PATHS = [
 ]
 
 var cutscene_num
+var bar_level
 
 
 func _ready() -> void:
@@ -17,3 +18,4 @@ func _ready() -> void:
 
 func reset():
 	cutscene_num = 0
+	bar_level = 0
