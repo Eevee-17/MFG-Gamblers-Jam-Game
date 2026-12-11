@@ -33,7 +33,7 @@ var CUTSCENE_TEXT = [
 	],
 	[ # fake end
 		[
-			"Cithara did it; the treasure had revealed!",
+			"Cithara did it; the treasure had been revealed!",
 			"Running to the treasure, the shiny, most golden guitar ever laid eyes upon...",
 		],
 		[
@@ -47,7 +47,7 @@ var CUTSCENE_TEXT = [
 		],
 		[
 			"Cithara takes a look at the guitar in hand, and there, a faint glow starts to appear!",
-			"The magic. The true magic was in the guitar all along; it just needed to be shown light throughout love and determination.",
+			"The magic, the true magic, was in the guitar all along; it just needed to be shown light through love and determination.",
 		],
 		[
 			"Cithara Silverrock, for glory and rock!",

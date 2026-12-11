@@ -375,6 +375,7 @@ sprite_frames = SubResource("SpriteFrames_ytj6p")
 autoplay = "default"
 
 [node name="Crank" parent="UI" unique_id=1209922422 instance=ExtResource("26_d7qte")]
+visible = false
 position = Vector2(967, 549)
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1775335719]

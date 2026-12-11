@@ -49,6 +49,7 @@ func move_scroll(to_top, time):
 
 func _on_start_button_pressed() -> void:
 	GlobalState.reset()
+	GlobalState.next_level()
 
 
 func _on_options_button_pressed() -> void:

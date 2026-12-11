@@ -170,7 +170,7 @@ func _process(delta: float) -> void:
 	if (finish_battle): # wrap up the battle once the player wins
 		var player_path_progress = player_path_follower.progress_ratio + PLAYER_RUN_PATH_SPEED * delta
 		if (player_path_progress >= 1.0):
-			get_tree().quit()
+			GlobalState.next_level()
 		else:
 			player_path_follower.progress_ratio = player_path_progress
 	
@@ -222,6 +222,7 @@ func damage_done_to_enemies(enemy_list):
 		change_state(State.PLAYER_FINISHING_BATTLE)
 		print("all enemies killed")
 		finish_battle = true
+		GlobalState.player_hp = player.current_health
 		player.get_node("HealthBar").hide()
 	change_state(State.ENEMY_ATTACKING)
 	enemy_handler.enemy_attack()

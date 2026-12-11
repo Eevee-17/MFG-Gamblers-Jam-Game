@@ -11,7 +11,10 @@ var battle_scene
 
 func _ready() -> void:
 	hp_bar = get_node("HealthBar")
-	current_health = max_health
+	if (GlobalState.player_hp < 0):
+		current_health = max_health
+	else:
+		current_health = GlobalState.player_hp
 	hp_bar.update(current_health, max_health)
 	battle_scene = get_parent().get_parent().get_parent()
 	
@@ -29,6 +32,7 @@ func damage(attack_damage, dont_signal_back := false):
 	hp_bar.update(current_health, max_health)
 	
 	if (current_health <= 0):
+		current_health = 0
 		hp_bar.update(0, max_health)
 		die()
 
