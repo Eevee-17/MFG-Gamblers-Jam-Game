@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/snd_poketrans.ogg-199e5221f4878d04133230c8a84
 [params]
 
 loop=false
-loop_offset=0
-bpm=0
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4

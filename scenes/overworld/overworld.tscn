@@ -50,7 +50,6 @@ shape = SubResource("WorldBoundaryShape2D_6213m")
 texture = ExtResource("3_662u0")
 script = ExtResource("4_662u0")
 transition_rect = NodePath("../CanvasLayer/ColorRect")
-next_scene_path = "uid://cg2wce7r4hcpr"
 transition_sound = ExtResource("6_lvsx0")
 
 [node name="PokeTrans" type="AudioStreamPlayer2D" parent="Sprite2D" unique_id=811147088]
@@ -63,7 +62,6 @@ position = Vector2(1920, 0)
 texture = ExtResource("3_662u0")
 script = ExtResource("4_662u0")
 transition_rect = NodePath("../CanvasLayer/ColorRect")
-next_scene_path = "uid://cg2wce7r4hcpr"
 transition_sound = ExtResource("6_lvsx0")
 
 [node name="PokeTrans" type="AudioStreamPlayer2D" parent="Sprite2D2" unique_id=1038982652]
