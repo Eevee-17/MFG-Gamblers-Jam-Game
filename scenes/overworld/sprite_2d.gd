@@ -70,6 +70,7 @@ func _trigger_stripe_transition() -> void:
 	transition_rect.visible = true
 
 	if sfx_player and transition_sound:
+		sfx_player.volume_db = 20
 		sfx_player.stream = transition_sound
 		sfx_player.play()
 

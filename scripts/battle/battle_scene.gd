@@ -170,7 +170,7 @@ func _process(delta: float) -> void:
 	if (finish_battle): # wrap up the battle once the player wins
 		var player_path_progress = player_path_follower.progress_ratio + PLAYER_RUN_PATH_SPEED * delta
 		if (player_path_progress >= 1.0):
-			GlobalState.next_level()
+			get_node("TransitionLayer/Fade").fade_out_end()
 		else:
 			player_path_follower.progress_ratio = player_path_progress
 	

@@ -27,7 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://tk6q8mq0p0d0" path="res://assets/ui/buttons/shredit_1.png" id="23_vwcfl"]
 [ext_resource type="Texture2D" uid="uid://cf563nkbedhxm" path="res://assets/ui/buttons/shredit_2.png" id="24_nqid7"]
 [ext_resource type="PackedScene" uid="uid://b6xuug5mf5rso" path="res://scenes/battle/crank.tscn" id="26_d7qte"]
-[ext_resource type="Script" uid="uid://ded8jiqwxsy5y" path="res://scenes/overworld/color_rect.gd" id="27_73faq"]
+[ext_resource type="Script" uid="uid://ded8jiqwxsy5y" path="res://scripts/battle/fade_scene.gd" id="27_73faq"]
 [ext_resource type="AudioStream" uid="uid://knqywfj36i1f" path="res://assets/sounds/sound_effects/snd_pickslide.ogg" id="27_ceb08"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mjiip"]
@@ -389,10 +389,10 @@ volume_db = 10.0
 [node name="OverlayLayer" type="CanvasLayer" parent="." unique_id=1345167877]
 layer = 5
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=769478529]
+[node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=769478529]
 layer = 55
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=606617157]
+[node name="Fade" type="ColorRect" parent="TransitionLayer" unique_id=606617157]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
