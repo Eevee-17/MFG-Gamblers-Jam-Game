@@ -3,9 +3,9 @@ extends Node
 
 
 var CUTSCENE_EXIT_SCENE_PATHS = [
-	"res://scenes/title_screen/title_screen.tscn",
-	"res://scenes/title_screen/title_screen.tscn",
-	"res://scenes/title_screen/title_screen.tscn",
+	"res://scenes/debug_menu.tscn",
+	"res://scenes/debug_menu.tscn",
+	"res://scenes/debug_menu.tscn",
 ]
 
 var cutscene_num
