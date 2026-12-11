@@ -10,10 +10,6 @@ func _ready() -> void:
 		get_child(i).hide()
 
 
-func _process(delta: float) -> void:
-	pass
-
-
 func increase_level(increase_amount):
 	var prev_level = self.frame
 	if (self.frame < 11):

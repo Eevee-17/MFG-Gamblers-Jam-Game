@@ -58,6 +58,7 @@ var music
 var enemies_selected
 var overlay_layer
 var attack_animation_followers
+var bar_max_sound
 
 var shred_it_damage = 0
 
@@ -148,6 +149,7 @@ func _ready() -> void:
 	overlay_layer = get_node("OverlayLayer")
 	player_dead = false
 	attack_animation_followers = get_node("AttackAnimations").get_children().map(func(attack_path): return attack_path.get_child(0))
+	bar_max_sound = get_node("BarMaxSound")
 	
 	change_state(State.SELECT_ACTION)
 
@@ -191,7 +193,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		
 		# create note of random pitch and play it
 		var note = AudioStreamPlayer.new()
-		note.volume_db = -9.0
+		note.volume_db = 4.0
 		note.stream = note_sample
 		note.pitch_scale = SAMPLE_PITCH_SCALES[randi_range(0, len(SAMPLE_PITCH_SCALES) - 1)]
 		add_child(note)
@@ -301,6 +303,8 @@ func done_selecting_enemies(new_enemies_selected):
 
 
 func _on_bar_eleven() -> void:
+	bar_max_sound.play()
+	
 	# flash screen white
 	var flash = ColorRect.new()
 	flash.set_anchors_preset(Control.PRESET_FULL_RECT)

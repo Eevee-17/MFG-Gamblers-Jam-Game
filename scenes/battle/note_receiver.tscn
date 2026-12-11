@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://4hdmv85fp5qu"]
 
 [ext_resource type="Script" uid="uid://bw8nic5hxvovk" path="res://scripts/battle/note_receiver.gd" id="1_vcbbx"]
-[ext_resource type="AudioStream" uid="uid://4uq6giate3cb" path="res://assets/sounds/samples/OVDRV60A.wav" id="2_067ot"]
+[ext_resource type="AudioStream" uid="uid://ekainxetkeog" path="res://assets/sounds/samples/snd_rockguitar.wav" id="2_hkmyc"]
 
 [node name="NoteReceiver" type="Control" unique_id=979698377]
 layout_mode = 3
@@ -19,5 +19,5 @@ offset_bottom = 16.0
 color = Color(0.32941177, 0.6862745, 1, 0.37254903)
 
 [node name="SamplePlayer" type="AudioStreamPlayer" parent="." unique_id=1518321805]
-stream = ExtResource("2_067ot")
-volume_db = -10.0
+stream = ExtResource("2_hkmyc")
+volume_db = 6.0

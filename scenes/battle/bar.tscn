@@ -94,7 +94,7 @@ sprite_frames = SubResource("SpriteFrames_ytj6p")
 animation = &"bar"
 script = ExtResource("13_cmq8q")
 
-[node name="0" type="Node2D" parent="." unique_id=383836638]
+[node name="0" type="Node2D" parent="." unique_id=1226993613]
 
 [node name="1" type="Sprite2D" parent="." unique_id=1772050337]
 position = Vector2(20, 379)
