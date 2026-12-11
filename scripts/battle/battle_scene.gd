@@ -96,6 +96,8 @@ func change_state(s):
 			if (bar.get_level() == 11):
 				fade_in_button(shred_it_button, BUTTON_FADE_LENGTH)
 		State.SELECT_ENEMIES:
+			fade_out_button(shred_it_button, BUTTON_FADE_LENGTH)
+			
 			fade_out_button(action_buttons[0], BUTTON_FADE_LENGTH)
 			fade_out_button(action_buttons[1], BUTTON_FADE_LENGTH)
 			fade_out_button(action_buttons[2], BUTTON_FADE_LENGTH)
