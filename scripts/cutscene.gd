@@ -4,12 +4,14 @@ extends Node2D
 var FADE_TIME = 0.2
 var EXIT_FADE_TIME = 0.5
 var WAIT_BEFORE_CUTSCENE = 0.0
+var TIME_BEFORE_HINT = 10.0
 
 var cutscene_frame = 0
 var cutscene_text_in_frame = 0
 var cutscene_text
 var cutscene_art
-var cutscene_started = false
+var click_hint
+var time_since_last_click
 var disable_click = false
 
 var CUTSCENE_TEXT = [
@@ -36,7 +38,6 @@ var CUTSCENE_TEXT = [
 		],
 		[
 			"Cithara reaches out, eyes glistening as...",
-			"",
 		],
 	],
 	[ # end
@@ -58,6 +59,10 @@ var CUTSCENE_TEXT = [
 func _ready() -> void:
 	cutscene_text = get_node("CutsceneText")
 	cutscene_art = get_node("CutsceneArt")
+	click_hint = get_node("ClickHint")
+	click_hint.modulate.a = 0.0
+	
+	time_since_last_click = 0
 	
 	# reset cutscene
 	cutscene_text.text = ""
@@ -73,12 +78,28 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	time_since_last_click += delta
+	
 	if (Input.is_action_just_pressed("LeftClick") and !disable_click):
 		next_frame()
+		time_since_last_click = 0
+		
+		var fade_out_tween = create_tween()
+		fade_out_tween.set_trans(Tween.TRANS_SINE)
+		fade_out_tween.set_ease(Tween.EASE_OUT)
+		fade_out_tween.tween_property(click_hint, "modulate:a", 0.0, FADE_TIME)
+	
+	if (time_since_last_click > TIME_BEFORE_HINT and click_hint.modulate.a == 0.0):
+		var fade_in_tween = create_tween()
+		fade_in_tween.set_trans(Tween.TRANS_SINE)
+		fade_in_tween.set_ease(Tween.EASE_OUT)
+		fade_in_tween.tween_property(click_hint, "modulate:a", 1.0, FADE_TIME)
 
 
 func display_scene():
 	disable_click = true
+	cutscene_art.animation = str(GlobalState.cutscene_num)
+	
 	var fade_out_tween = create_tween()
 	fade_out_tween.set_trans(Tween.TRANS_SINE)
 	fade_out_tween.set_ease(Tween.EASE_OUT)
@@ -125,7 +146,8 @@ func end_cutscene():
 	disable_click = true
 	
 	GlobalState.cutscene_num += 1
-	cutscene_started = false
+	cutscene_text_in_frame = 0
+	cutscene_frame = 0
 	
 	var fade_out_tween = create_tween().set_parallel(true)
 	fade_out_tween.set_trans(Tween.TRANS_SINE)
