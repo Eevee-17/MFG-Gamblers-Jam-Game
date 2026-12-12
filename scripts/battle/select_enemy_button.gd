@@ -8,8 +8,8 @@ extends Button
 @export var icon_selected_hover: AnimatedTexture
 @export var icon_selected_pressed: AnimatedTexture
 
-var UNSELECTED_TEXT = "Select Enemy"
-var SELECTED_TEXT = "Enemy Selected"
+@export var UNSELECTED_TEXT = "Select Enemy"
+@export var SELECTED_TEXT = "Enemy Selected"
 
 var is_button_down = false
 var selected = false

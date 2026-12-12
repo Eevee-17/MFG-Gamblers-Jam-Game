@@ -10,7 +10,7 @@ var battle_scene
 var finish_selecting_button
 var attacking = false
 var initial_enemy_count
-var enemies_responded_as_done = [false, false, false]
+var enemies_responded_as_done = [false, false, false, false]
 var select_enemies_button_bottom_y
 var select_enemies_button_top_y
 
@@ -28,19 +28,39 @@ func _ready() -> void:
 			
 			remove_child(enemy_paths_to_handle[2])
 			enemy_paths_to_handle[2].queue_free()
+			
+			remove_child(enemy_paths_to_handle[3])
+			enemy_paths_to_handle[3].queue_free()
 		4:
 			remove_child(enemy_paths_to_handle[2])
 			enemy_paths_to_handle[2].queue_free()
+			
+			remove_child(enemy_paths_to_handle[3])
+			enemy_paths_to_handle[3].queue_free()
 		6:
 			remove_child(enemy_paths_to_handle[2])
 			enemy_paths_to_handle[2].queue_free()
+			
+			remove_child(enemy_paths_to_handle[3])
+			enemy_paths_to_handle[3].queue_free()
 		8:
 			remove_child(enemy_paths_to_handle[1])
 			enemy_paths_to_handle[1].queue_free()
+			
+			remove_child(enemy_paths_to_handle[3])
+			enemy_paths_to_handle[3].queue_free()
 		10:
-			pass # all three >:)
-		11: # FIXME: boss fight?
-			pass # FIXME: for boss fight, would want to remove all enemies and add in boss?
+			remove_child(enemy_paths_to_handle[3])
+			enemy_paths_to_handle[3].queue_free()
+		11:
+			remove_child(enemy_paths_to_handle[0])
+			enemy_paths_to_handle[0].queue_free()
+			
+			remove_child(enemy_paths_to_handle[1])
+			enemy_paths_to_handle[1].queue_free()
+			
+			remove_child(enemy_paths_to_handle[2])
+			enemy_paths_to_handle[2].queue_free()
 	
 	enemies = get_enemies_list()
 	
@@ -120,7 +140,7 @@ func enemy_attack():
 
 
 func damage_many(enemies_selected, attack_damage, dont_split_damage := false):
-	enemies_responded_as_done = [false, false, false]
+	enemies_responded_as_done = [false, false, false, false]
 	enemies = get_enemies_list()
 	
 	var selected_count = 0
@@ -196,3 +216,7 @@ func _on_finish_selecting_button_pressed() -> void:
 	move_scroll(true)
 	
 	battle_scene.done_selecting_enemies(enemies_selected)
+
+
+func _on_boss_done_with_damage_or_death() -> void:
+	enemies_responded_as_done[3] = true
