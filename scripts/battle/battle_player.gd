@@ -22,7 +22,7 @@ func _ready() -> void:
 	hp_bar.show()
 
 
-func damage(attack_damage, dont_signal_back := false):
+func damage(attack_damage):
 	var damage_popup = damage_popup_scene.instantiate()
 	damage_popup.set_player_font()
 	damage_popup.set_amount(-attack_damage)
@@ -35,6 +35,16 @@ func damage(attack_damage, dont_signal_back := false):
 		current_health = 0
 		hp_bar.update(0, max_health)
 		die()
+
+
+func heal(heal_amount):
+	var damage_popup = damage_popup_scene.instantiate()
+	damage_popup.set_player_font()
+	damage_popup.set_amount(heal_amount)
+	add_child(damage_popup)
+	
+	current_health = min(current_health + heal_amount, max_health)
+	hp_bar.update(current_health, max_health)
 
 
 func die():

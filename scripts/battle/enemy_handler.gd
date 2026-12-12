@@ -172,6 +172,14 @@ func damage_many(enemies_selected, attack_damage, dont_split_damage := false):
 	battle_scene.damage_done_to_enemies(enemies) # TODO: make sure this only gets called after all enemies would have died or been damaged
 
 
+func heal_one(heal_amount):
+	enemies = get_enemies_list()
+	
+	enemies[0].heal(heal_amount)
+	
+	battle_scene.damage_done_to_enemies(enemies)
+
+
 func get_if_enemies_existing():
 	enemies = get_enemies_list()
 	

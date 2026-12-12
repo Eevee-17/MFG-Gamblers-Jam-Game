@@ -74,7 +74,6 @@ func change_enemy_type(id):
 		enemy_type_id = "boss"
 	
 	self.play(enemy_type_id + "_idle")
-	print(self, " idle")
 	max_health = randi_range(MAX_HEALTH_RANGES[enemy_type_id][0], MAX_HEALTH_RANGES[enemy_type_id][1])
 	current_health = max_health
 	hp_bar.update(current_health, max_health)
@@ -96,7 +95,6 @@ func _process(delta: float) -> void:
 
 func damage(attack_damage):
 	self.play(enemy_type_id + "_hit")
-	print(self, " hit")
 	var damage_popup = damage_popup_scene.instantiate()
 	damage_popup.set_enemy_font()
 	damage_popup.set_amount(-attack_damage)
@@ -115,6 +113,16 @@ func damage(attack_damage):
 		await get_tree().create_timer(HOLD_HIT_ANIMATION_TIME).timeout
 		if (self.animation == enemy_type_id + "_hit"):
 			self.play(enemy_type_id + "_idle")
+
+
+func heal(heal_amount):
+	var damage_popup = damage_popup_scene.instantiate()
+	damage_popup.set_enemy_font()
+	damage_popup.set_amount(heal_amount)
+	add_child(damage_popup)
+	
+	current_health = min(current_health + heal_amount, max_health)
+	hp_bar.update(current_health, max_health)
 
 
 func die():
@@ -152,7 +160,6 @@ func prepare_attack():
 
 func attack():
 	self.play(enemy_type_id + "_attack")
-	print(self, " attack")
 	
 	var use_attack = prepped_attack
 	prepped_attack = prepare_attack()
@@ -161,7 +168,6 @@ func attack():
 
 func attack_done():
 	self.play(enemy_type_id + "_idle")
-	print(self, " idle")
 
 
 func is_selected():
