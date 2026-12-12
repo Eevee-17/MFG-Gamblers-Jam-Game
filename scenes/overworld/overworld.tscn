@@ -10,7 +10,9 @@
 [ext_resource type="Script" uid="uid://crwbgarok25wx" path="res://scenes/overworld/stick_spawner.gd" id="7_0wbp6"]
 [ext_resource type="AudioStream" uid="uid://c1p1hovl3i08r" path="res://assets/sounds/music/mus_forestrun.ogg" id="7_lia7k"]
 [ext_resource type="Texture2D" uid="uid://pbab6owt71ad" path="res://assets/characters/enemies/CA-basic.png" id="9_lia7k"]
+[ext_resource type="Texture2D" uid="uid://cimjgeo7odm5q" path="res://assets/environment/rock.png" id="10_5tehe"]
 [ext_resource type="Texture2D" uid="uid://l82xkupcuvlf" path="res://assets/environment/rifforia_front_1.png" id="11_6hgi4"]
+[ext_resource type="Texture2D" uid="uid://bt2dbe14n833" path="res://assets/environment/cannycan.png" id="11_hxnvt"]
 [ext_resource type="Script" uid="uid://cl8dfkgs6vvwb" path="res://scenes/overworld/rifforia_front_1.gd" id="12_5tehe"]
 [ext_resource type="Texture2D" uid="uid://w1dka0041772" path="res://assets/environment/rifforia_front_2.png" id="13_hxnvt"]
 
@@ -55,7 +57,6 @@ shape = SubResource("WorldBoundaryShape2D_6213m")
 texture = ExtResource("3_662u0")
 script = ExtResource("4_662u0")
 transition_rect = NodePath("../CanvasLayer/ColorRect")
-next_scene_path = "uid://cg2wce7r4hcpr"
 transition_sound = ExtResource("6_lvsx0")
 
 [node name="RUN" type="AudioStreamPlayer" parent="Sprite2D" unique_id=990865300]
@@ -72,7 +73,6 @@ position = Vector2(1920, 0)
 texture = ExtResource("3_662u0")
 script = ExtResource("4_662u0")
 transition_rect = NodePath("../CanvasLayer/ColorRect")
-next_scene_path = "uid://cg2wce7r4hcpr"
 transition_sound = ExtResource("6_lvsx0")
 
 [node name="PokeTrans" type="AudioStreamPlayer2D" parent="Sprite2D2" unique_id=1038982652]
@@ -103,7 +103,7 @@ grow_vertical = 2
 
 [node name="StickSpawner" type="Node2D" parent="." unique_id=1562100648]
 script = ExtResource("7_0wbp6")
-prop_texture = ExtResource("5_dhsp4")
+prop_textures = Array[Texture2D]([ExtResource("10_5tehe"), ExtResource("11_hxnvt")])
 spawn_chance = 0.4
 
 [node name="centerguysprite" type="Sprite2D" parent="." unique_id=465172254]

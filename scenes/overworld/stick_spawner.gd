@@ -1,6 +1,6 @@
 extends Node2D
 
-@export var prop_texture: Texture2D
+@export var prop_textures: Array[Texture2D] = []
 @export var scroll_speed: float = 1350.0
 @export_range(0.0, 1.0, 0.05) var spawn_chance: float = 0.45
 @export var check_interval: float = 1.5
@@ -14,7 +14,7 @@ func _process(delta: float) -> void:
 	_timer += delta
 	if _timer >= check_interval:
 		_timer = 0.0
-		if prop_texture != null and randf() <= spawn_chance:
+		if _has_valid_textures() and randf() <= spawn_chance:
 			_spawn_prop()
 
 	var left_edge_x := _get_screen_left_x()
@@ -30,9 +30,19 @@ func _process(delta: float) -> void:
 			prop.queue_free()
 			_active_props.remove_at(i)
 
+func _has_valid_textures() -> bool:
+	for tex in prop_textures:
+		if tex != null:
+			return true
+	return false
+
 func _spawn_prop() -> void:
+	var valid_textures := prop_textures.filter(func(tex: Texture2D) -> bool: return tex != null)
+	if valid_textures.is_empty():
+		return
+
 	var prop := Sprite2D.new()
-	prop.texture = prop_texture
+	prop.texture = valid_textures.pick_random()
 	add_child(prop)
 	prop.global_position = Vector2(_get_screen_right_x() + spawn_margin_x, bottom_y)
 	_active_props.append(prop)
