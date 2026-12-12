@@ -172,7 +172,7 @@ frame_0/texture = ExtResource("17_y58ci")
 
 [node name="Boss" type="AnimatedSprite2D" unique_id=1167809214]
 sprite_frames = SubResource("SpriteFrames_gxgyr")
-animation = &"0_attack"
+animation = &"boss_idle"
 script = ExtResource("5_j3mxa")
 is_boss = true
 damage_popup_scene = ExtResource("6_uxu66")
