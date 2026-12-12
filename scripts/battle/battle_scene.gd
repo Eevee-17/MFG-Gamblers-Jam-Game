@@ -491,9 +491,9 @@ func _on_note_select_finish(attack_damage: float, success: float) -> void:
 		if (enemies_selected[enemy_i]):
 			if (success < 0.5):
 				attack_animation_followers[enemy_i].set_weak()
-			if (success < 1.0):
+			elif (success < 1.0):
 				attack_animation_followers[enemy_i].set_normal()
-			if (success >= 1.0):
+			elif (success >= 1.0):
 				attack_animation_followers[enemy_i].set_strong()
 			
 			await attack_animation_followers[enemies[enemy_i].get_enemy_i()].go(false)
