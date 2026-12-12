@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://epoh6nl4261j"
-path="res://.godot/imported/power_chord_2.png-3b0dc14338129012e2290231e10bfb09.ctex"
+uid="uid://bh432h4gs1wbj"
+path="res://.godot/imported/power_chord_2_black.png-174ee44f8d5ebd4884e85c8132e8b4d2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/misc/tips/power_chord_2.png"
-dest_files=["res://.godot/imported/power_chord_2.png-3b0dc14338129012e2290231e10bfb09.ctex"]
+source_file="res://assets/misc/tips/power_chord_2_black.png"
+dest_files=["res://.godot/imported/power_chord_2_black.png-174ee44f8d5ebd4884e85c8132e8b4d2.ctex"]
 
 [params]
 
