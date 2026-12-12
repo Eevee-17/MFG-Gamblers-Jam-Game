@@ -22,7 +22,7 @@ var ATTACK_NOTESETS = {
 	],
 }
 var ATTACK_NOTE_DAMAGE_RANGES = {
-	"pluck": [7, 12],
+	"pluck": [6, 10],
 	"power_chord": [4, 9],
 }
 
