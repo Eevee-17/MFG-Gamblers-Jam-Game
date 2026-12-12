@@ -42,7 +42,7 @@ var CUTSCENE_TEXT = [
 	],
 	[ # end
 		[
-			"And so, what remained were the bits and pieces scattered into the wind. The legendary shredder was nothing but a ruse.",
+			"And so, what remained were the bits and pieces scattered into the wind. The legendary shredder was nothing but a trap.",
 			"The treasure seemed too good to be true; the tale had been faulty.",
 		],
 		[

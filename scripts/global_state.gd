@@ -23,7 +23,7 @@ func reset():
 	cutscene_num = 0
 	bar_level = 0
 	player_hp = -1
-	level = 0
+	level = 7
 	tip_to_play = "overworld"
 
 

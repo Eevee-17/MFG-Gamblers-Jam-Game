@@ -1,15 +1,24 @@
 [gd_scene format=3 uid="uid://bk2u77u68p6r1"]
 
+[ext_resource type="Texture2D" uid="uid://bxufxofxuk3jf" path="res://assets/characters/enemies/hi-clat_atk.png" id="1_8n1mj"]
 [ext_resource type="Texture2D" uid="uid://pbab6owt71ad" path="res://assets/characters/enemies/CA-basic.png" id="1_ayk16"]
 [ext_resource type="Texture2D" uid="uid://7v8ep1am8s4r" path="res://assets/characters/boss/CA-boss.png" id="1_puih5"]
 [ext_resource type="Texture2D" uid="uid://by1nq8jemux6d" path="res://assets/characters/enemies/CA-noise.png" id="2_awvlb"]
+[ext_resource type="Texture2D" uid="uid://mqbg2bqxbw6l" path="res://assets/characters/enemies/hi-clat_hurt.png" id="2_t0v8r"]
 [ext_resource type="Texture2D" uid="uid://c6nbx72ysmkoj" path="res://assets/characters/enemies/CA-shutter.png" id="3_eho3f"]
+[ext_resource type="Texture2D" uid="uid://3bw7qctlmmgf" path="res://assets/characters/enemies/hi-clat_idle.png" id="3_k5ujw"]
 [ext_resource type="Texture2D" uid="uid://b60sqc4cblxau" path="res://assets/characters/enemies/CA-wave.png" id="4_7frkt"]
+[ext_resource type="Texture2D" uid="uid://cuv86bqv1xd8w" path="res://assets/characters/enemies/raddie_atk.png" id="4_t5wra"]
+[ext_resource type="Texture2D" uid="uid://0o2agt3shdrw" path="res://assets/characters/enemies/raddie_hurt.png" id="5_i6s5n"]
 [ext_resource type="Script" uid="uid://da3talq11k4ux" path="res://scripts/battle/battle_enemy.gd" id="5_j3mxa"]
 [ext_resource type="PackedScene" uid="uid://3vc8ulas0by6" path="res://scenes/battle/damage_popup.tscn" id="6_uxu66"]
+[ext_resource type="Texture2D" uid="uid://cpquwglftcbhg" path="res://assets/characters/enemies/raddie_idle.png" id="6_uyp7u"]
 [ext_resource type="PackedScene" uid="uid://dwuhvvfpi5wnx" path="res://scenes/battle/health_bar.tscn" id="7_lq0ot"]
+[ext_resource type="Texture2D" uid="uid://g5nr1t6xtcx" path="res://assets/characters/enemies/stylo_atk.png" id="7_y58ci"]
 [ext_resource type="Texture2D" uid="uid://c7g810r8txs8a" path="res://assets/ui/buttons/flame_button_1.png" id="8_6f4eh"]
+[ext_resource type="Texture2D" uid="uid://dh43xdwfsmq3e" path="res://assets/characters/enemies/stylo_hurt.png" id="8_whu6t"]
 [ext_resource type="Texture2D" uid="uid://k43awi1ron0f" path="res://assets/ui/buttons/flame_button_2.png" id="9_mw3i4"]
+[ext_resource type="Texture2D" uid="uid://bkuq5evkn6pic" path="res://assets/characters/enemies/stylo_idle.png" id="9_ybeaw"]
 [ext_resource type="Shader" uid="uid://dx5ll6wedp0xy" path="res://shaders/shake.gdshader" id="10_u1f5b"]
 [ext_resource type="Texture2D" uid="uid://c631ove2fs4kr" path="res://assets/ui/buttons/enemy_select.png" id="11_8n1mj"]
 [ext_resource type="Script" uid="uid://owdpua41qrys" path="res://scripts/battle/select_enemy_button.gd" id="12_t0v8r"]
@@ -19,15 +28,103 @@
 [ext_resource type="Texture2D" uid="uid://dpddxa2dxqjh6" path="res://assets/ui/buttons/enemy_selected_hover.png" id="16_uyp7u"]
 [ext_resource type="Texture2D" uid="uid://capntk0ls50l7" path="res://assets/ui/buttons/enemy_selected_clicked.png" id="17_y58ci"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_h7skt"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_gxgyr"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8n1mj")
+}],
+"loop": 1,
+"name": &"0_attack",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_t0v8r")
+}],
+"loop": 1,
+"name": &"0_hit",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_k5ujw")
+}],
+"loop": 1,
+"name": &"0_idle",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_t5wra")
+}],
+"loop": 1,
+"name": &"1_attack",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_i6s5n")
+}],
+"loop": 1,
+"name": &"1_hit",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_uyp7u")
+}],
+"loop": 1,
+"name": &"1_idle",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_y58ci")
+}],
+"loop": 1,
+"name": &"2_attack",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_whu6t")
+}],
+"loop": 1,
+"name": &"2_hit",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_ybeaw")
+}],
+"loop": 1,
+"name": &"2_idle",
+"speed": 5.7
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_puih5")
 }],
 "loop": 1,
-"name": &"boss",
-"speed": 5.0
+"name": &"boss_attack",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_puih5")
+}],
+"loop": 1,
+"name": &"boss_hit",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_puih5")
+}],
+"loop": 1,
+"name": &"boss_idle",
+"speed": 5.7
 }, {
 "frames": [{
 "duration": 1.0,
@@ -95,8 +192,8 @@ speed_scale = 5.7
 frame_0/texture = ExtResource("17_y58ci")
 
 [node name="Boss" type="AnimatedSprite2D" unique_id=1167809214]
-sprite_frames = SubResource("SpriteFrames_h7skt")
-animation = &"boss"
+sprite_frames = SubResource("SpriteFrames_gxgyr")
+animation = &"boss_idle"
 script = ExtResource("5_j3mxa")
 is_boss = true
 damage_popup_scene = ExtResource("6_uxu66")

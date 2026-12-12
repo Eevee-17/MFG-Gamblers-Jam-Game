@@ -97,7 +97,13 @@ point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_ceb08"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 697, -234)
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 581, 227)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_hxyyw"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 708, -256)
 }
 point_count = 2
 
@@ -309,14 +315,14 @@ curve = SubResource("Curve2D_ceb08")
 
 [node name="AttackAnimationFollower" parent="AttackAnimations/AttackEnemy3" unique_id=248328099 instance=ExtResource("11_nqid7")]
 visible = false
-rotation = -0.3239011
+rotation = 0.37246844
 
 [node name="AttackBoss" type="Path2D" parent="AttackAnimations" unique_id=1470345050]
-curve = SubResource("Curve2D_ceb08")
+curve = SubResource("Curve2D_hxyyw")
 
 [node name="AttackAnimationFollower" parent="AttackAnimations/AttackBoss" unique_id=1716265948 instance=ExtResource("11_nqid7")]
 visible = false
-rotation = -0.3239011
+rotation = -0.3469553
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=789540162]
 layer = 2
