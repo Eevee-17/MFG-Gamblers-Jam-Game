@@ -34,6 +34,7 @@
 [ext_resource type="Texture2D" uid="uid://dbnexj61rtlni" path="res://assets/title_screen/wind/sky_blue_3.png" id="28_1makc"]
 [ext_resource type="Shader" uid="uid://dx5ll6wedp0xy" path="res://shaders/shake.gdshader" id="29_1ednl"]
 [ext_resource type="PackedScene" uid="uid://cqo1a2q6dw23h" path="res://scenes/title_screen/title_screen_button.tscn" id="33_1ednl"]
+[ext_resource type="Texture2D" uid="uid://c24a5vmj0bf40" path="res://assets/title_screen/title.png" id="33_v7aim"]
 [ext_resource type="PackedScene" uid="uid://u331hgvgkf8x" path="res://scenes/title_screen/credits_scroll.tscn" id="35_ynj2y"]
 [ext_resource type="PackedScene" uid="uid://c51mpctg6x7nq" path="res://scenes/title_screen/options_scroll.tscn" id="36_lpant"]
 
@@ -4960,6 +4961,10 @@ autoplay = "default"
 frame = 1
 frame_progress = 0.9821435
 
+[node name="Title" type="Sprite2D" parent="Background" unique_id=1875385840]
+position = Vector2(386, -320)
+texture = ExtResource("33_v7aim")
+
 [node name="TitleMenu" type="Sprite2D" parent="." unique_id=1393484667]
 position = Vector2(1539, 751)
 texture = ExtResource("4_j12ko")
@@ -4993,6 +4998,7 @@ offset_bottom = 301.0
 text = "EXIT"
 
 [node name="PopupLayer" type="CanvasLayer" parent="." unique_id=1911488488]
+visible = false
 
 [node name="PopupBackground" type="ColorRect" parent="PopupLayer" unique_id=1592824008]
 anchors_preset = 15

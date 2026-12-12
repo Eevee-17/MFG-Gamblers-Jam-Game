@@ -22,6 +22,8 @@ func _ready() -> void:
 	popup_layer = get_node("PopupLayer")
 	popup_background = popup_layer.get_node("PopupBackground")
 	
+	popup_layer.show()
+	
 	credits_scroll = popup_layer.get_node("CreditsScroll")
 	credits_scroll_bottom_y = credits_scroll.position.y
 	credits_scroll_top_y = credits_scroll_bottom_y - credits_scroll.texture.get_height()
