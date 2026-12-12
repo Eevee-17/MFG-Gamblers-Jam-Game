@@ -5,7 +5,7 @@ extends Node
 var CUTSCENE_EXIT_SCENE_PATHS = [
 	"res://scenes/overworld/overworld.tscn",
 	"res://scenes/battle/battle_scene.tscn", # FIXME: should go to boss battle scene? Maybe we can just use the battle scene and spawn the boss instead?
-	"res://scenes/title_screen.tscn", # TODO: what should we give after game is completed?
+	"res://scenes/title_screen/title_screen.tscn", # TODO: what should we give after game is completed?
 ]
 
 var cutscene_num

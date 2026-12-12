@@ -390,6 +390,42 @@ volume_db = 10.0
 [node name="OverlayLayer" type="CanvasLayer" parent="." unique_id=1345167877]
 layer = 5
 
+[node name="AlertBackground" type="ColorRect" parent="OverlayLayer" unique_id=1253183615]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="UnlockedAttack" type="ColorRect" parent="OverlayLayer/AlertBackground" unique_id=243620031]
+layout_mode = 0
+offset_left = 807.0
+offset_top = 537.0
+offset_right = 1307.0
+offset_bottom = 749.0
+
+[node name="Label" type="Label" parent="OverlayLayer/AlertBackground/UnlockedAttack" unique_id=317903031]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 14.0
+offset_right = 475.0
+offset_bottom = 119.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "You figured out a new attack:
+POWER CHORD!"
+horizontal_alignment = 1
+
+[node name="OKButton" type="Button" parent="OverlayLayer/AlertBackground/UnlockedAttack" unique_id=1775057747]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 136.0
+offset_right = 273.0
+offset_bottom = 185.0
+theme_override_font_sizes/font_size = 40
+text = "OK"
+
 [node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=769478529]
 layer = 55
 
@@ -423,3 +459,4 @@ script = ExtResource("27_73faq")
 [connection signal="mouse_exited" from="UI/ActionStation/ShredItButton" to="UI/ActionStation/ShredItButton" method="_on_mouse_exited"]
 [connection signal="pressed" from="UI/ActionStation/ShredItButton" to="." method="_on_shred_it_button_pressed"]
 [connection signal="go_back" from="UI/Crank" to="." method="_on_crank_go_back"]
+[connection signal="pressed" from="OverlayLayer/AlertBackground/UnlockedAttack/OKButton" to="." method="_on_unlocked_attack_ok_button_pressed"]
