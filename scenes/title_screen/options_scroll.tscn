@@ -39,10 +39,27 @@ offset_bottom = 74.0
 max_value = 1.0
 step = 0.01
 
-[node name="NoteVolume" type="Label" parent="Options" unique_id=1890683150]
+[node name="MusicVolume" type="Label" parent="Options" unique_id=576898833]
 offset_top = 110.0
 offset_right = 434.0
 offset_bottom = 161.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_40fpn")
+theme_override_font_sizes/font_size = 55
+text = "Music Volume"
+
+[node name="Slider" type="HSlider" parent="Options/MusicVolume" unique_id=1391754668]
+layout_mode = 0
+offset_top = 58.0
+offset_right = 495.0
+offset_bottom = 74.0
+max_value = 1.0
+step = 0.01
+
+[node name="NoteVolume" type="Label" parent="Options" unique_id=1890683150]
+offset_top = 220.0
+offset_right = 434.0
+offset_bottom = 271.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_40fpn")
 theme_override_font_sizes/font_size = 55
@@ -65,9 +82,9 @@ offset_bottom = 45.0
 text = "Toggle Example"
 
 [node name="SFXVolume" type="Label" parent="Options" unique_id=989163462]
-offset_top = 220.0
+offset_top = 330.0
 offset_right = 434.0
-offset_bottom = 271.0
+offset_bottom = 381.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_40fpn")
 theme_override_font_sizes/font_size = 55
@@ -101,6 +118,7 @@ stream = ExtResource("5_2vg0i")
 bus = &"SFX"
 
 [connection signal="value_changed" from="Options/MasterVolume/Slider" to="." method="_on_master_volume_slider_value_changed"]
+[connection signal="value_changed" from="Options/MusicVolume/Slider" to="." method="_on_music_volume_slider_value_changed"]
 [connection signal="value_changed" from="Options/NoteVolume/Slider" to="." method="_on_note_volume_slider_value_changed"]
 [connection signal="pressed" from="Options/NoteVolume/Button" to="." method="_on_note_example_button_pressed"]
 [connection signal="value_changed" from="Options/SFXVolume/Slider" to="." method="_on_sfx_volume_slider_value_changed"]

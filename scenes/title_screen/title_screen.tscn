@@ -337,6 +337,7 @@ frame_progress = 0.8922031
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=2003695757]
 stream = ExtResource("3_cxcmr")
+bus = &"Music"
 
 [node name="Background" type="Node2D" parent="." unique_id=1027301549]
 position = Vector2(960, 540)

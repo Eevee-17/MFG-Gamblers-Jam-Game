@@ -63,11 +63,13 @@ transition_sound = ExtResource("6_lvsx0")
 [node name="RUN" type="AudioStreamPlayer" parent="Sprite2D" unique_id=990865300]
 stream = ExtResource("7_lia7k")
 autoplay = true
+bus = &"Music"
 
 [node name="PokeTrans" type="AudioStreamPlayer2D" parent="Sprite2D" unique_id=811147088]
 position = Vector2(-1920, 0)
 stream = ExtResource("6_lvsx0")
 volume_db = 20.0
+bus = &"Music"
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1944125532 node_paths=PackedStringArray("transition_rect")]
 position = Vector2(1920, 0)
@@ -80,10 +82,12 @@ transition_sound = ExtResource("6_lvsx0")
 position = Vector2(-1920, 0)
 stream = ExtResource("6_lvsx0")
 volume_db = 20.0
+bus = &"Music"
 
 [node name="RUN" type="AudioStreamPlayer" parent="Sprite2D2" unique_id=2127220226]
 stream = ExtResource("7_lia7k")
 autoplay = true
+bus = &"Music"
 
 [node name="run_bush" type="Sprite2D" parent="." unique_id=743142263]
 position = Vector2(-4.7683716e-07, 0)
