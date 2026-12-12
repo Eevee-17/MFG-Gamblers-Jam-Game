@@ -42,7 +42,6 @@ func _process(delta: float) -> void:
 		self.progress_ratio = new_progress_ratio
 
 
-
 func go(from_enemy):
 	is_enemy_attack = from_enemy
 	attack_sprite.flip_h = is_enemy_attack
