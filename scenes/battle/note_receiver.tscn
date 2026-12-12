@@ -1,22 +1,18 @@
 [gd_scene format=3 uid="uid://4hdmv85fp5qu"]
 
 [ext_resource type="Script" uid="uid://bw8nic5hxvovk" path="res://scripts/battle/note_receiver.gd" id="1_vcbbx"]
+[ext_resource type="Texture2D" uid="uid://d157muvm0xgih" path="res://assets/ui/attack/hitting_key.png" id="2_exnph"]
 [ext_resource type="AudioStream" uid="uid://cm7pfdwlg41rb" path="res://assets/sounds/samples/snd_rockguitar_e.wav" id="2_hkmyc"]
 
 [node name="NoteReceiver" type="Control" unique_id=979698377]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -43.0
-offset_top = -56.0
-offset_right = 45.0
-offset_bottom = 57.0
+offset_right = 101.0
+offset_bottom = 58.0
 script = ExtResource("1_vcbbx")
 
-[node name="KeyHighlight" type="ColorRect" parent="." unique_id=443360758]
-layout_mode = 0
-offset_right = 88.0
-offset_bottom = 113.0
-color = Color(0.32941177, 0.6862745, 1, 0.37254903)
+[node name="KeyHighlight" type="Sprite2D" parent="." unique_id=1255684187]
+texture = ExtResource("2_exnph")
 
 [node name="SamplePlayer" type="AudioStreamPlayer" parent="." unique_id=1518321805]
 stream = ExtResource("2_hkmyc")

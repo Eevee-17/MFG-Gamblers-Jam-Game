@@ -1,13 +1,9 @@
 [gd_scene format=3 uid="uid://bk2u77u68p6r1"]
 
 [ext_resource type="Texture2D" uid="uid://bxufxofxuk3jf" path="res://assets/characters/enemies/hi-clat_atk.png" id="1_8n1mj"]
-[ext_resource type="Texture2D" uid="uid://pbab6owt71ad" path="res://assets/characters/enemies/CA-basic.png" id="1_ayk16"]
 [ext_resource type="Texture2D" uid="uid://7v8ep1am8s4r" path="res://assets/characters/boss/CA-boss.png" id="1_puih5"]
-[ext_resource type="Texture2D" uid="uid://by1nq8jemux6d" path="res://assets/characters/enemies/CA-noise.png" id="2_awvlb"]
 [ext_resource type="Texture2D" uid="uid://mqbg2bqxbw6l" path="res://assets/characters/enemies/hi-clat_hurt.png" id="2_t0v8r"]
-[ext_resource type="Texture2D" uid="uid://c6nbx72ysmkoj" path="res://assets/characters/enemies/CA-shutter.png" id="3_eho3f"]
 [ext_resource type="Texture2D" uid="uid://3bw7qctlmmgf" path="res://assets/characters/enemies/hi-clat_idle.png" id="3_k5ujw"]
-[ext_resource type="Texture2D" uid="uid://b60sqc4cblxau" path="res://assets/characters/enemies/CA-wave.png" id="4_7frkt"]
 [ext_resource type="Texture2D" uid="uid://cuv86bqv1xd8w" path="res://assets/characters/enemies/raddie_atk.png" id="4_t5wra"]
 [ext_resource type="Texture2D" uid="uid://0o2agt3shdrw" path="res://assets/characters/enemies/raddie_hurt.png" id="5_i6s5n"]
 [ext_resource type="Script" uid="uid://da3talq11k4ux" path="res://scripts/battle/battle_enemy.gd" id="5_j3mxa"]
@@ -125,23 +121,6 @@ animations = [{
 "loop": 1,
 "name": &"boss_idle",
 "speed": 5.7
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_ayk16")
-}, {
-"duration": 1.0,
-"texture": ExtResource("2_awvlb")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_eho3f")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_7frkt")
-}],
-"loop": 1,
-"name": &"enemies",
-"speed": 5.0
 }]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ytj6p"]
@@ -193,7 +172,7 @@ frame_0/texture = ExtResource("17_y58ci")
 
 [node name="Boss" type="AnimatedSprite2D" unique_id=1167809214]
 sprite_frames = SubResource("SpriteFrames_gxgyr")
-animation = &"boss_idle"
+animation = &"0_attack"
 script = ExtResource("5_j3mxa")
 is_boss = true
 damage_popup_scene = ExtResource("6_uxu66")

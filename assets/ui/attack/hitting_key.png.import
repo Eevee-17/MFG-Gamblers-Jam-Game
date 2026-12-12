@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b60sqc4cblxau"
-path="res://.godot/imported/CA-wave.png-a5b75fd8872ee80727a9897ada07eeb8.ctex"
+uid="uid://d157muvm0xgih"
+path="res://.godot/imported/hitting_key.png-104c460724cabf85273cfd7fac69bd13.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/enemies/CA-wave.png"
-dest_files=["res://.godot/imported/CA-wave.png-a5b75fd8872ee80727a9897ada07eeb8.ctex"]
+source_file="res://assets/ui/attack/hitting_key.png"
+dest_files=["res://.godot/imported/hitting_key.png-104c460724cabf85273cfd7fac69bd13.ctex"]
 
 [params]
 

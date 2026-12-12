@@ -1,14 +1,10 @@
 [gd_scene format=3 uid="uid://dkbuisn26hfqo"]
 
 [ext_resource type="Texture2D" uid="uid://3bw7qctlmmgf" path="res://assets/characters/enemies/hi-clat_idle.png" id="1_05cbu"]
-[ext_resource type="Texture2D" uid="uid://pbab6owt71ad" path="res://assets/characters/enemies/CA-basic.png" id="1_bkhal"]
 [ext_resource type="Texture2D" uid="uid://7v8ep1am8s4r" path="res://assets/characters/boss/CA-boss.png" id="1_pa7ct"]
 [ext_resource type="Texture2D" uid="uid://mqbg2bqxbw6l" path="res://assets/characters/enemies/hi-clat_hurt.png" id="2_nom2l"]
-[ext_resource type="Texture2D" uid="uid://by1nq8jemux6d" path="res://assets/characters/enemies/CA-noise.png" id="2_vhncm"]
 [ext_resource type="Texture2D" uid="uid://bxufxofxuk3jf" path="res://assets/characters/enemies/hi-clat_atk.png" id="3_pbybk"]
-[ext_resource type="Texture2D" uid="uid://c6nbx72ysmkoj" path="res://assets/characters/enemies/CA-shutter.png" id="3_rufp8"]
 [ext_resource type="Texture2D" uid="uid://cuv86bqv1xd8w" path="res://assets/characters/enemies/raddie_atk.png" id="4_6lkng"]
-[ext_resource type="Texture2D" uid="uid://b60sqc4cblxau" path="res://assets/characters/enemies/CA-wave.png" id="4_c8wv8"]
 [ext_resource type="Script" uid="uid://da3talq11k4ux" path="res://scripts/battle/battle_enemy.gd" id="5_gj0hb"]
 [ext_resource type="Texture2D" uid="uid://0o2agt3shdrw" path="res://assets/characters/enemies/raddie_hurt.png" id="5_pbj88"]
 [ext_resource type="Texture2D" uid="uid://cpquwglftcbhg" path="res://assets/characters/enemies/raddie_idle.png" id="6_2px3k"]
@@ -125,23 +121,6 @@ animations = [{
 "loop": 1,
 "name": &"boss_idle",
 "speed": 5.7
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_bkhal")
-}, {
-"duration": 1.0,
-"texture": ExtResource("2_vhncm")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_rufp8")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_c8wv8")
-}],
-"loop": 1,
-"name": &"enemies",
-"speed": 5.0
 }]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ytj6p"]
