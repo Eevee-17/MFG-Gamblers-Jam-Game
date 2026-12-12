@@ -326,6 +326,15 @@ animations = [{
 "speed": 4.8
 }]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hxyyw"]
+shader = ExtResource("29_1ednl")
+shader_parameter/x_amplitude = 0.0
+shader_parameter/x_frequency = 0.0
+shader_parameter/x_time_offset = 0.0
+shader_parameter/y_amplitude = 2.0
+shader_parameter/y_frequency = 2.4
+shader_parameter/y_time_offset = 0.0
+
 [node name="TitleScreen" type="Node2D" unique_id=1539232791]
 script = ExtResource("1_1makc")
 
@@ -4962,6 +4971,7 @@ frame = 1
 frame_progress = 0.9821435
 
 [node name="Title" type="Sprite2D" parent="Background" unique_id=1875385840]
+material = SubResource("ShaderMaterial_hxyyw")
 position = Vector2(386, -320)
 texture = ExtResource("33_v7aim")
 
