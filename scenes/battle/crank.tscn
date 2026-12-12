@@ -5,9 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://dsrgm4ejcf0lw" path="res://scenes/battle/crank_text.tscn" id="2_qpsum"]
 [ext_resource type="FontFile" uid="uid://u2y7my0ljbtr" path="res://assets/fonts/radical_font.ttf" id="3_kuaoi"]
 [ext_resource type="Texture2D" uid="uid://b0g586m8duy1r" path="res://assets/ui/crank/guitar_crank_handle.png" id="3_u1bxi"]
-[ext_resource type="Texture2D" uid="uid://rduoy8fvvqi7" path="res://assets/ui/crank/guitar_crank_handle_hover.png" id="4_p8kg8"]
 [ext_resource type="Texture2D" uid="uid://hmkptn1b544t" path="res://assets/ui/crank/guitar_crank_handle_clicked.png" id="5_8o1wk"]
 [ext_resource type="Texture2D" uid="uid://itkbsvhabksl" path="res://assets/ui/crank/guitar_crank_base.png" id="6_4yxjl"]
+[ext_resource type="Texture2D" uid="uid://xresgo2fg76c" path="res://assets/ui/crank/guitar_crank_hole_base.png" id="6_p8kg8"]
 [ext_resource type="Texture2D" uid="uid://cjv1dxt0x27ud" path="res://assets/ui/crank/guitar_crank_base2.png" id="7_dsimm"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ytj6p"]
@@ -28,20 +28,17 @@ animations = [{
 script = ExtResource("1_s87a2")
 crank_ding_sound = ExtResource("2_kuaoi")
 crank_handle_texture = ExtResource("3_u1bxi")
-crank_handle_hover_texture = ExtResource("4_p8kg8")
 crank_handle_pressed_texture = ExtResource("5_8o1wk")
 
-[node name="Background" type="ColorRect" parent="." unique_id=136375477]
-offset_left = -217.0
-offset_top = -142.0
-offset_right = 192.0
-offset_bottom = -43.0
-color = Color(0, 0, 0, 1)
+[node name="GuitarCrankHoleBase" type="Sprite2D" parent="." unique_id=881450822]
+texture = ExtResource("6_p8kg8")
 
 [node name="CrankActions" type="Node2D" parent="." unique_id=165334603]
-position = Vector2(-194, -189)
+position = Vector2(-170, 175)
 
 [node name="LargeAttack" parent="CrankActions" unique_id=327626661 instance=ExtResource("2_qpsum")]
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
 theme_override_fonts/font = ExtResource("3_kuaoi")
 theme_override_font_sizes/font_size = 35
 text = "LARGE ATTACK"
@@ -51,6 +48,8 @@ attack_damage = 100.0
 offset_top = 40.0
 offset_right = 327.0
 offset_bottom = 77.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
 theme_override_fonts/font = ExtResource("3_kuaoi")
 theme_override_font_sizes/font_size = 35
 text = "ATTACK SELF"
@@ -61,6 +60,8 @@ attack_self = true
 offset_top = 80.0
 offset_right = 379.0
 offset_bottom = 117.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
 theme_override_fonts/font = ExtResource("3_kuaoi")
 theme_override_font_sizes/font_size = 35
 text = "LARGE HEAL"
@@ -71,6 +72,8 @@ heal_self = true
 offset_top = 120.0
 offset_right = 293.0
 offset_bottom = 157.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
 theme_override_fonts/font = ExtResource("3_kuaoi")
 theme_override_font_sizes/font_size = 35
 text = "SMALL ATTACK"
@@ -80,6 +83,8 @@ attack_damage = 20.0
 offset_top = 160.0
 offset_right = 302.0
 offset_bottom = 197.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
 theme_override_fonts/font = ExtResource("3_kuaoi")
 theme_override_font_sizes/font_size = 35
 text = "SMALL HEAL"
@@ -90,6 +95,8 @@ heal_self = true
 offset_top = 200.0
 offset_right = 289.0
 offset_bottom = 237.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
 theme_override_fonts/font = ExtResource("3_kuaoi")
 theme_override_font_sizes/font_size = 35
 text = "HEAL ENEMY"
@@ -99,6 +106,8 @@ heal_amount = 40.0
 offset_top = 240.0
 offset_right = 333.0
 offset_bottom = 277.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
 theme_override_fonts/font = ExtResource("3_kuaoi")
 theme_override_font_sizes/font_size = 35
 text = "SMALL ATTACK"
@@ -108,6 +117,8 @@ attack_damage = 20.0
 offset_top = 280.0
 offset_right = 302.0
 offset_bottom = 317.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
 theme_override_fonts/font = ExtResource("3_kuaoi")
 theme_override_font_sizes/font_size = 35
 text = "SMALL HEAL"
@@ -118,32 +129,39 @@ heal_self = true
 offset_top = 320.0
 offset_right = 302.0
 offset_bottom = 357.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
 theme_override_fonts/font = ExtResource("3_kuaoi")
 theme_override_font_sizes/font_size = 35
 text = "FILL BAR"
 bar_fill = 5
 
 [node name="Crank" type="Node2D" parent="." unique_id=1274901656]
-position = Vector2(-261, -12)
+position = Vector2(456, 104)
 
 [node name="CrankButton" type="Button" parent="Crank" unique_id=1056971754]
-offset_left = -213.0
-offset_top = -197.0
-offset_right = -137.0
-offset_bottom = -135.0
+offset_left = -1420.0
+offset_top = -648.0
+offset_right = 508.0
+offset_bottom = 440.0
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+icon = ExtResource("3_u1bxi")
 flat = true
 
 [node name="Machine" type="AnimatedSprite2D" parent="." unique_id=1648217088]
+process_mode = 4
 sprite_frames = SubResource("SpriteFrames_ytj6p")
 autoplay = "default"
 
 [node name="BackButton" type="Button" parent="." unique_id=1991138689]
-offset_left = -13.0
-offset_top = 211.0
-offset_right = 79.0
-offset_bottom = 260.0
+offset_left = -46.0
+offset_top = 365.0
+offset_right = 46.0
+offset_bottom = 414.0
 theme_override_font_sizes/font_size = 40
 text = "Back"
 
+[connection signal="button_down" from="Crank/CrankButton" to="." method="_on_crank_button_button_down"]
+[connection signal="button_up" from="Crank/CrankButton" to="." method="_on_crank_button_button_up"]
 [connection signal="pressed" from="Crank/CrankButton" to="." method="_on_crank_button_pressed"]
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
