@@ -72,13 +72,13 @@ func _ready() -> void:
 			enemies[0].change_enemy_type(1)
 			enemies[1].change_enemy_type(0)
 		6:
+			enemies[0].change_enemy_type(0)
+			enemies[1].change_enemy_type(2)
+		8:
 			enemies[0].change_enemy_type(2)
 			enemies[1].change_enemy_type(1)
-		8:
-			enemies[0].change_enemy_type(3)
-			enemies[1].change_enemy_type(2)
 		10:
-			enemies[0].change_enemy_type(3)
+			enemies[0].change_enemy_type(2)
 			enemies[1].change_enemy_type(1)
 			enemies[2].change_enemy_type(2)
 	
@@ -126,13 +126,16 @@ func enemy_attack():
 	attacking = true
 	enemies = get_enemies_list()
 	
+	await tree.create_timer(1.0).timeout
+	
 	for enemy_i in range(len(enemies)):
 		var enemy = enemies[enemy_i]
 		if (enemy_i == len(enemies) - 1):
 			attacking = false
 		
-		await tree.create_timer(1.0).timeout
 		battle_scene.attack_player(enemy, enemy.attack()["amount"])
+		await tree.create_timer(1.0).timeout
+		enemy.attack_done()
 	
 	await tree.create_timer(WAIT_TIME_AFTER_ENEMY_ATTACKS).timeout
 	
