@@ -61,6 +61,7 @@ var bar
 var shred_it_button
 var shred_it_text
 var music
+var boss_music
 var tips_music
 var enemies_selected
 var overlay_layer
@@ -108,7 +109,7 @@ func change_state(s):
 					unlocked_power_chord_shown = true
 					alert_background.show()
 					unlock_attack_alert.show()
-					music.playing = false
+					play_music(false)
 					tips_music.playing = true
 			else:
 				fade_out_button(action_buttons[1], BUTTON_FADE_LENGTH)
@@ -176,7 +177,9 @@ func _ready() -> void:
 	shred_it_text = ui.get_node("ShredItText")
 	shred_it_text.hide()
 	music = get_node("Music")
+	boss_music = get_node("BossMusic")
 	tips_music = get_node("TipsMusic")
+	play_music(true)
 	overlay_layer = get_node("OverlayLayer")
 	player_dead = false
 	attack_animation_followers = get_node("AttackAnimations").get_children().map(func(attack_path): return attack_path.get_child(0))
@@ -240,6 +243,13 @@ func fade_out_button(button, time):
 	fade_tween.tween_property(button, "modulate:a", 0.0, time)
 
 
+func play_music(play):
+	if (GlobalState.level != 11):
+		music.playing = play
+	else:
+		boss_music.playing = play
+
+
 func damage_done_to_enemies(enemy_list):
 	enemies = enemy_handler.get_enemies_list()
 	if (len(enemies) == 0):
@@ -296,7 +306,7 @@ func player_died():
 		player.remove_child(child)
 		child.queue_free()
 	
-	music.playing = false
+	play_music(false)
 	
 	silhouette_shader_material.set_shader_parameter("swap_bw", true)
 	await tree.create_timer(PLAYER_DEATH_FLASH_TIME).timeout
@@ -528,7 +538,7 @@ func _on_crank_go_back() -> void:
 func _on_unlocked_attack_ok_button_pressed() -> void:
 	alert_background.hide()
 	unlock_attack_alert.hide()
-	music.playing = true
+	play_music(true)
 	tips_music.playing = false
 
 
@@ -554,7 +564,7 @@ func _on_boss_boss_death() -> void:
 		player.remove_child(child)
 		child.queue_free()
 	
-	music.playing = false
+	play_music(false)
 	
 	# play boss death sound
 	var death_shriek = AudioStreamPlayer.new()

@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/mus_tips.ogg-48f34735d10b0c9db3d0c0c4b35eb7ba
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0
