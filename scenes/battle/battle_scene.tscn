@@ -31,10 +31,14 @@
 [ext_resource type="PackedScene" uid="uid://b6xuug5mf5rso" path="res://scenes/battle/crank.tscn" id="26_d7qte"]
 [ext_resource type="Script" uid="uid://ded8jiqwxsy5y" path="res://scripts/battle/fade_scene.gd" id="27_73faq"]
 [ext_resource type="AudioStream" uid="uid://knqywfj36i1f" path="res://assets/sounds/sound_effects/snd_pickslide.ogg" id="27_ceb08"]
-[ext_resource type="Texture2D" uid="uid://bymmg3eendkpb" path="res://assets/misc/tips/power_chord_1.png" id="29_4xti3"]
+[ext_resource type="Texture2D" uid="uid://bymmg3eendkpb" path="res://assets/misc/tips/power_chord_1_white.png" id="29_4xti3"]
 [ext_resource type="PackedScene" uid="uid://djxtvnwhmvqto" path="res://scenes/level_indicator.tscn" id="30_lxts7"]
 [ext_resource type="AudioStream" uid="uid://dh86n5joabcf4" path="res://assets/sounds/music/mus_tips.ogg" id="30_upfwi"]
 [ext_resource type="Texture2D" uid="uid://epoh6nl4261j" path="res://assets/misc/tips/power_chord_2.png" id="30_yekx8"]
+[ext_resource type="Texture2D" uid="uid://epoh6nl4261j" path="res://assets/misc/tips/power_chord_2_white.png" id="30_yekx8"]
+[ext_resource type="Texture2D" uid="uid://b7gkpta4w6tq8" path="res://assets/ui/tip_box_white.png" id="31_upfwi"]
+[ext_resource type="Texture2D" uid="uid://pdeiqeugk4t7" path="res://assets/misc/tips/power_chord_1_black.png" id="32_xgwun"]
+[ext_resource type="Texture2D" uid="uid://bh432h4gs1wbj" path="res://assets/misc/tips/power_chord_2_black.png" id="33_b5nf0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mjiip"]
 shader = ExtResource("3_22msv")
@@ -165,13 +169,24 @@ animations = [{
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("32_xgwun")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_b5nf0")
+}],
+"loop": 1,
+"name": &"black",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("29_4xti3")
 }, {
 "duration": 1.0,
 "texture": ExtResource("30_yekx8")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"white",
 "speed": 5.7
 }]
 
@@ -454,19 +469,18 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.5)
 
-[node name="UnlockedAttack" type="ColorRect" parent="OverlayLayer/AlertBackground" unique_id=243620031]
-layout_mode = 0
-offset_left = 1217.0
-offset_top = 285.0
-offset_right = 1717.0
-offset_bottom = 827.0
+[node name="UnlockedAttack" type="Node2D" parent="OverlayLayer/AlertBackground" unique_id=147804005]
+
+[node name="Box" type="Sprite2D" parent="OverlayLayer/AlertBackground/UnlockedAttack" unique_id=1562081007]
+position = Vector2(1481.7501, 600.5)
+scale = Vector2(0.70481926, 0.92679125)
+texture = ExtResource("31_upfwi")
 
 [node name="Label" type="Label" parent="OverlayLayer/AlertBackground/UnlockedAttack" unique_id=317903031]
-layout_mode = 0
-offset_left = 26.0
-offset_top = 14.0
-offset_right = 475.0
-offset_bottom = 119.0
+offset_left = 1256.9998
+offset_top = 349.0
+offset_right = 1705.9998
+offset_bottom = 454.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 50
 text = "You figured out a new attack:
@@ -474,17 +488,17 @@ POWER CHORD!"
 horizontal_alignment = 1
 
 [node name="Tip" type="AnimatedSprite2D" parent="OverlayLayer/AlertBackground/UnlockedAttack" unique_id=1630411198]
-position = Vector2(256, 363)
+position = Vector2(1482.0001, 698)
 scale = Vector2(0.36168796, 0.36168796)
 sprite_frames = SubResource("SpriteFrames_f2tve")
-autoplay = "default"
+animation = &"white"
+autoplay = "white"
 
 [node name="OKButton" type="Button" parent="OverlayLayer/AlertBackground/UnlockedAttack" unique_id=1775057747]
-layout_mode = 0
-offset_left = 196.0
-offset_top = 136.0
-offset_right = 273.0
-offset_bottom = 185.0
+offset_left = 1436.9998
+offset_top = 468.0
+offset_right = 1513.9998
+offset_bottom = 517.0
 theme_override_font_sizes/font_size = 40
 text = "OK"
 
