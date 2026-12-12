@@ -8,7 +8,7 @@ var note_script
 
 
 func _ready() -> void:
-	note = load("res://assets/ui/attack/PA-note.png")
+	note = load("res://assets/ui/attack/attack_visual_bar.png")
 	note_script = load("res://scripts/battle/battle_note.gd")
 
 

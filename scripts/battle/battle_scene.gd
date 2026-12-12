@@ -31,15 +31,14 @@ enum Attack {
 
 @export var silhouette_shader_material: ShaderMaterial
 
-var SAMPLE_PITCH_SCALES = [1.34,	# F4
-							1.27,	# E4
-							1.13,	# D4
-							1.0,	# C4
-							0.95,	# B4
-							0.85,	# A4
-							0.75,	# G3
-							0.67,	# F3
-							0.63]	# E3
+var SAMPLE_PITCH_SCALES = [
+	0.52, # E2
+	0.69, # A2
+	0.90, # D3
+	1.19, # G3
+	1.51, # B3
+	2.00, # E4
+]
 
 var state
 var finish_battle = false

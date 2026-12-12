@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dpbsetljgc73e" path="res://scripts/battle/battle_scene.gd" id="1_8qdv8"]
 [ext_resource type="PackedScene" uid="uid://coo40pvoay0pd" path="res://scenes/battle/battle_player.tscn" id="1_kinr6"]
-[ext_resource type="AudioStream" uid="uid://ekainxetkeog" path="res://assets/sounds/samples/snd_rockguitar.wav" id="2_73faq"]
+[ext_resource type="AudioStream" uid="uid://cm7pfdwlg41rb" path="res://assets/sounds/samples/snd_rockguitar_e.wav" id="2_lxts7"]
 [ext_resource type="PackedScene" uid="uid://dkbuisn26hfqo" path="res://scenes/battle/battle_enemy.tscn" id="2_rca61"]
 [ext_resource type="Texture2D" uid="uid://dbkdej5hgm65a" path="res://assets/environment/rifforia_forest.png" id="3_7i1my"]
 [ext_resource type="Shader" uid="uid://dunpshmk287k5" path="res://shaders/silhouette.gdshader" id="3_22msv"]
@@ -146,7 +146,7 @@ animations = [{
 
 [node name="BattleScene" type="Node2D" unique_id=1320447679]
 script = ExtResource("1_8qdv8")
-note_sample = ExtResource("2_73faq")
+note_sample = ExtResource("2_lxts7")
 silhouette_shader_material = SubResource("ShaderMaterial_mjiip")
 
 [node name="ForegroundLayer" type="CanvasLayer" parent="." unique_id=1472995221]
@@ -283,7 +283,7 @@ layer = 2
 position = Vector2(213, 580)
 
 [node name="NoteSelect" parent="UI" unique_id=2088599568 instance=ExtResource("6_rum4d")]
-position = Vector2(758, 928)
+position = Vector2(918, 811)
 
 [node name="ActionStation" type="Control" parent="UI" unique_id=712884148]
 layout_mode = 3
@@ -376,6 +376,7 @@ sprite_frames = SubResource("SpriteFrames_ytj6p")
 autoplay = "default"
 
 [node name="Crank" parent="UI" unique_id=1209922422 instance=ExtResource("26_d7qte")]
+visible = false
 position = Vector2(743, 540)
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1775335719]

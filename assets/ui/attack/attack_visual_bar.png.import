@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtu62mmvvtxev"
-path="res://.godot/imported/PA-note_select.png-40f15940bb12f5fb2c6f013c19895716.ctex"
+uid="uid://7yff6udhq87j"
+path="res://.godot/imported/attack_visual_bar.png-090a57565fa5daecd131de3646a138d3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/attack/PA-note_select.png"
-dest_files=["res://.godot/imported/PA-note_select.png-40f15940bb12f5fb2c6f013c19895716.ctex"]
+source_file="res://assets/ui/attack/attack_visual_bar.png"
+dest_files=["res://.godot/imported/attack_visual_bar.png-090a57565fa5daecd131de3646a138d3.ctex"]
 
 [params]
 
