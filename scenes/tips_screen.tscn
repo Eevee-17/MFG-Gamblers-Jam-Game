@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bdqkex3jlrowh"]
+
+[ext_resource type="Texture2D" uid="uid://bg2uuaycmt3qx" path="res://assets/misc/tips/battle_1.png" id="1_c7d20"]
+[ext_resource type="Script" uid="uid://3qfsst7we5dq" path="res://scripts/tips_screen.gd" id="1_k25sy"]
+[ext_resource type="Texture2D" uid="uid://brn1uu0ybup5m" path="res://assets/misc/tips/battle_2.png" id="2_k25sy"]
+[ext_resource type="Texture2D" uid="uid://b2m6tb4myay8f" path="res://assets/misc/tips/overworld_1.png" id="3_p1pdg"]
+[ext_resource type="Texture2D" uid="uid://c4d2s14dfnvf6" path="res://assets/misc/tips/overworld_2.png" id="4_70y3u"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h7skt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_c7d20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_k25sy")
+}],
+"loop": 1,
+"name": &"battle",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_p1pdg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_70y3u")
+}],
+"loop": 1,
+"name": &"overworld",
+"speed": 5.7
+}]
+
+[node name="TipsScreen" type="Node2D" unique_id=603818377]
+script = ExtResource("1_k25sy")
+
+[node name="Tips" type="AnimatedSprite2D" parent="." unique_id=906390356]
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_h7skt")
+animation = &"overworld"
+
+[node name="ClickHint" type="Label" parent="Tips" unique_id=1503379520]
+offset_left = -171.0
+offset_top = 464.0
+offset_right = 152.0
+offset_bottom = 505.0
+theme_override_colors/font_color = Color(0.59717613, 0.59717613, 0.5971761, 1)
+theme_override_font_sizes/font_size = 40
+text = "(click to exit tip)"
+horizontal_alignment = 1

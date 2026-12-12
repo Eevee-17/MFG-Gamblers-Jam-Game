@@ -29,7 +29,9 @@
 [ext_resource type="PackedScene" uid="uid://b6xuug5mf5rso" path="res://scenes/battle/crank.tscn" id="26_d7qte"]
 [ext_resource type="Script" uid="uid://ded8jiqwxsy5y" path="res://scripts/battle/fade_scene.gd" id="27_73faq"]
 [ext_resource type="AudioStream" uid="uid://knqywfj36i1f" path="res://assets/sounds/sound_effects/snd_pickslide.ogg" id="27_ceb08"]
+[ext_resource type="Texture2D" uid="uid://bymmg3eendkpb" path="res://assets/misc/tips/power_chord_1.png" id="29_4xti3"]
 [ext_resource type="PackedScene" uid="uid://djxtvnwhmvqto" path="res://scenes/level_indicator.tscn" id="30_lxts7"]
+[ext_resource type="Texture2D" uid="uid://epoh6nl4261j" path="res://assets/misc/tips/power_chord_2.png" id="30_yekx8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mjiip"]
 shader = ExtResource("3_22msv")
@@ -138,6 +140,20 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("24_nqid7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.7
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f2tve"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("29_4xti3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_yekx8")
 }],
 "loop": 1,
 "name": &"default",
@@ -401,10 +417,10 @@ color = Color(0, 0, 0, 0.5)
 
 [node name="UnlockedAttack" type="ColorRect" parent="OverlayLayer/AlertBackground" unique_id=243620031]
 layout_mode = 0
-offset_left = 807.0
-offset_top = 537.0
-offset_right = 1307.0
-offset_bottom = 749.0
+offset_left = 1217.0
+offset_top = 285.0
+offset_right = 1717.0
+offset_bottom = 827.0
 
 [node name="Label" type="Label" parent="OverlayLayer/AlertBackground/UnlockedAttack" unique_id=317903031]
 layout_mode = 0
@@ -417,6 +433,12 @@ theme_override_font_sizes/font_size = 50
 text = "You figured out a new attack:
 POWER CHORD!"
 horizontal_alignment = 1
+
+[node name="Tip" type="AnimatedSprite2D" parent="OverlayLayer/AlertBackground/UnlockedAttack" unique_id=1630411198]
+position = Vector2(256, 363)
+scale = Vector2(0.36168796, 0.36168796)
+sprite_frames = SubResource("SpriteFrames_f2tve")
+autoplay = "default"
 
 [node name="OKButton" type="Button" parent="OverlayLayer/AlertBackground/UnlockedAttack" unique_id=1775057747]
 layout_mode = 0

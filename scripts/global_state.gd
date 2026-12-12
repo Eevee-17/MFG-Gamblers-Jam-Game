@@ -3,7 +3,7 @@ extends Node
 
 
 var CUTSCENE_EXIT_SCENE_PATHS = [
-	"res://scenes/overworld/overworld.tscn",
+	"res://scenes/tips_screen.tscn",
 	"res://scenes/battle/battle_scene.tscn", # FIXME: should go to boss battle scene? Maybe we can just use the battle scene and spawn the boss instead?
 	"res://scenes/title_screen/title_screen.tscn", # TODO: what should we give after game is completed?
 ]
@@ -12,6 +12,7 @@ var cutscene_num
 var bar_level
 var player_hp
 var level
+var tip_to_play
 
 
 func _ready() -> void:
@@ -23,6 +24,7 @@ func reset():
 	bar_level = 0
 	player_hp = -1
 	level = 0
+	tip_to_play = "overworld"
 
 
 func next_level():
@@ -38,7 +40,8 @@ func next_level():
 		1:
 			scene = "res://scenes/cutscene.tscn"
 		2:
-			scene = "res://scenes/battle/battle_scene.tscn"
+			scene = "res://scenes/tips_screen.tscn"
+			tip_to_play = "battle"
 		3:
 			scene = "res://scenes/overworld/overworld.tscn"
 		4:
