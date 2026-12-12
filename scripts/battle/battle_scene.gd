@@ -336,26 +336,23 @@ func crank_selected(crank_text):
 	
 	if (crank_text.attack_damage != 0.0):
 		if (crank_text.attack_self):
-			player_damage_self(crank_text.attack_damage)
+			player.damage(crank_text.attack_damage)
+			change_state(State.ENEMY_ATTACKING)
+			enemy_handler.enemy_attack()
 		else:
 			enemies_selected = [true, false, false]
 			enemy_handler.damage_many(enemies_selected, crank_text.attack_damage)
 	elif (crank_text.heal_amount != 0.0):
 		if (crank_text.heal_self):
-			player_damage_self(-crank_text.heal_amount)
+			player.heal(crank_text.heal_amount)
+			change_state(State.ENEMY_ATTACKING)
+			enemy_handler.enemy_attack()
 		else:
-			enemies_selected = [true, false, false]
-			enemy_handler.damage_many(enemies_selected, -crank_text.heal_amount)
+			enemy_handler.heal_one(crank_text.heal_amount)
 	elif (crank_text.bar_fill != 0):
 		bar.increase_level(5)
 		change_state(State.ENEMY_ATTACKING)
 		enemy_handler.enemy_attack()
-
-
-func player_damage_self(attack_damage):
-	player.damage(attack_damage, true)
-	change_state(State.ENEMY_ATTACKING)
-	enemy_handler.enemy_attack()
 
 
 func _on_bar_eleven() -> void:
