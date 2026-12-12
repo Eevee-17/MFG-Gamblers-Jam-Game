@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dkbuisn26hfqo" path="res://scenes/battle/battle_enemy.tscn" id="2_rca61"]
 [ext_resource type="Texture2D" uid="uid://dbkdej5hgm65a" path="res://assets/environment/rifforia_forest.png" id="3_7i1my"]
 [ext_resource type="Shader" uid="uid://dunpshmk287k5" path="res://shaders/silhouette.gdshader" id="3_22msv"]
+[ext_resource type="AudioStream" uid="uid://5jvylrgd4rw7" path="res://assets/sounds/sound_effects/boss_death.wav" id="3_hxyyw"]
 [ext_resource type="PackedScene" uid="uid://bvlokhye8kbfb" path="res://scenes/battle/bar.tscn" id="3_rca61"]
 [ext_resource type="Script" uid="uid://wcmmagdcayxu" path="res://scripts/battle/enemy_handler.gd" id="4_ww1p6"]
 [ext_resource type="PackedScene" uid="uid://bwecdrwlojujx" path="res://scenes/battle/note_select.tscn" id="6_rum4d"]
@@ -170,6 +171,7 @@ animations = [{
 [node name="BattleScene" type="Node2D" unique_id=1320447679]
 script = ExtResource("1_8qdv8")
 note_sample = ExtResource("2_lxts7")
+boss_death_sound = ExtResource("3_hxyyw")
 silhouette_shader_material = SubResource("ShaderMaterial_mjiip")
 
 [node name="ForegroundLayer" type="CanvasLayer" parent="." unique_id=1472995221]
@@ -494,6 +496,7 @@ script = ExtResource("27_73faq")
 [connection signal="done_with_damage_or_death" from="Enemies/Enemy1RunPath/PathFollow2D/BattleEnemy" to="Enemies" method="_on_battle_enemy_1_done_with_damage_or_death"]
 [connection signal="done_with_damage_or_death" from="Enemies/Enemy2RunPath/PathFollow2D/BattleEnemy" to="Enemies" method="_on_battle_enemy_2_done_with_damage_or_death"]
 [connection signal="done_with_damage_or_death" from="Enemies/Enemy3RunPath/PathFollow2D/BattleEnemy" to="Enemies" method="_on_battle_enemy_3_done_with_damage_or_death"]
+[connection signal="boss_death" from="Enemies/BossPath/PathFollow2D/Boss" to="." method="_on_boss_boss_death"]
 [connection signal="done_with_damage_or_death" from="Enemies/BossPath/PathFollow2D/Boss" to="Enemies" method="_on_boss_done_with_damage_or_death"]
 [connection signal="pressed" from="Enemies/FinishSelectingButton" to="Enemies" method="_on_finish_selecting_button_pressed"]
 [connection signal="eleven" from="UI/Bar" to="." method="_on_bar_eleven"]

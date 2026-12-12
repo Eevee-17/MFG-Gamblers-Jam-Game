@@ -1,6 +1,7 @@
 extends AnimatedSprite2D
 
 signal done_with_damage_or_death
+signal boss_death
 
 
 enum AttackType {
@@ -22,7 +23,7 @@ var MAX_HEALTH_RANGES = {
 	"1": [80, 150],
 	"2": [100, 150],
 	"3": [150, 200],
-	"boss": [600, 600],
+	"boss": [700, 700],
 }
 var ATTACK_RANGES = {
 	"0": [10, 15],
@@ -42,6 +43,7 @@ var battle_scene
 var enemy_handler
 var run_path_follower
 var dead_timer = 0.0
+var run_death = false
 var prepped_attack = {
 	"type": AttackType.ATTACK,
 	"amount": 0,
@@ -105,7 +107,7 @@ func damage(attack_damage):
 	current_health -= attack_damage
 	hp_bar.update(current_health, max_health)
 	
-	if (is_dead()):
+	if (current_health <= 0):
 		hp_bar.update(0, max_health)
 		await get_tree().create_timer(WAIT_AFTER_DEATH).timeout
 		die()
@@ -116,11 +118,16 @@ func damage(attack_damage):
 func die():
 	print("enemy dead: ", self)
 	hp_bar.hide()
-	self.flip_h = true
+	
+	if (!is_boss):
+		self.flip_h = true
+		run_death = true
+	else:
+		boss_death.emit()
 
 
 func is_dead():
-	return current_health <= 0
+	return run_death
 
 
 func prepare_attack():

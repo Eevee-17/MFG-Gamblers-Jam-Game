@@ -27,7 +27,13 @@ enum Attack {
 @export var SHRED_IT_TIME = 11.0
 @export var SHRED_IT_MAX_DAMAGE = 300.0
 
+@export var PLAYER_DEATH_FLASH_TIME = 0.05
+@export var PLAYER_DEATH_HOLD_TIME = 1.0
+@export var BOSS_DEATH_FLASH_TIME = 0.05
+@export var BOSS_DEATH_HOLD_TIME = 1.0
+
 @export var note_sample: AudioStream
+@export var boss_death_sound: AudioStream
 
 @export var silhouette_shader_material: ShaderMaterial
 
@@ -289,9 +295,9 @@ func player_died():
 	music.playing = false
 	
 	silhouette_shader_material.set_shader_parameter("swap_bw", true)
-	await tree.create_timer(0.05).timeout
+	await tree.create_timer(PLAYER_DEATH_FLASH_TIME).timeout
 	silhouette_shader_material.set_shader_parameter("swap_bw", false)
-	await tree.create_timer(1.0).timeout
+	await tree.create_timer(PLAYER_DEATH_HOLD_TIME).timeout
 	
 	tree.change_scene_to_file("res://scenes/game_over.tscn")
 
@@ -518,3 +524,44 @@ func _on_crank_go_back() -> void:
 func _on_unlocked_attack_ok_button_pressed() -> void:
 	alert_background.hide()
 	unlock_attack_alert.hide()
+
+
+func _on_boss_boss_death() -> void:
+	var mask_background = ColorRect.new()
+	mask_background.set_anchors_preset(Control.PRESET_FULL_RECT)
+	mask_background.color = Color(0.0, 1.0, 0.0, 1.0)
+	
+	var post_canvas = CanvasLayer.new()
+	post_canvas.layer = 10
+	var post = ColorRect.new()
+	post.set_anchors_preset(Control.PRESET_FULL_RECT)
+	post.material = silhouette_shader_material
+	post_canvas.add_child(post)
+	
+	overlay_layer.add_child(mask_background)
+	var boss_run_path = enemies[-1].get_parent().get_parent()
+	boss_run_path.get_parent().remove_child(boss_run_path)
+	overlay_layer.add_child(boss_run_path)
+	overlay_layer.add_child(post_canvas)
+	
+	for child in player.get_children():
+		player.remove_child(child)
+		child.queue_free()
+	
+	music.playing = false
+	
+	# play boss death sound
+	var death_shriek = AudioStreamPlayer.new()
+	death_shriek.volume_db = 4.0
+	death_shriek.bus = "SFX"
+	death_shriek.stream = boss_death_sound
+	add_child(death_shriek)
+	
+	silhouette_shader_material.set_shader_parameter("swap_bw", true)
+	await get_tree().create_timer(BOSS_DEATH_FLASH_TIME).timeout
+	silhouette_shader_material.set_shader_parameter("swap_bw", false)
+	
+	death_shriek.play()
+	await death_shriek.finished
+	
+	GlobalState.next_level()
