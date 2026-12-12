@@ -402,6 +402,7 @@ autoplay = true
 [node name="BarMaxSound" type="AudioStreamPlayer" parent="." unique_id=1310069025]
 stream = ExtResource("27_ceb08")
 volume_db = 10.0
+bus = &"SFX"
 
 [node name="OverlayLayer" type="CanvasLayer" parent="." unique_id=1345167877]
 layer = 5

@@ -47,3 +47,4 @@ texture = ExtResource("5_a56xj")
 [node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=1997641903]
 stream = ExtResource("7_shn1y")
 volume_db = 5.0
+bus = &"SFX"
