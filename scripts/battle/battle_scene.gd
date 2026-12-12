@@ -61,6 +61,7 @@ var bar
 var shred_it_button
 var shred_it_text
 var music
+var tips_music
 var enemies_selected
 var overlay_layer
 var attack_animation_followers
@@ -107,6 +108,8 @@ func change_state(s):
 					unlocked_power_chord_shown = true
 					alert_background.show()
 					unlock_attack_alert.show()
+					music.playing = false
+					tips_music.playing = true
 			else:
 				fade_out_button(action_buttons[1], BUTTON_FADE_LENGTH)
 			#action_buttons[2].text = "BEND"
@@ -173,6 +176,7 @@ func _ready() -> void:
 	shred_it_text = ui.get_node("ShredItText")
 	shred_it_text.hide()
 	music = get_node("Music")
+	tips_music = get_node("TipsMusic")
 	overlay_layer = get_node("OverlayLayer")
 	player_dead = false
 	attack_animation_followers = get_node("AttackAnimations").get_children().map(func(attack_path): return attack_path.get_child(0))
@@ -524,6 +528,8 @@ func _on_crank_go_back() -> void:
 func _on_unlocked_attack_ok_button_pressed() -> void:
 	alert_background.hide()
 	unlock_attack_alert.hide()
+	music.playing = true
+	tips_music.playing = false
 
 
 func _on_boss_boss_death() -> void:

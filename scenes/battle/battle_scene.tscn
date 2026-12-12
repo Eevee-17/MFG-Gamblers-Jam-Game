@@ -33,6 +33,7 @@
 [ext_resource type="AudioStream" uid="uid://knqywfj36i1f" path="res://assets/sounds/sound_effects/snd_pickslide.ogg" id="27_ceb08"]
 [ext_resource type="Texture2D" uid="uid://bymmg3eendkpb" path="res://assets/misc/tips/power_chord_1.png" id="29_4xti3"]
 [ext_resource type="PackedScene" uid="uid://djxtvnwhmvqto" path="res://scenes/level_indicator.tscn" id="30_lxts7"]
+[ext_resource type="AudioStream" uid="uid://dh86n5joabcf4" path="res://assets/sounds/music/mus_tips.ogg" id="30_upfwi"]
 [ext_resource type="Texture2D" uid="uid://epoh6nl4261j" path="res://assets/misc/tips/power_chord_2.png" id="30_yekx8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mjiip"]
@@ -430,6 +431,10 @@ position = Vector2(743, 540)
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1775335719]
 stream = ExtResource("13_puhd7")
 autoplay = true
+bus = &"Music"
+
+[node name="TipsMusic" type="AudioStreamPlayer" parent="." unique_id=1250516656]
+stream = ExtResource("30_upfwi")
 bus = &"Music"
 
 [node name="BarMaxSound" type="AudioStreamPlayer" parent="." unique_id=1310069025]
