@@ -61,6 +61,9 @@ var overlay_layer
 var attack_animation_followers
 var bar_max_sound
 var crank
+var alert_background
+var unlock_attack_alert
+var unlocked_power_chord_shown = false
 
 var shred_it_damage = 0
 
@@ -92,8 +95,13 @@ func change_state(s):
 			fade_out_button(action_buttons[3], BUTTON_FADE_LENGTH)
 			
 			action_buttons[0].text = "PLUCK"
-			if (GlobalState.level > 4): # TODO: tell player that they've unlocked POWER CHORD attack
+			if (GlobalState.level >= 6):
 				action_buttons[1].text = "POWER CHORD"
+				
+				if (GlobalState.level == 6 and !unlocked_power_chord_shown):
+					unlocked_power_chord_shown = true
+					alert_background.show()
+					unlock_attack_alert.show()
 			else:
 				fade_out_button(action_buttons[1], BUTTON_FADE_LENGTH)
 			#action_buttons[2].text = "BEND"
@@ -165,6 +173,10 @@ func _ready() -> void:
 	attack_animation_followers = get_node("AttackAnimations").get_children().map(func(attack_path): return attack_path.get_child(0))
 	bar_max_sound = get_node("BarMaxSound")
 	crank = get_node("UI/Crank")
+	alert_background = get_node("OverlayLayer/AlertBackground")
+	unlock_attack_alert = alert_background.get_node("UnlockedAttack")
+	alert_background.hide()
+	unlock_attack_alert.hide()
 	
 	change_state(State.SELECT_ACTION)
 
@@ -502,3 +514,8 @@ func _on_note_select_finish(attack_damage: float, success: float) -> void:
 
 func _on_crank_go_back() -> void:
 	change_state(State.SELECT_ACTION)
+
+
+func _on_unlocked_attack_ok_button_pressed() -> void:
+	alert_background.hide()
+	unlock_attack_alert.hide()
