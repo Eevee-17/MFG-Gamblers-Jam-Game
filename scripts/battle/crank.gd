@@ -12,6 +12,10 @@ signal go_back
 @export var CRANK_TEXT_OFFSET: float = 40.0
 @export var WAIT_SEE_TIME: float = 1.0
 
+@export var crank_handle_texture: Texture2D
+#@export var crank_handle_hover_texture: Texture2D
+@export var crank_handle_pressed_texture: Texture2D
+
 var crank
 var crank_button
 var crank_texts
@@ -19,12 +23,16 @@ var crank_text_bottom
 var count_scrolls = 0
 var scroll_num = 0
 var battle_scene
+var is_pressed = false
+var back_button
 
 
 func _ready() -> void:
 	crank = get_node("Crank")
 	crank_button = crank.get_node("CrankButton")
 	crank_button.disabled = false
+	
+	back_button = get_node("BackButton")
 	
 	battle_scene = get_parent().get_parent()
 	
@@ -34,6 +42,7 @@ func _ready() -> void:
 
 func enable():
 	crank_button.disabled = false
+	back_button.disabled = false
 
 
 func scroll_text():
@@ -69,11 +78,12 @@ func scroll_text():
 
 func _on_crank_button_pressed() -> void:
 	crank_button.disabled = true
+	back_button.disabled = true
 	
 	var rot_down_tween = create_tween()
 	rot_down_tween.set_trans(Tween.TRANS_SPRING)
 	rot_down_tween.set_ease(Tween.EASE_IN)
-	rot_down_tween.tween_property(crank, "rotation", -0.5 * PI, CRANK_BAR_MOVE_TIME)
+	rot_down_tween.tween_property(crank, "rotation", 0.5 * PI, CRANK_BAR_MOVE_TIME)
 	rot_down_tween.tween_callback(func():
 		count_scrolls = 0
 		scroll_num = randi_range(SPIN_COUNT_RANGE[0], SPIN_COUNT_RANGE[1])
@@ -89,3 +99,13 @@ func _on_crank_button_pressed() -> void:
 
 func _on_back_button_pressed() -> void:
 	go_back.emit()
+
+
+func _on_crank_button_button_down() -> void:
+	is_pressed = true
+	crank_button.icon = crank_handle_pressed_texture
+
+
+func _on_crank_button_button_up() -> void:
+	is_pressed = false
+	crank_button.icon = crank_handle_texture
