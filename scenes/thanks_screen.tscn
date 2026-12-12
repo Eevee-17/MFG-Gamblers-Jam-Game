@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b1piwr34g46jn"]
+
+[ext_resource type="Texture2D" uid="uid://dhgxt2ucla325" path="res://assets/misc/endscene.png" id="1_brk4o"]
+[ext_resource type="Script" uid="uid://dfsukulcsfqi8" path="res://scripts/thanks_screen.gd" id="1_urebk"]
+
+[node name="ThanksScreen" type="Node2D" unique_id=1636605213]
+script = ExtResource("1_urebk")
+
+[node name="Image" type="Sprite2D" parent="." unique_id=1995612498]
+position = Vector2(960, 540)
+texture = ExtResource("1_brk4o")
