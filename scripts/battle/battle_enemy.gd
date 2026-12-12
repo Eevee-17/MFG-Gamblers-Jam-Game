@@ -18,6 +18,7 @@ enum AttackType {
 
 var RUN_PATH_SPEED = 1.0
 var WAIT_AFTER_DEATH = 0.75
+var HOLD_HIT_ANIMATION_TIME = 0.8
 var MAX_HEALTH_RANGES = {
 	"0": [50, 100],
 	"1": [80, 150],
@@ -110,6 +111,10 @@ func damage(attack_damage):
 		die()
 	else:
 		done_with_damage_or_death.emit()
+		
+		await get_tree().create_timer(HOLD_HIT_ANIMATION_TIME).timeout
+		if (self.animation == enemy_type_id + "_hit"):
+			self.play(enemy_type_id + "_idle")
 
 
 func die():
