@@ -21,15 +21,13 @@ var WAIT_AFTER_DEATH = 0.75
 var MAX_HEALTH_RANGES = {
 	"0": [50, 100],
 	"1": [80, 150],
-	"2": [100, 150],
-	"3": [150, 200],
+	"2": [150, 200],
 	"boss": [700, 700],
 }
 var ATTACK_RANGES = {
 	"0": [10, 15],
 	"1": [5, 20],
-	"2": [10, 20],
-	"3": [15, 25],
+	"2": [15, 25],
 	"boss": [15, 25],
 }
 
@@ -70,19 +68,16 @@ func _ready() -> void:
 
 func change_enemy_type(id):
 	if (!is_boss):
-		self.frame = id
 		enemy_type_id = str(id)
-		max_health = randi_range(MAX_HEALTH_RANGES[enemy_type_id][0], MAX_HEALTH_RANGES[enemy_type_id][1])
-		current_health = max_health
-		hp_bar.update(current_health, max_health)
-		prepped_attack = prepare_attack()
 	else:
-		self.frame = 0
 		enemy_type_id = "boss"
-		max_health = MAX_HEALTH_RANGES["boss"][0]
-		current_health = max_health
-		hp_bar.update(current_health, max_health)
-		prepped_attack = prepare_attack()
+	
+	self.play(enemy_type_id + "_idle")
+	print(self, " idle")
+	max_health = randi_range(MAX_HEALTH_RANGES[enemy_type_id][0], MAX_HEALTH_RANGES[enemy_type_id][1])
+	current_health = max_health
+	hp_bar.update(current_health, max_health)
+	prepped_attack = prepare_attack()
 
 
 func _process(delta: float) -> void:
@@ -99,6 +94,8 @@ func _process(delta: float) -> void:
 
 
 func damage(attack_damage):
+	self.play(enemy_type_id + "_hit")
+	print(self, " hit")
 	var damage_popup = damage_popup_scene.instantiate()
 	damage_popup.set_enemy_font()
 	damage_popup.set_amount(-attack_damage)
@@ -149,9 +146,17 @@ func prepare_attack():
 
 
 func attack():
+	self.play(enemy_type_id + "_attack")
+	print(self, " attack")
+	
 	var use_attack = prepped_attack
 	prepped_attack = prepare_attack()
 	return use_attack
+
+
+func attack_done():
+	self.play(enemy_type_id + "_idle")
+	print(self, " idle")
 
 
 func is_selected():
