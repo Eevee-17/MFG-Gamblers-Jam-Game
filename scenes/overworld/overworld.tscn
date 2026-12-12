@@ -8,6 +8,7 @@
 [ext_resource type="Shader" uid="uid://n7b8averrlrd" path="res://scenes/overworld/overworld.gdshader" id="6_b1b42"]
 [ext_resource type="AudioStream" uid="uid://c3kj5phpf6yka" path="res://assets/sounds/samples/snd_poketrans.ogg" id="6_lvsx0"]
 [ext_resource type="Script" uid="uid://crwbgarok25wx" path="res://scenes/overworld/stick_spawner.gd" id="7_0wbp6"]
+[ext_resource type="PackedScene" uid="uid://djxtvnwhmvqto" path="res://scenes/level_indicator.tscn" id="9_bduoi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_662u0"]
 size = Vector2(205, 463)
@@ -90,3 +91,6 @@ grow_vertical = 2
 script = ExtResource("7_0wbp6")
 prop_texture = ExtResource("5_dhsp4")
 spawn_chance = 0.4
+
+[node name="LevelIndicator" parent="." unique_id=464406111 instance=ExtResource("9_bduoi")]
+position = Vector2(-960, -540)

@@ -29,6 +29,7 @@
 [ext_resource type="PackedScene" uid="uid://b6xuug5mf5rso" path="res://scenes/battle/crank.tscn" id="26_d7qte"]
 [ext_resource type="Script" uid="uid://ded8jiqwxsy5y" path="res://scripts/battle/fade_scene.gd" id="27_73faq"]
 [ext_resource type="AudioStream" uid="uid://knqywfj36i1f" path="res://assets/sounds/sound_effects/snd_pickslide.ogg" id="27_ceb08"]
+[ext_resource type="PackedScene" uid="uid://djxtvnwhmvqto" path="res://scenes/level_indicator.tscn" id="30_lxts7"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mjiip"]
 shader = ExtResource("3_22msv")
@@ -402,6 +403,8 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 script = ExtResource("27_73faq")
+
+[node name="LevelIndicator" parent="." unique_id=464406111 instance=ExtResource("30_lxts7")]
 
 [connection signal="done_with_damage_or_death" from="Enemies/Enemy1RunPath/PathFollow2D/BattleEnemy" to="Enemies" method="_on_battle_enemy_1_done_with_damage_or_death"]
 [connection signal="done_with_damage_or_death" from="Enemies/Enemy2RunPath/PathFollow2D/BattleEnemy" to="Enemies" method="_on_battle_enemy_2_done_with_damage_or_death"]
