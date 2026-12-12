@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://c3kj5phpf6yka" path="res://assets/sounds/samples/snd_poketrans.ogg" id="6_lvsx0"]
 [ext_resource type="Script" uid="uid://crwbgarok25wx" path="res://scenes/overworld/stick_spawner.gd" id="7_0wbp6"]
 [ext_resource type="AudioStream" uid="uid://c1p1hovl3i08r" path="res://assets/sounds/music/mus_forestrun.ogg" id="7_lia7k"]
+[ext_resource type="PackedScene" uid="uid://djxtvnwhmvqto" path="res://scenes/level_indicator.tscn" id="9_bduoi"]
 [ext_resource type="Texture2D" uid="uid://pbab6owt71ad" path="res://assets/characters/enemies/CA-basic.png" id="9_lia7k"]
 [ext_resource type="Texture2D" uid="uid://cimjgeo7odm5q" path="res://assets/environment/rock.png" id="10_5tehe"]
 [ext_resource type="Texture2D" uid="uid://l82xkupcuvlf" path="res://assets/environment/rifforia_front_1.png" id="11_6hgi4"]
@@ -126,3 +127,6 @@ position = Vector2(3840, 0)
 texture = ExtResource("13_hxnvt")
 script = ExtResource("12_5tehe")
 sprite_width = 3840.0
+
+[node name="LevelIndicator" parent="." unique_id=464406111 instance=ExtResource("9_bduoi")]
+position = Vector2(-960, -540)
