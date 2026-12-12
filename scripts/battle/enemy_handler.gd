@@ -16,22 +16,51 @@ var select_enemies_button_top_y
 
 
 func _ready() -> void:
-	initial_enemy_count = randi_range(1, 3)
-	if (initial_enemy_count <= 2):
-		var removed_child = get_child(randi_range(0,2))
-		remove_child(removed_child)
-		removed_child.queue_free()
-	if (initial_enemy_count <= 1):
-		var removed_child = get_child(randi_range(0,1))
-		remove_child(removed_child)
-		removed_child.queue_free()
-	
-	enemies = get_enemies_list()
 	battle_scene = get_parent()
 	finish_selecting_button = get_node("FinishSelectingButton")
+
+	# determine which enemies should exist based on level
+	var enemy_paths_to_handle = get_children()
+	match GlobalState.level: # if level isn't defined here, it gets the full three enemies
+		2:
+			remove_child(enemy_paths_to_handle[1])
+			enemy_paths_to_handle[1].queue_free()
+			
+			remove_child(enemy_paths_to_handle[2])
+			enemy_paths_to_handle[2].queue_free()
+		4:
+			remove_child(enemy_paths_to_handle[2])
+			enemy_paths_to_handle[2].queue_free()
+		6:
+			remove_child(enemy_paths_to_handle[2])
+			enemy_paths_to_handle[2].queue_free()
+		8:
+			remove_child(enemy_paths_to_handle[1])
+			enemy_paths_to_handle[1].queue_free()
+		10:
+			pass # all three >:)
+		11: # FIXME: boss fight?
+			pass # FIXME: for boss fight, would want to remove all enemies and add in boss?
 	
-	for enemy in enemies:
-		enemy.change_enemy_type(randi_range(0, 3))
+	enemies = get_enemies_list()
+	
+	# determine enemy types based on level
+	match GlobalState.level: # if level isn't defined here, it gets the full three enemies
+		2:
+			enemies[0].change_enemy_type(0)
+		4:
+			enemies[0].change_enemy_type(1)
+			enemies[1].change_enemy_type(0)
+		6:
+			enemies[0].change_enemy_type(2)
+			enemies[1].change_enemy_type(1)
+		8:
+			enemies[0].change_enemy_type(3)
+			enemies[1].change_enemy_type(2)
+		10:
+			enemies[0].change_enemy_type(3)
+			enemies[1].change_enemy_type(1)
+			enemies[2].change_enemy_type(2)
 	
 	select_enemies_button_bottom_y = finish_selecting_button.position.y
 	select_enemies_button_top_y = -finish_selecting_button.icon.get_height()

@@ -10,7 +10,6 @@ extends Sprite2D
 @export var transition_rect: ColorRect 
 @export var transition_duration: float = 1.5
 @export var transition_delay: float = 0.5
-@export_file("*.tscn") var next_scene_path: String = ""
 @export var transition_sound: AudioStream
 @onready var sfx_player: AudioStreamPlayer2D = $PokeTrans
 
@@ -84,8 +83,7 @@ func _trigger_stripe_transition() -> void:
 	)
 	await tween.finished
 
-	if next_scene_path != "":
-		get_tree().change_scene_to_file(next_scene_path)
+	GlobalState.next_level()
 
 func _process(delta: float) -> void:
 	if is_stopped:

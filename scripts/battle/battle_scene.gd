@@ -92,7 +92,10 @@ func change_state(s):
 			fade_out_button(action_buttons[3], BUTTON_FADE_LENGTH)
 			
 			action_buttons[0].text = "PLUCK"
-			action_buttons[1].text = "POWER CHORD"
+			if (GlobalState.level > 4): # TODO: tell player that they've unlocked POWER CHORD attack
+				action_buttons[1].text = "POWER CHORD"
+			else:
+				fade_out_button(action_buttons[1], BUTTON_FADE_LENGTH)
 			#action_buttons[2].text = "BEND"
 			#action_buttons[3].text = "SLIDE"
 			action_buttons[4].text = "Back"
@@ -170,7 +173,7 @@ func _process(delta: float) -> void:
 	if (finish_battle): # wrap up the battle once the player wins
 		var player_path_progress = player_path_follower.progress_ratio + PLAYER_RUN_PATH_SPEED * delta
 		if (player_path_progress >= 1.0):
-			GlobalState.next_level()
+			get_node("TransitionLayer/Fade").fade_out_end()
 		else:
 			player_path_follower.progress_ratio = player_path_progress
 	

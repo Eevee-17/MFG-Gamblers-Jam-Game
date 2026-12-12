@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://djxtvnwhmvqto"]
+
+[ext_resource type="FontFile" uid="uid://u2y7my0ljbtr" path="res://assets/fonts/radical_font.ttf" id="1_ksvr6"]
+[ext_resource type="Script" uid="uid://ch35yrlvn0fm0" path="res://scripts/level_indicator.gd" id="1_pdjbr"]
+
+[node name="LevelIndicator" type="Node2D" unique_id=464406111]
+script = ExtResource("1_pdjbr")
+
+[node name="Label" type="Label" parent="." unique_id=147355525]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 254.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("1_ksvr6")
+theme_override_font_sizes/font_size = 50
+text = "LEVEL 0/10"

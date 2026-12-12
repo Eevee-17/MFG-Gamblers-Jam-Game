@@ -4,8 +4,8 @@ extends Node
 
 var CUTSCENE_EXIT_SCENE_PATHS = [
 	"res://scenes/overworld/overworld.tscn",
-	"res://scenes/debug_menu.tscn",
-	"res://scenes/debug_menu.tscn",
+	"res://scenes/battle/battle_scene.tscn", # FIXME: should go to boss battle scene? Maybe we can just use the battle scene and spawn the boss instead?
+	"res://scenes/title_screen.tscn", # TODO: what should we give after game is completed?
 ]
 
 var cutscene_num
@@ -29,29 +29,35 @@ func next_level():
 	level += 1
 	print("level ", level)
 	
+	if (player_hp < 150 and level > 2): # heal the player if low-ish hp
+		player_hp = 150
+	
 	var scene = ""
 	match level:
+		# note: level 0 is for logic only, not a real level
 		1:
 			scene = "res://scenes/cutscene.tscn"
 		2:
-			pass
+			scene = "res://scenes/battle/battle_scene.tscn"
 		3:
-			pass
+			scene = "res://scenes/overworld/overworld.tscn"
 		4:
-			pass
+			scene = "res://scenes/battle/battle_scene.tscn"
 		5:
-			pass
+			scene = "res://scenes/overworld/overworld.tscn"
 		6:
-			pass
+			scene = "res://scenes/battle/battle_scene.tscn"
 		7:
-			pass
+			scene = "res://scenes/overworld/overworld.tscn"
 		8:
-			pass
+			scene = "res://scenes/battle/battle_scene.tscn"
 		9:
-			pass
+			scene = "res://scenes/overworld/overworld.tscn"
 		10:
-			pass
+			scene = "res://scenes/battle/battle_scene.tscn"
 		11:
-			pass
+			scene = "res://scenes/cutscene.tscn"
+		12: # note: level 12 is for logic only, not a real level
+			scene = "res://scenes/cutscene.tscn"
 	
 	get_tree().change_scene_to_file(scene)

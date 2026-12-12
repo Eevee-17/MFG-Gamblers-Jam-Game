@@ -15,6 +15,7 @@ enum AttackType {
 @export var damage_popup_scene: PackedScene
 
 var RUN_PATH_SPEED = 1.0
+var WAIT_AFTER_DEATH = 0.75
 var MAX_HEALTH_RANGES = {
 	"0": [50, 100],
 	"1": [80, 150],
@@ -37,6 +38,7 @@ var select_flame
 var battle_scene
 var enemy_handler
 var run_path_follower
+var dead_timer = 0.0
 var prepped_attack = {
 	"type": AttackType.ATTACK,
 	"amount": 0,
@@ -72,13 +74,15 @@ func change_enemy_type(id):
 
 func _process(delta: float) -> void:
 	if (is_dead()):
-		var path_progress = run_path_follower.progress_ratio + RUN_PATH_SPEED * delta
-		if (path_progress >= 1.0):
-			enemy_handler.remove_child(run_path_follower.get_parent())
-			done_with_damage_or_death.emit()
-			queue_free()
-		else:
-			run_path_follower.progress_ratio = path_progress
+		dead_timer += delta
+		if (dead_timer > WAIT_AFTER_DEATH):
+			var path_progress = run_path_follower.progress_ratio + RUN_PATH_SPEED * delta
+			if (path_progress >= 1.0):
+				enemy_handler.remove_child(run_path_follower.get_parent())
+				done_with_damage_or_death.emit()
+				queue_free()
+			else:
+				run_path_follower.progress_ratio = path_progress
 
 
 func damage(attack_damage):
@@ -93,6 +97,7 @@ func damage(attack_damage):
 	
 	if (is_dead()):
 		hp_bar.update(0, max_health)
+		await get_tree().create_timer(WAIT_AFTER_DEATH).timeout
 		die()
 	else:
 		done_with_damage_or_death.emit()

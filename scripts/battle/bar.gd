@@ -4,10 +4,16 @@ extends AnimatedSprite2D
 signal eleven
 
 
+var setup_complete = false
+
+
 func _ready() -> void:
-	self.frame = GlobalState.bar_level
 	for i in range(12):
 		get_child(i).hide()
+	
+	set_level(GlobalState.bar_level)
+	
+	setup_complete = true
 
 
 func increase_level(increase_amount):
@@ -49,7 +55,8 @@ func set_level(lvl):
 		GlobalState.bar_level = lvl
 		get_child(GlobalState.bar_level).show()
 	if (GlobalState.bar_level == 11):
-		eleven.emit()
+		if (setup_complete):
+			eleven.emit()
 		self.material.set_shader_parameter("x_amplitude", 2.0)
 	else:
 		self.material.set_shader_parameter("x_amplitude", 0.0)
