@@ -102,7 +102,7 @@ func damage(attack_damage):
 	damage_popup.set_amount(-attack_damage)
 	add_child(damage_popup)
 	
-	current_health -= attack_damage
+	current_health = min(current_health - attack_damage, max_health)
 	hp_bar.update(current_health, max_health)
 	
 	if (current_health <= 0):
