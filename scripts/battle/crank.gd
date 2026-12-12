@@ -12,6 +12,10 @@ signal go_back
 @export var CRANK_TEXT_OFFSET: float = 40.0
 @export var WAIT_SEE_TIME: float = 1.0
 
+@export var crank_handle_texture: Texture2D
+@export var crank_handle_hover_texture: Texture2D
+@export var crank_handle_pressed_texture: Texture2D
+
 var crank
 var crank_button
 var crank_texts

@@ -1,15 +1,35 @@
 [gd_scene format=3 uid="uid://b6xuug5mf5rso"]
 
 [ext_resource type="Script" uid="uid://ddubr1n4t1qc4" path="res://scripts/battle/crank.gd" id="1_s87a2"]
-[ext_resource type="Texture2D" uid="uid://c1lwxt5qfso1m" path="res://assets/ui/PA-crank.png" id="2_isjm0"]
 [ext_resource type="AudioStream" uid="uid://mwwb1f1qvuy" path="res://assets/sounds/sound_effects/crank_ding.wav" id="2_kuaoi"]
 [ext_resource type="PackedScene" uid="uid://dsrgm4ejcf0lw" path="res://scenes/battle/crank_text.tscn" id="2_qpsum"]
 [ext_resource type="FontFile" uid="uid://u2y7my0ljbtr" path="res://assets/fonts/radical_font.ttf" id="3_kuaoi"]
-[ext_resource type="Texture2D" uid="uid://coqy2iadt0csp" path="res://assets/ui/PA-crank_machine.png" id="3_qpsum"]
+[ext_resource type="Texture2D" uid="uid://b0g586m8duy1r" path="res://assets/ui/crank/guitar_crank_handle.png" id="3_u1bxi"]
+[ext_resource type="Texture2D" uid="uid://rduoy8fvvqi7" path="res://assets/ui/crank/guitar_crank_handle_hover.png" id="4_p8kg8"]
+[ext_resource type="Texture2D" uid="uid://hmkptn1b544t" path="res://assets/ui/crank/guitar_crank_handle_clicked.png" id="5_8o1wk"]
+[ext_resource type="Texture2D" uid="uid://itkbsvhabksl" path="res://assets/ui/crank/guitar_crank_base.png" id="6_4yxjl"]
+[ext_resource type="Texture2D" uid="uid://cjv1dxt0x27ud" path="res://assets/ui/crank/guitar_crank_base2.png" id="7_dsimm"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ytj6p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_4yxjl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_dsimm")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Crank" type="Node2D" unique_id=1209922422]
 script = ExtResource("1_s87a2")
 crank_ding_sound = ExtResource("2_kuaoi")
+crank_handle_texture = ExtResource("3_u1bxi")
+crank_handle_hover_texture = ExtResource("4_p8kg8")
+crank_handle_pressed_texture = ExtResource("5_8o1wk")
 
 [node name="Background" type="ColorRect" parent="." unique_id=136375477]
 offset_left = -217.0
@@ -106,19 +126,16 @@ bar_fill = 5
 [node name="Crank" type="Node2D" parent="." unique_id=1274901656]
 position = Vector2(-261, -12)
 
-[node name="CrankSprite" type="Sprite2D" parent="Crank" unique_id=950357076]
-position = Vector2(-92, -82)
-texture = ExtResource("2_isjm0")
-
 [node name="CrankButton" type="Button" parent="Crank" unique_id=1056971754]
 offset_left = -213.0
 offset_top = -197.0
-offset_right = -3.0
-offset_bottom = -3.0
+offset_right = -137.0
+offset_bottom = -135.0
 flat = true
 
-[node name="Machine" type="Sprite2D" parent="." unique_id=819295636]
-texture = ExtResource("3_qpsum")
+[node name="Machine" type="AnimatedSprite2D" parent="." unique_id=1648217088]
+sprite_frames = SubResource("SpriteFrames_ytj6p")
+autoplay = "default"
 
 [node name="BackButton" type="Button" parent="." unique_id=1991138689]
 offset_left = -13.0
