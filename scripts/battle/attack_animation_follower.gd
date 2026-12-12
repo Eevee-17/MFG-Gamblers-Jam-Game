@@ -39,6 +39,7 @@ func _process(delta: float) -> void:
 				new_progress_ratio = 1.0
 				hit_animation()
 		
+		self.progress_ratio = new_progress_ratio
 
 
 
