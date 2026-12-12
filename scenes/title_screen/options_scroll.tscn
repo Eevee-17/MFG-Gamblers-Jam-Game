@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cnccev4xiotdg" path="res://assets/ui/scroll.png" id="1_4ws55"]
 [ext_resource type="FontFile" uid="uid://u2y7my0ljbtr" path="res://assets/fonts/radical_font.ttf" id="2_40fpn"]
 [ext_resource type="Script" uid="uid://7r4xtt42gi03" path="res://scripts/title_screen/options_scroll.gd" id="2_q4ijy"]
+[ext_resource type="AudioStream" uid="uid://cm7pfdwlg41rb" path="res://assets/sounds/samples/snd_rockguitar_e.wav" id="4_q4ijy"]
 
 [node name="OptionsScroll" type="Sprite2D" unique_id=1120872087]
 texture = ExtResource("1_4ws55")
@@ -37,4 +38,38 @@ offset_bottom = 74.0
 max_value = 1.0
 step = 0.01
 
+[node name="NoteVolume" type="Label" parent="Options" unique_id=1890683150]
+offset_top = 110.0
+offset_right = 434.0
+offset_bottom = 161.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_40fpn")
+theme_override_font_sizes/font_size = 55
+text = "Note Volume"
+
+[node name="Slider" type="HSlider" parent="Options/NoteVolume" unique_id=232982829]
+layout_mode = 0
+offset_top = 58.0
+offset_right = 495.0
+offset_bottom = 74.0
+max_value = 1.0
+step = 0.01
+
+[node name="Button" type="Button" parent="Options/NoteVolume" unique_id=1448497747]
+layout_mode = 0
+offset_left = 335.0
+offset_top = 7.0
+offset_right = 478.0
+offset_bottom = 45.0
+text = "Toggle Example"
+
+[node name="Examples" type="Node" parent="." unique_id=274365413]
+
+[node name="NoteSamplePlayer" type="AudioStreamPlayer" parent="Examples" unique_id=2130543430]
+stream = ExtResource("4_q4ijy")
+volume_db = 10.0
+bus = &"Note"
+
 [connection signal="value_changed" from="Options/MasterVolume/Slider" to="." method="_on_master_volume_slider_value_changed"]
+[connection signal="value_changed" from="Options/NoteVolume/Slider" to="." method="_on_note_volume_slider_value_changed"]
+[connection signal="pressed" from="Options/NoteVolume/Button" to="." method="_on_note_example_button_pressed"]

@@ -202,6 +202,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		# create note of random pitch and play it
 		var note = AudioStreamPlayer.new()
 		note.volume_db = 4.0
+		note.bus = "Note"
 		note.stream = note_sample
 		note.pitch_scale = SAMPLE_PITCH_SCALES[randi_range(0, len(SAMPLE_PITCH_SCALES) - 1)]
 		add_child(note)

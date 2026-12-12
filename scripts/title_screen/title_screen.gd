@@ -102,4 +102,5 @@ func _on_credits_back_button_pressed() -> void:
 
 
 func _on_options_back_button_pressed() -> void:
+	options_scroll.closing()
 	move_options_scroll(true, OPTIONS_TRANSITION_TIME)

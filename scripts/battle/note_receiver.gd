@@ -57,6 +57,7 @@ func note_entering_range(note):
 	note_in_range["note"] = note
 	note_in_range["played"] = false
 
+
 func note_exiting_range(note):
 	note_in_range["note"] = null
 	note_in_range["played"] = false
