@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://bkde3c4b3a4kb" path="res://assets/misc/cutscenes/PA-end_2.png" id="4_q01xw"]
 [ext_resource type="Texture2D" uid="uid://ork870kn6p0y" path="res://assets/misc/cutscenes/PA-start_4.png" id="5_d18fx"]
 [ext_resource type="Texture2D" uid="uid://bjlnkstv4qyxg" path="res://assets/misc/cutscenes/PA-end_3.png" id="5_ury3t"]
+[ext_resource type="AudioStream" uid="uid://cakwwwsxtr2a0" path="res://assets/sounds/music/mus_cutscene.ogg" id="12_q01xw"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_h7skt"]
 animations = [{
@@ -89,3 +90,7 @@ offset_bottom = 1045.0
 theme_override_colors/font_color = Color(0.59717613, 0.59717613, 0.5971761, 1)
 theme_override_font_sizes/font_size = 40
 text = "(click to progress cutscenes)"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=727389154]
+stream = ExtResource("12_q01xw")
+autoplay = true
