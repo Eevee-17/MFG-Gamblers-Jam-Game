@@ -205,16 +205,20 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if (finish_battle): # wrap up the battle once the player wins
+		if (player.animation != "running"):
+			print("run")
+			player.play("running")
+		
 		var player_path_progress = player_path_follower.progress_ratio + PLAYER_RUN_PATH_SPEED * delta
 		if (player_path_progress >= 1.0):
 			get_node("TransitionLayer/Fade").fade_out_end()
 		else:
 			player_path_follower.progress_ratio = player_path_progress
 	
-	#if (Input.is_action_just_pressed("ui_up")):
-	#	bar.increase_level(1)
-	#if (Input.is_action_just_pressed("ui_down")):
-	#	bar.decrease_level(1)
+	if (Input.is_action_just_pressed("ui_up")):
+		bar.increase_level(1)
+	if (Input.is_action_just_pressed("ui_down")):
+		bar.decrease_level(1)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -271,8 +275,6 @@ func damage_done_to_enemies(enemy_list):
 		finish_battle = true
 		GlobalState.player_hp = player.current_health
 		player.get_node("HealthBar").hide()
-		
-		player.show_running()
 	change_state(State.ENEMY_ATTACKING)
 	enemy_handler.enemy_attack()
 

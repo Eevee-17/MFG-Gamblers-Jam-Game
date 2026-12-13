@@ -11,7 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://cmdrpc27x3eih" path="res://assets/characters/player/cithara_max_idle.png" id="5_b5irk"]
 [ext_resource type="Texture2D" uid="uid://bt4bwpwjjxdq4" path="res://assets/characters/player/cithara_max_dead.png" id="7_73srj"]
 [ext_resource type="Texture2D" uid="uid://cfeswd1k3sift" path="res://assets/characters/player/cithara_max_attack.png" id="7_b5irk"]
-[ext_resource type="Texture2D" uid="uid://cle8wptlalvh7" path="res://assets/characters/player/cithara_hit_bg.png" id="12_b5irk"]
+[ext_resource type="Texture2D" uid="uid://cimp26ldy3stp" path="res://assets/characters/player/cithara_run.png" id="9_077r4"]
+[ext_resource type="Texture2D" uid="uid://gr6akoltsowl" path="res://assets/characters/player/cithara_run2.png" id="10_4gvik"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_h7skt"]
 animations = [{
@@ -89,25 +90,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_jh3s4")
+"texture": ExtResource("9_077r4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_4gvik")
 }],
 "loop": 1,
 "name": &"running",
 "speed": 5.7
 }]
 
-[node name="BattlePlayer" type="Node2D" unique_id=789281416]
+[node name="BattlePlayer" type="AnimatedSprite2D" unique_id=1691359016]
 scale = Vector2(0.76301116, 0.7630111)
+sprite_frames = SubResource("SpriteFrames_h7skt")
+animation = &"running"
 script = ExtResource("2_u7p5w")
 damage_popup_scene = ExtResource("3_l3tcj")
-
-[node name="HitBackgound" type="Sprite2D" parent="." unique_id=1137712159]
-visible = false
-texture = ExtResource("12_b5irk")
-
-[node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=1187159550]
-sprite_frames = SubResource("SpriteFrames_h7skt")
-animation = &"idle"
 
 [node name="HealthBar" parent="." unique_id=1470122529 instance=ExtResource("2_h5y67")]
 position = Vector2(-246.3922, -266.05118)

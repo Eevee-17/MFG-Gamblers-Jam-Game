@@ -1,4 +1,4 @@
-extends Node2D
+extends AnimatedSprite2D
 
 
 @export var damage_popup_scene: PackedScene
@@ -10,12 +10,10 @@ var current_health
 var hp_bar
 var battle_scene
 var player_sprite
-var hit_background
+var dead = false
 
 
 func _ready() -> void:
-	player_sprite = get_node("PlayerSprite")
-	hit_background = get_node("HitBackgound")
 	hp_bar = get_node("HealthBar")
 	if (GlobalState.player_hp < 0):
 		current_health = max_health
@@ -27,50 +25,37 @@ func _ready() -> void:
 	hp_bar.set_player_font()
 	hp_bar.show()
 	
-	hit_background.hide()
 	show_idle()
 
 
 func show_idle():
-	#hit_background.hide()
+	if (dead):
+		return
 	
 	if (GlobalState.bar_level == 11):
-		player_sprite.play("max_idle")
+		self.play("max_idle")
 	elif (current_health <= max_health * low_hp_percent):
-		player_sprite.play("low_hp_idle")
-	elif (current_health <= 0.0):
-		show_hit()
+		self.play("low_hp_idle")
 	else:
-		player_sprite.play("idle")
+		self.play("idle")
 
 
 func show_attack():
-	#hit_background.hide()
-	
 	if (GlobalState.bar_level == 11):
-		player_sprite.play("max_attack")
+		self.play("max_attack")
 	elif (current_health <= max_health * low_hp_percent):
-		player_sprite.play("low_hp_attack")
+		self.play("low_hp_attack")
 	else:
-		player_sprite.play("attack")
+		self.play("attack")
 
 
 func show_hit():
-	#if (current_health > 0.0):
-	#	hit_background.show()
-	
 	if (GlobalState.bar_level == 11):
-		player_sprite.play("max_hit")
+		self.play("max_hit")
 	elif (current_health <= max_health * low_hp_percent):
-		player_sprite.play("low_hp_hit")
+		self.play("low_hp_hit")
 	else:
-		player_sprite.play("hit")
-
-
-func show_running():
-	#hit_background.hide()
-	
-	player_sprite.play("running")
+		self.play("hit")
 
 
 func damage(attack_damage):
@@ -101,4 +86,5 @@ func heal(heal_amount):
 
 
 func die():
+	dead = true
 	battle_scene.player_died()
