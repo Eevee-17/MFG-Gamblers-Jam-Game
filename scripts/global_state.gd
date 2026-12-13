@@ -20,10 +20,10 @@ func _ready() -> void:
 
 
 func reset():
-	cutscene_num = 1
+	cutscene_num = 0
 	bar_level = 0
 	player_hp = -1
-	level = 10
+	level = 0
 	tip_to_play = "overworld"
 
 
@@ -62,7 +62,7 @@ func next_level():
 		11:
 			scene = "res://scenes/cutscene.tscn"
 		12: # note: level 12 is for logic only, not a real level
-			scene = "res://scenes/cutscene.tscn"
+			scene = "res://scenes/boss_death_cutscene.tscn"
 	
 	get_tree().change_scene_to_file(scene)
 

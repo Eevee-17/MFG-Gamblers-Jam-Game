@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://dr3syjpf0e0fy"]
+
+[ext_resource type="Script" uid="uid://bqdohkcbdllr6" path="res://scripts/boss_death_cutscene.gd" id="1_j1u6o"]
+[ext_resource type="Texture2D" uid="uid://bwkntgyg55wsj" path="res://assets/misc/cutscenes/boss_death/bossdeath_1.png" id="2_maoqt"]
+[ext_resource type="Texture2D" uid="uid://bgnoa4sxsf6dj" path="res://assets/misc/cutscenes/boss_death/bossdeath_2.png" id="3_smv11"]
+[ext_resource type="Texture2D" uid="uid://ca1vnmcu4bcph" path="res://assets/misc/cutscenes/boss_death/bossdeath_3.png" id="4_xgjwg"]
+[ext_resource type="Texture2D" uid="uid://brnrfw05ssafy" path="res://assets/misc/cutscenes/boss_death/bossdeath_4.png" id="5_8bidc"]
+[ext_resource type="Texture2D" uid="uid://cpd6ph8ouxki6" path="res://assets/misc/cutscenes/boss_death/bossdeath_5.png" id="6_2jqht"]
+[ext_resource type="Texture2D" uid="uid://c2yc2wocf2aj1" path="res://assets/misc/cutscenes/boss_death/bossdeath_6.png" id="7_say05"]
+[ext_resource type="Texture2D" uid="uid://ou8rmhnh1u5j" path="res://assets/misc/cutscenes/boss_death/bossdeath_7.png" id="8_4htgh"]
+[ext_resource type="Texture2D" uid="uid://xjm5uoqq2xx0" path="res://assets/misc/cutscenes/boss_death/bossdeath_8.png" id="9_b203q"]
+[ext_resource type="Texture2D" uid="uid://dkyc0ev0mmnbn" path="res://assets/misc/cutscenes/boss_death/bossdeath_9.png" id="10_d8x17"]
+[ext_resource type="Texture2D" uid="uid://dwy8rdo0ki7oa" path="res://assets/misc/cutscenes/boss_death/bossdeath_10.png" id="11_g78vu"]
+[ext_resource type="Texture2D" uid="uid://cl8mlctmy5wqa" path="res://assets/misc/cutscenes/boss_death/bossdeath_11.png" id="12_0wkhc"]
+[ext_resource type="Texture2D" uid="uid://cu03vnjfxm8ah" path="res://assets/misc/cutscenes/boss_death/bossdeath_12.png" id="13_b2gg4"]
+[ext_resource type="Texture2D" uid="uid://bnt766i4ggpq7" path="res://assets/misc/cutscenes/boss_death/bossdeath_13.png" id="14_5jjde"]
+[ext_resource type="Texture2D" uid="uid://bha1q60llwo4o" path="res://assets/misc/cutscenes/boss_death/bossdeath_14.png" id="15_e8ykg"]
+[ext_resource type="Texture2D" uid="uid://cqp0kdd4gbqo2" path="res://assets/misc/cutscenes/boss_death/bossdeath_15.png" id="16_coicg"]
+[ext_resource type="Texture2D" uid="uid://26dswems7ylg" path="res://assets/misc/cutscenes/boss_death/bossdeath_16.png" id="17_xpkts"]
+[ext_resource type="Texture2D" uid="uid://bl542tatkdr1g" path="res://assets/misc/cutscenes/boss_death/bossdeath_17.png" id="18_nend4"]
+[ext_resource type="Texture2D" uid="uid://b4dqlpgr6qvj8" path="res://assets/misc/cutscenes/boss_death/bossdeath_18.png" id="19_ipde5"]
+[ext_resource type="Texture2D" uid="uid://d2dy75kuygitq" path="res://assets/misc/cutscenes/boss_death/bossdeath_19.png" id="20_2dhhs"]
+[ext_resource type="Texture2D" uid="uid://j0w1twevvlik" path="res://assets/misc/cutscenes/boss_death/bossdeath_20.png" id="21_bbntt"]
+[ext_resource type="Texture2D" uid="uid://bjcat2kqlj1kk" path="res://assets/misc/cutscenes/boss_death/bossdeath_21.png" id="22_1gr01"]
+[ext_resource type="Texture2D" uid="uid://jb4cd6hjfq8t" path="res://assets/misc/cutscenes/boss_death/bossdeath_22.png" id="23_lmp2x"]
+[ext_resource type="Texture2D" uid="uid://5wktsh6enjgx" path="res://assets/misc/cutscenes/boss_death/bossdeath_23.png" id="24_00jb2"]
+[ext_resource type="Texture2D" uid="uid://brtvdnkwug8jv" path="res://assets/misc/cutscenes/boss_death/bossdeath_24.png" id="25_pfnn3"]
+[ext_resource type="Texture2D" uid="uid://vufbtyubbnii" path="res://assets/misc/cutscenes/boss_death/bossdeath_25.png" id="26_7v0rx"]
+[ext_resource type="Texture2D" uid="uid://18avuqnbmmut" path="res://assets/misc/cutscenes/boss_death/bossdeath_26.png" id="27_g3c82"]
+[ext_resource type="Texture2D" uid="uid://5ujsqpp63la" path="res://assets/misc/cutscenes/boss_death/bossdeath_27.png" id="28_7r64d"]
+[ext_resource type="Texture2D" uid="uid://sx5a4tpvaerb" path="res://assets/misc/cutscenes/boss_death/bossdeath_28.png" id="29_kiku5"]
+[ext_resource type="Texture2D" uid="uid://c6fq58bco5whv" path="res://assets/misc/cutscenes/boss_death/bossdeath_29.png" id="30_5noda"]
+[ext_resource type="Texture2D" uid="uid://bl3dn8vf13ll0" path="res://assets/misc/cutscenes/boss_death/bossdeath_30.png" id="31_jfi4s"]
+[ext_resource type="Texture2D" uid="uid://bnuxb7k4pi1fv" path="res://assets/misc/cutscenes/boss_death/bossdeath_31.png" id="32_cwlgc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6lkng"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_maoqt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_smv11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xgjwg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_8bidc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_2jqht")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_say05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_4htgh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_b203q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_d8x17")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_g78vu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_0wkhc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_b2gg4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_5jjde")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_e8ykg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_coicg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_xpkts")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_nend4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_ipde5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_2dhhs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_bbntt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_1gr01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_lmp2x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_00jb2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_pfnn3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_7v0rx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_g3c82")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_7r64d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_kiku5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_5noda")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_jfi4s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_cwlgc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="BossDeathCutscene" type="Node2D" unique_id=131421067]
+script = ExtResource("1_j1u6o")
+FRAMES = Array[bool]([true, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, true, true, true, true, true, false, false, false, true, true, true, true, true, false, false, false, false, true, true, true, true, true, false, false, false, false, true, true, true, true, true, false, false, false, true, true, true, true, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+
+[node name="Animation" type="AnimatedSprite2D" parent="." unique_id=1714895627]
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_6lkng")
