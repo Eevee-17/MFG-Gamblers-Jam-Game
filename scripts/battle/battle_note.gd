@@ -1,7 +1,7 @@
 extends Sprite2D
 
 
-var MOVEMENT_SPEED = 200.0
+var MOVEMENT_SPEED = 400.0
 var MOVE_PAST_IF_NOT_HIT = 100.0
 var MARGIN_FOR_HIT_ERROR = 60.0
 
