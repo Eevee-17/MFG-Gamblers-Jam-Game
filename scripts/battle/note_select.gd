@@ -11,7 +11,7 @@ var TIME_BETWEEN_NOTES = {
 var ATTACK_NOTESETS = {
 	"pluck": [
 		"G3 E4 G3 E4 B3",
-		"E4 G3 G3 B3 A2",
+		"E4 G3 G3 B3 D3",
 		"E4 E2 G3 E4 A2",
 		"E2 A2 D3 G3 B3",
 	],
