@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://bt2dbe14n833" path="res://assets/environment/cannycan.png" id="11_hxnvt"]
 [ext_resource type="Script" uid="uid://cl8dfkgs6vvwb" path="res://scenes/overworld/rifforia_front_1.gd" id="12_5tehe"]
 [ext_resource type="Texture2D" uid="uid://w1dka0041772" path="res://assets/environment/rifforia_front_2.png" id="13_hxnvt"]
+[ext_resource type="Script" uid="uid://dqspih7pedd3e" path="res://scenes/overworld/centerguysprite.gd" id="13_kn0ur"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_662u0"]
 size = Vector2(205, 463)
@@ -110,6 +111,7 @@ spawn_chance = 0.4
 [node name="centerguysprite" type="Sprite2D" parent="." unique_id=465172254]
 visible = false
 texture = ExtResource("9_lia7k")
+script = ExtResource("13_kn0ur")
 
 [node name="RifforiaFront1" type="Sprite2D" parent="." unique_id=769405050]
 texture = ExtResource("11_6hgi4")
