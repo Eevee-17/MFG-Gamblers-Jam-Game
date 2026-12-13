@@ -40,6 +40,14 @@ func _ready() -> void:
 
 	_apply_slide_visuals(false)
 
+
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("slide") and !disable_actions:
+		is_sliding = true
+	if (Input.is_action_just_released("slide") or disable_actions):
+		is_sliding = false
+
+
 func _physics_process(delta: float) -> void:
 	var shift_down := Input.is_key_pressed(KEY_SHIFT)
 	var slam_just_pressed := false
@@ -65,12 +73,6 @@ func _physics_process(delta: float) -> void:
 		is_sliding = false
 		is_slamming = false
 		velocity.y = JUMP_VELOCITY
-
-	if Input.is_action_just_pressed("slide") and !disable_actions:
-		is_sliding = true
-	if (Input.is_action_just_released("slide") or disable_actions):
-		is_sliding = false
-		_apply_slide_visuals(false)
 
 	var direction := Input.get_axis("ui_left", "ui_right")
 	if direction:
