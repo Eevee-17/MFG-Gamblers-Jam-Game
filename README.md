@@ -2,7 +2,7 @@
 
 Made for the [MFG Gambler's Jam](https://itch.io/jam/the-mfg-gamblers-jam).
 
-See [itch.io page](https://eevee-17.itch.io/strings-of-the-wisp).
+See game [itch.io page](https://eevee-17.itch.io/strings-of-the-wisp).
 
 ## Credits
 
