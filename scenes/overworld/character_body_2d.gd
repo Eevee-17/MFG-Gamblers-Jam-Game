@@ -26,8 +26,6 @@ var _applied_slide_state: bool = false
 var _shift_was_pressed: bool = false
 var disable_actions: bool = false
 
-var slide_time = 0.0
-
 func _ready() -> void:
 	if sprite:
 		base_sprite_y = sprite.position.y
@@ -70,11 +68,9 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("slide") and !disable_actions:
 		is_sliding = true
-		slide_time += delta
-	if (Input.is_action_just_released("slide") or slide_time > max_slide_time or disable_actions):
+	if (Input.is_action_just_released("slide") or disable_actions):
 		is_sliding = false
 		_apply_slide_visuals(false)
-		slide_time = 0.0
 
 	var direction := Input.get_axis("ui_left", "ui_right")
 	if direction:
