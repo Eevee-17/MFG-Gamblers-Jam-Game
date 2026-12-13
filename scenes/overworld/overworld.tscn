@@ -51,6 +51,7 @@ JUMP_VELOCITY = -1000.0
 gravity_scale = 3.0
 normal_texture = SubResource("AnimatedTexture_mu5r8")
 slide_texture = ExtResource("6_mu5r8")
+slide_offset_y = 70.0
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1493209000]
 position = Vector2(39.755875, -244.31552)
