@@ -123,6 +123,9 @@ func _on_prop_body_entered(body: Node2D, prop_root: Area2D) -> void:
 			print("Player hit ", prop_root.name, " (-10 HP) -> HP: ", GlobalState.player_hp)
 			if hit_sound:
 				hit_sound.play()
+			
+			if (GlobalState.player_hp <= 0.0):
+				get_tree().change_scene_to_file("res://scenes/game_over.tscn")
 
 func _get_screen_right_x() -> float:
 	var canvas_inv := get_viewport().get_canvas_transform().affine_inverse()
