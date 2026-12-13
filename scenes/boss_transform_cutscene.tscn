@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://bkhyylekmpg1x"]
+
+[ext_resource type="Script" uid="uid://dn27663uuket6" path="res://scripts/boss_transform_cutscene.gd" id="1_idv1u"]
+[ext_resource type="Texture2D" uid="uid://xbso8mwwlp8y" path="res://assets/misc/cutscenes/transform/guitartransformation_1.png" id="2_2100v"]
+[ext_resource type="Texture2D" uid="uid://ckgydsgs4lac1" path="res://assets/misc/cutscenes/transform/guitartransformation_2.png" id="3_2msls"]
+[ext_resource type="Texture2D" uid="uid://cekp7iulne1ea" path="res://assets/misc/cutscenes/transform/guitartransformation_3.png" id="4_xw08m"]
+[ext_resource type="Texture2D" uid="uid://ds56bu6n2jmlk" path="res://assets/misc/cutscenes/transform/guitartransformation_4.png" id="5_neepf"]
+[ext_resource type="Texture2D" uid="uid://cy3bktkvj36yf" path="res://assets/misc/cutscenes/transform/guitartransformation_5.png" id="6_bjcja"]
+[ext_resource type="Texture2D" uid="uid://c0yn3s7rukwu5" path="res://assets/misc/cutscenes/transform/guitartransformation_6.png" id="7_ldqyo"]
+[ext_resource type="Texture2D" uid="uid://3mspb675w6ew" path="res://assets/misc/cutscenes/transform/guitartransformation_7.png" id="8_tmf77"]
+[ext_resource type="Texture2D" uid="uid://c1xw6ut5doiuj" path="res://assets/misc/cutscenes/transform/guitartransformation_8.png" id="9_05ua3"]
+[ext_resource type="Texture2D" uid="uid://bscgbhwh4pogo" path="res://assets/misc/cutscenes/transform/guitartransformation_9.png" id="10_8t6fn"]
+[ext_resource type="Texture2D" uid="uid://clpbhuvas8el8" path="res://assets/misc/cutscenes/transform/guitartransformation_10.png" id="11_t7wwq"]
+[ext_resource type="Texture2D" uid="uid://b3gl7eurstwu6" path="res://assets/misc/cutscenes/transform/guitartransformation_11.png" id="12_u4bgo"]
+[ext_resource type="Texture2D" uid="uid://b81gc2jqqt5p8" path="res://assets/misc/cutscenes/transform/guitartransformation_12.png" id="13_k4ka6"]
+[ext_resource type="Texture2D" uid="uid://b6nhmaey7o87j" path="res://assets/misc/cutscenes/transform/guitartransformation_13.png" id="14_g643t"]
+[ext_resource type="Texture2D" uid="uid://6ndii5xoaivj" path="res://assets/misc/cutscenes/transform/guitartransformation_14.png" id="15_tpq2e"]
+[ext_resource type="Texture2D" uid="uid://2yssi8hktkot" path="res://assets/misc/cutscenes/transform/guitartransformation_15.png" id="16_ohqdk"]
+[ext_resource type="Texture2D" uid="uid://lwyamod4sm0f" path="res://assets/misc/cutscenes/transform/guitartransformation_16.png" id="17_uoxja"]
+[ext_resource type="Texture2D" uid="uid://bbjuos6d1u7l7" path="res://assets/misc/cutscenes/transform/guitartransformation_17.png" id="18_755sc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h7skt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2100v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_2msls")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xw08m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_neepf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_bjcja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ldqyo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_tmf77")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_05ua3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_8t6fn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_t7wwq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_u4bgo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_k4ka6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_g643t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_tpq2e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_ohqdk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_uoxja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_755sc")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 20.0
+}]
+
+[node name="BossTransformCutscene" type="Node2D" unique_id=131421067]
+script = ExtResource("1_idv1u")
+
+[node name="Animation" type="AnimatedSprite2D" parent="." unique_id=1714895627]
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_h7skt")
