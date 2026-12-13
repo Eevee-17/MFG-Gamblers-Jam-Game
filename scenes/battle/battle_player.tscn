@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://coo40pvoay0pd"]
 
+[ext_resource type="Texture2D" uid="uid://bkbjwk451l16l" path="res://assets/characters/player/cithara_attack.png" id="1_7wl55"]
 [ext_resource type="Texture2D" uid="uid://bqje5ykc1ge5s" path="res://assets/characters/player/cithara_idle.png" id="1_jh3s4"]
 [ext_resource type="Texture2D" uid="uid://v2cgbvk03w1q" path="res://assets/characters/player/cithara_dead.png" id="2_7wl55"]
 [ext_resource type="PackedScene" uid="uid://dwuhvvfpi5wnx" path="res://scenes/battle/health_bar.tscn" id="2_h5y67"]
@@ -7,13 +8,15 @@
 [ext_resource type="PackedScene" uid="uid://3vc8ulas0by6" path="res://scenes/battle/damage_popup.tscn" id="3_l3tcj"]
 [ext_resource type="Texture2D" uid="uid://b1y0ox7wl61bm" path="res://assets/characters/player/cithara_hurt.png" id="3_oidsb"]
 [ext_resource type="Texture2D" uid="uid://ctrweromp63k" path="res://assets/characters/player/cithara_low_health_idle.png" id="4_73srj"]
+[ext_resource type="Texture2D" uid="uid://cmvqomsolxdfa" path="res://assets/characters/player/cithara_attack_low_hp.png" id="5_73srj"]
 [ext_resource type="Texture2D" uid="uid://cmdrpc27x3eih" path="res://assets/characters/player/cithara_max_idle.png" id="5_b5irk"]
+[ext_resource type="Texture2D" uid="uid://cfeswd1k3sift" path="res://assets/characters/player/cithara_max_attack.png" id="7_b5irk"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_h7skt"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_jh3s4")
+"texture": ExtResource("1_7wl55")
 }],
 "loop": 1,
 "name": &"attack",
@@ -45,7 +48,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_73srj")
+"texture": ExtResource("5_73srj")
 }],
 "loop": 1,
 "name": &"low_hp_attack",
@@ -61,7 +64,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("5_b5irk")
+"texture": ExtResource("7_b5irk")
 }],
 "loop": 1,
 "name": &"max_attack",
@@ -87,7 +90,7 @@ animations = [{
 [node name="BattlePlayer" type="AnimatedSprite2D" unique_id=2111380499]
 scale = Vector2(0.76301116, 0.7630111)
 sprite_frames = SubResource("SpriteFrames_h7skt")
-animation = &"hit"
+animation = &"max_attack"
 script = ExtResource("2_u7p5w")
 damage_popup_scene = ExtResource("3_l3tcj")
 

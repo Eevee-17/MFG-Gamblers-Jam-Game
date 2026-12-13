@@ -138,8 +138,6 @@ func change_state(s):
 			note_select.show()
 			
 			music.bus = "Muffle"
-			
-			player.show_attack()
 		State.SHRED_IT_ATTACK:
 			fade_out_button(shred_it_button, BUTTON_FADE_LENGTH)
 			
@@ -166,6 +164,8 @@ func change_state(s):
 			note_select.hide()
 			
 			music.bus = "Master"
+			
+			player.show_attack()
 		State.ENEMY_ATTACKING:
 			music.bus = "Master"
 			
