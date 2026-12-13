@@ -3,6 +3,8 @@ extends CharacterBody2D
 const SPEED = 0
 @export var JUMP_VELOCITY = -600.0
 
+@export var max_slide_time = 5.0
+
 @export var gravity_scale: float = 1.8
 @export var slam_speed: float = 2000.0
 @export var slam_action: StringName = &"shift"
@@ -23,6 +25,8 @@ var is_slamming: bool = false
 var _applied_slide_state: bool = false
 var _shift_was_pressed: bool = false
 var disable_actions: bool = false
+
+var slide_time = 0.0
 
 func _ready() -> void:
 	if sprite:
@@ -64,11 +68,13 @@ func _physics_process(delta: float) -> void:
 		is_slamming = false
 		velocity.y = JUMP_VELOCITY
 
-	if Input.is_action_pressed("slide") and !disable_actions:
+	if Input.is_action_just_pressed("slide") and !disable_actions:
 		is_sliding = true
-	else:
+		slide_time += delta
+	if (Input.is_action_just_released("slide") or slide_time > max_slide_time or disable_actions):
 		is_sliding = false
 		_apply_slide_visuals(false)
+		slide_time = 0.0
 
 	var direction := Input.get_axis("ui_left", "ui_right")
 	if direction:
