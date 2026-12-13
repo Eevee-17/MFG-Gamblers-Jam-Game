@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://dd4go31kgg56o"]
 
 [ext_resource type="Script" uid="uid://dv3704mer3c5v" path="res://scenes/overworld/character_body_2d.gd" id="1_n3lcv"]
-[ext_resource type="Texture2D" uid="uid://b2n44tit6kylt" path="res://assets/characters/player/image.webp" id="2_bduoi"]
 [ext_resource type="Texture2D" uid="uid://dbkdej5hgm65a" path="res://assets/environment/rifforia_forest.png" id="3_662u0"]
 [ext_resource type="Script" uid="uid://bjv4f7gdgk0ec" path="res://scenes/overworld/sprite_2d.gd" id="4_662u0"]
 [ext_resource type="PackedScene" uid="uid://dwuhvvfpi5wnx" path="res://scenes/battle/health_bar.tscn" id="4_fn02g"]
+[ext_resource type="Texture2D" uid="uid://cimp26ldy3stp" path="res://assets/characters/player/cithara_run.png" id="4_vjxgl"]
 [ext_resource type="Texture2D" uid="uid://b2snelclgf1q2" path="res://assets/environment/bush.png" id="5_dhsp4"]
+[ext_resource type="Texture2D" uid="uid://gr6akoltsowl" path="res://assets/characters/player/cithara_run2.png" id="5_mu5r8"]
 [ext_resource type="Shader" uid="uid://n7b8averrlrd" path="res://scenes/overworld/overworld.gdshader" id="6_b1b42"]
 [ext_resource type="AudioStream" uid="uid://c3kj5phpf6yka" path="res://assets/sounds/samples/snd_poketrans.ogg" id="6_lvsx0"]
+[ext_resource type="Texture2D" uid="uid://dvvk1ij3bdsmv" path="res://assets/characters/player/cithara_slide.png" id="6_mu5r8"]
 [ext_resource type="Script" uid="uid://crwbgarok25wx" path="res://scenes/overworld/stick_spawner.gd" id="7_0wbp6"]
 [ext_resource type="AudioStream" uid="uid://c1p1hovl3i08r" path="res://assets/sounds/music/mus_forestrun.ogg" id="7_lia7k"]
 [ext_resource type="PackedScene" uid="uid://djxtvnwhmvqto" path="res://scenes/level_indicator.tscn" id="9_bduoi"]
@@ -21,8 +23,15 @@
 [ext_resource type="Texture2D" uid="uid://w1dka0041772" path="res://assets/environment/rifforia_front_2.png" id="13_hxnvt"]
 [ext_resource type="Script" uid="uid://dqspih7pedd3e" path="res://scenes/overworld/centerguysprite.gd" id="13_kn0ur"]
 
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_mu5r8"]
+frames = 2
+speed_scale = 6.2
+frame_0/texture = ExtResource("4_vjxgl")
+frame_1/texture = ExtResource("5_mu5r8")
+frame_1/duration = 1.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_662u0"]
-size = Vector2(205, 434)
+size = Vector2(205, 472)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6213m"]
 
@@ -38,16 +47,17 @@ shader_parameter/stripe_color = Color(0.05, 0.05, 0.05, 1)
 z_index = 20
 position = Vector2(-753, 263)
 script = ExtResource("1_n3lcv")
-normal_texture = ExtResource("2_bduoi")
-slide_texture = ExtResource("5_dhsp4")
+JUMP_VELOCITY = -1000.0
+gravity_scale = 3.0
+normal_texture = SubResource("AnimatedTexture_mu5r8")
+slide_texture = ExtResource("6_mu5r8")
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1493209000]
-position = Vector2(7.7558756, -244.31552)
-scale = Vector2(0.5436583, 0.6090608)
-texture = ExtResource("2_bduoi")
+position = Vector2(39.755875, -244.31552)
+texture = ExtResource("4_vjxgl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=47944690]
-position = Vector2(-18.5, -256)
+position = Vector2(-18.5, -275)
 shape = SubResource("RectangleShape2D_662u0")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=252238130]
@@ -69,10 +79,8 @@ transition_sound = ExtResource("6_lvsx0")
 stream = ExtResource("7_lia7k")
 autoplay = true
 
-[node name="PokeTrans" type="AudioStreamPlayer2D" parent="Sprite2D" unique_id=811147088]
-position = Vector2(-1920, 0)
+[node name="PokeTrans" type="AudioStreamPlayer" parent="Sprite2D" unique_id=2013030706]
 stream = ExtResource("6_lvsx0")
-volume_db = 20.0
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1944125532 node_paths=PackedStringArray("transition_rect")]
 position = Vector2(1920, 0)
@@ -81,10 +89,8 @@ script = ExtResource("4_662u0")
 transition_rect = NodePath("../CanvasLayer/ColorRect")
 transition_sound = ExtResource("6_lvsx0")
 
-[node name="PokeTrans" type="AudioStreamPlayer2D" parent="Sprite2D2" unique_id=1038982652]
-position = Vector2(-1920, 0)
+[node name="PokeTrans" type="AudioStreamPlayer" parent="Sprite2D2" unique_id=133760389]
 stream = ExtResource("6_lvsx0")
-volume_db = 20.0
 
 [node name="RUN" type="AudioStreamPlayer" parent="Sprite2D2" unique_id=2127220226]
 stream = ExtResource("7_lia7k")
@@ -146,3 +152,6 @@ position = Vector2(-960, -540)
 
 [node name="HealthBar" parent="LevelIndicator" unique_id=1470122529 instance=ExtResource("4_fn02g")]
 position = Vector2(10, 75)
+
+[connection signal="stopped_scrolling" from="Sprite2D" to="CharacterBody2D" method="_on_sprite_2d_stopped_scrolling"]
+[connection signal="stopped_scrolling" from="Sprite2D2" to="CharacterBody2D" method="_on_sprite_2d_2_stopped_scrolling"]

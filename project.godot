@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Strings of the Wisp"
-run/main_scene="uid://8d3rs2mrfj7w"
+run/main_scene="uid://ds11r01lkfkp6"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/bg_color=Color(0.06666667, 0.5254902, 0.7019608, 1)
 boot_splash/stretch_mode=0

@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 const SPEED = 0
-const JUMP_VELOCITY = -600.0
+@export var JUMP_VELOCITY = -600.0
 
 @export var gravity_scale: float = 1.8
 @export var slam_speed: float = 2000.0
@@ -22,6 +22,7 @@ var is_sliding: bool = false
 var is_slamming: bool = false
 var _applied_slide_state: bool = false
 var _shift_was_pressed: bool = false
+var disable_actions: bool = false
 
 func _ready() -> void:
 	if sprite:
@@ -48,7 +49,7 @@ func _physics_process(delta: float) -> void:
 
 	if is_on_floor():
 		is_slamming = false
-	elif slam_just_pressed:
+	elif slam_just_pressed: # FIXME: right now, trees can spawn above rocks, so jumping and sliding at the same time is needed
 		is_slamming = true
 		is_sliding = false
 		velocity.y = slam_speed
@@ -58,13 +59,13 @@ func _physics_process(delta: float) -> void:
 	elif not is_on_floor():
 		velocity += get_gravity() * gravity_scale * delta
 
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+	if Input.is_action_just_pressed("ui_accept") and is_on_floor() and !disable_actions:
 		is_sliding = false
 		is_slamming = false
 		velocity.y = JUMP_VELOCITY
 
-	if Input.is_action_pressed("slide"):
-		if is_on_floor() or is_sliding:
+	if Input.is_action_pressed("slide") and !disable_actions:
+		#if is_on_floor() or is_sliding:
 			is_sliding = true
 	else:
 		is_sliding = false
@@ -102,3 +103,11 @@ func _apply_slide_visuals(sliding: bool) -> void:
 			collision.position.y = base_hitbox_y
 			if collision.shape is RectangleShape2D and base_hitbox_size != Vector2.ZERO:
 				collision.shape.size = base_hitbox_size
+
+
+func _on_sprite_2d_stopped_scrolling() -> void:
+	disable_actions = true
+
+
+func _on_sprite_2d_2_stopped_scrolling() -> void:
+	disable_actions = true

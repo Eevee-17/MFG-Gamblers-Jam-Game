@@ -89,6 +89,9 @@ func _spawn_prop() -> void:
 	_active_props.append(prop_root)
 
 func _on_prop_body_entered(body: Node2D, prop_root: Area2D) -> void:
+	if _is_stopped:
+		return
+	
 	if body is CharacterBody2D or body.is_in_group("player"):
 		var current_hp = GlobalState.get("player_hp")
 		if current_hp != null:

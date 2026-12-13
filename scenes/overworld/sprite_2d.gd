@@ -13,7 +13,7 @@ signal stopped_scrolling
 @export var transition_duration: float = 1.5
 @export var transition_delay: float = 0.5
 @export var transition_sound: AudioStream
-@onready var sfx_player: AudioStreamPlayer2D = $PokeTrans
+@onready var sfx_player: AudioStreamPlayer = $PokeTrans
 
 static var is_stopped: bool = false
 static var wrap_count: int = 0
