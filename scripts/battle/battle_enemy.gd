@@ -95,6 +95,7 @@ func _process(delta: float) -> void:
 
 func damage(attack_damage):
 	self.play(enemy_type_id + "_hit")
+	
 	var damage_popup = damage_popup_scene.instantiate()
 	damage_popup.set_enemy_font()
 	damage_popup.set_amount(-attack_damage)

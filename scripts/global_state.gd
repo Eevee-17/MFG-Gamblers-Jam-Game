@@ -31,9 +31,6 @@ func next_level():
 	level += 1
 	print("level ", level)
 	
-	if (player_hp < 150 and level > 2): # heal the player if low-ish hp
-		player_hp = 150
-	
 	var scene = ""
 	match level:
 		# note: level 0 is for logic only, not a real level
@@ -43,18 +40,22 @@ func next_level():
 			scene = "res://scenes/tips_screen.tscn"
 			tip_to_play = "battle"
 		3:
+			bump_player_hp()
 			scene = "res://scenes/overworld/overworld.tscn"
 		4:
 			scene = "res://scenes/battle/battle_scene.tscn"
 		5:
+			bump_player_hp()
 			scene = "res://scenes/overworld/overworld.tscn"
 		6:
 			scene = "res://scenes/battle/battle_scene.tscn"
 		7:
+			bump_player_hp()
 			scene = "res://scenes/overworld/overworld.tscn"
 		8:
 			scene = "res://scenes/battle/battle_scene.tscn"
 		9:
+			bump_player_hp()
 			scene = "res://scenes/overworld/overworld.tscn"
 		10:
 			scene = "res://scenes/battle/battle_scene.tscn"
@@ -64,3 +65,8 @@ func next_level():
 			scene = "res://scenes/cutscene.tscn"
 	
 	get_tree().change_scene_to_file(scene)
+
+
+func bump_player_hp(): # heal the player if low-ish hp
+	if (player_hp < 150 and level > 2):
+		player_hp = 150
