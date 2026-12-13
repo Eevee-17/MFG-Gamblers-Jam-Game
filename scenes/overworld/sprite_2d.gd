@@ -6,7 +6,7 @@ signal stopped_scrolling
 @export var sprite_width: float = 1920
 @export var screen_width: float = 1920
 @export_range(0.0, 1.0, 0.01) var stop_chance: float = 0.25
-@export var min_wraps_before_stop: int = 3
+@export var min_wraps_before_stop: int = 10
 @export var run_bush: Node2D
 @export var bush_speed: float = 1350.0
 @export var transition_rect: ColorRect
