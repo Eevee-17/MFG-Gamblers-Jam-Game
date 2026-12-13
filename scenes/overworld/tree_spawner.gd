@@ -2,7 +2,7 @@ extends Node2D
 
 @export var prop_textures: Array[Texture2D] = []
 @export var scroll_speed: float = 1350.0
-@export_range(0.0, 1.0, 0.05) var spawn_chance: float = .69
+@export_range(0.0, 1.0, 0.05) var spawn_chance: float = .66
 @export var check_interval: float = 1.0
 @export var bottom_y: float = -400.0
 @export var spawn_margin_x: float = 120.0
