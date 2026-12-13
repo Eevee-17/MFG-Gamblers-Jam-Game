@@ -53,7 +53,7 @@ func _physics_process(delta: float) -> void:
 		is_slamming = false
 	elif slam_just_pressed: # FIXME: right now, trees can spawn above rocks, so jumping and sliding at the same time is needed. Fixed as slide then jump for now
 		is_slamming = true
-		is_sliding = false
+		#is_sliding = false
 		velocity.y = slam_speed
 
 	if is_slamming:
