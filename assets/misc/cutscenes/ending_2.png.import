@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cmdrcwmk5iq2r"
-path="res://.godot/imported/PA-start_3.png-197ca1ad97514317913849e7389c51fc.ctex"
+uid="uid://diw4y20kr2lir"
+path="res://.godot/imported/ending_2.png-e2355bcf0e7437be4ae7918ae9d3828a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/misc/cutscenes/PA-start_3.png"
-dest_files=["res://.godot/imported/PA-start_3.png-197ca1ad97514317913849e7389c51fc.ctex"]
+source_file="res://assets/misc/cutscenes/ending_2.png"
+dest_files=["res://.godot/imported/ending_2.png-e2355bcf0e7437be4ae7918ae9d3828a.ctex"]
 
 [params]
 

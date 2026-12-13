@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://j73v55scfhxb"
-path="res://.godot/imported/PA-fake_end_2.png-f16e430de0621aa1602fa6d7bcdf9701.ctex"
+uid="uid://cfroojfxuwr5t"
+path="res://.godot/imported/fake_end_2.png-c9fa12b4e6cc17993db4fee41141f8f9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/misc/cutscenes/PA-fake_end_2.png"
-dest_files=["res://.godot/imported/PA-fake_end_2.png-f16e430de0621aa1602fa6d7bcdf9701.ctex"]
+source_file="res://assets/misc/cutscenes/fake_end_2.png"
+dest_files=["res://.godot/imported/fake_end_2.png-c9fa12b4e6cc17993db4fee41141f8f9.ctex"]
 
 [params]
 
