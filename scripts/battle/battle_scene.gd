@@ -37,6 +37,8 @@ enum Attack {
 
 @export var silhouette_shader_material: ShaderMaterial
 
+@export var shred_indicator_scene: PackedScene
+
 var SAMPLE_PITCH_SCALES = [
 	0.52, # E2
 	0.69, # A2
@@ -223,6 +225,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			note.stop()
 			note.queue_free()
 		)
+		
+		var shred_it_indicator = shred_indicator_scene.instantiate()
+		shred_it_text.add_child(shred_it_indicator)
 
 
 func fade_in_button(button, time):

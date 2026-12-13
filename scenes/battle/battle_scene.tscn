@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://5jvylrgd4rw7" path="res://assets/sounds/sound_effects/boss_death.wav" id="3_hxyyw"]
 [ext_resource type="PackedScene" uid="uid://bvlokhye8kbfb" path="res://scenes/battle/bar.tscn" id="3_rca61"]
 [ext_resource type="Script" uid="uid://wcmmagdcayxu" path="res://scripts/battle/enemy_handler.gd" id="4_ww1p6"]
+[ext_resource type="PackedScene" uid="uid://btic28v31jtcn" path="res://scenes/battle/shred_indicator.tscn" id="5_whijt"]
 [ext_resource type="PackedScene" uid="uid://bwecdrwlojujx" path="res://scenes/battle/note_select.tscn" id="6_rum4d"]
 [ext_resource type="Texture2D" uid="uid://l82xkupcuvlf" path="res://assets/environment/rifforia_front_1.png" id="7_7s01p"]
 [ext_resource type="PackedScene" uid="uid://di4nafv7j0c1y" path="res://scenes/battle/battle_action_button.tscn" id="7_svpld"]
@@ -195,6 +196,7 @@ script = ExtResource("1_8qdv8")
 note_sample = ExtResource("2_lxts7")
 boss_death_sound = ExtResource("3_hxyyw")
 silhouette_shader_material = SubResource("ShaderMaterial_mjiip")
+shred_indicator_scene = ExtResource("5_whijt")
 
 [node name="ForegroundLayer" type="CanvasLayer" parent="." unique_id=1472995221]
 

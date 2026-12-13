@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://btic28v31jtcn"]
+
+[ext_resource type="FontFile" uid="uid://lq1lc3rmo4a3" path="res://assets/fonts/enemy_health_font.png" id="1_qrxxg"]
+[ext_resource type="Script" uid="uid://e8dkuga7otxm" path="res://scripts/battle/shred_indicator.gd" id="2_prkd3"]
+
+[node name="ShredIndicator" type="Label" unique_id=1628270947]
+theme_override_fonts/font = ExtResource("1_qrxxg")
+theme_override_font_sizes/font_size = 50
+text = "+1"
+script = ExtResource("2_prkd3")
