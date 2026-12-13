@@ -272,7 +272,7 @@ func damage_done_to_enemies(enemy_list):
 		GlobalState.player_hp = player.current_health
 		player.get_node("HealthBar").hide()
 		
-		player.play("running")
+		player.show_running()
 	change_state(State.ENEMY_ATTACKING)
 	enemy_handler.enemy_attack()
 
@@ -293,8 +293,6 @@ func player_died():
 		return
 	
 	player_dead = true
-	
-	player.play("dead")
 	
 	var tree = get_tree()
 	while (enemy_handler.is_attacking()):
