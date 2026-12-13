@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b2n44tit6kylt" path="res://assets/characters/player/image.webp" id="2_bduoi"]
 [ext_resource type="Texture2D" uid="uid://dbkdej5hgm65a" path="res://assets/environment/rifforia_forest.png" id="3_662u0"]
 [ext_resource type="Script" uid="uid://bjv4f7gdgk0ec" path="res://scenes/overworld/sprite_2d.gd" id="4_662u0"]
+[ext_resource type="PackedScene" uid="uid://dwuhvvfpi5wnx" path="res://scenes/battle/health_bar.tscn" id="4_fn02g"]
 [ext_resource type="Texture2D" uid="uid://b2snelclgf1q2" path="res://assets/environment/bush.png" id="5_dhsp4"]
 [ext_resource type="Shader" uid="uid://n7b8averrlrd" path="res://scenes/overworld/overworld.gdshader" id="6_b1b42"]
 [ext_resource type="AudioStream" uid="uid://c3kj5phpf6yka" path="res://assets/sounds/samples/snd_poketrans.ogg" id="6_lvsx0"]
@@ -15,11 +16,13 @@
 [ext_resource type="Texture2D" uid="uid://bt2dbe14n833" path="res://assets/environment/cannycan.png" id="11_hxnvt"]
 [ext_resource type="Script" uid="uid://cl8dfkgs6vvwb" path="res://scenes/overworld/rifforia_front_1.gd" id="12_5tehe"]
 [ext_resource type="Texture2D" uid="uid://bxufxofxuk3jf" path="res://assets/characters/enemies/hi-clat_atk.png" id="12_kn0ur"]
+[ext_resource type="Script" uid="uid://dodymv6v8l884" path="res://scenes/overworld/tree_spawner.gd" id="12_vqjas"]
+[ext_resource type="Texture2D" uid="uid://bedmvkwaebyo" path="res://assets/environment/treething.png" id="13_fevyo"]
 [ext_resource type="Texture2D" uid="uid://w1dka0041772" path="res://assets/environment/rifforia_front_2.png" id="13_hxnvt"]
 [ext_resource type="Script" uid="uid://dqspih7pedd3e" path="res://scenes/overworld/centerguysprite.gd" id="13_kn0ur"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_662u0"]
-size = Vector2(205, 463)
+size = Vector2(205, 434)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6213m"]
 
@@ -44,15 +47,16 @@ scale = Vector2(0.5436583, 0.6090608)
 texture = ExtResource("2_bduoi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=47944690]
-position = Vector2(-18.5, -241.5)
+position = Vector2(-18.5, -256)
 shape = SubResource("RectangleShape2D_662u0")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=252238130]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1766990357]
-position = Vector2(-9, 270)
+position = Vector2(-9, 342)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1922577263]
+position = Vector2(0, -80)
 shape = SubResource("WorldBoundaryShape2D_6213m")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1580827279 node_paths=PackedStringArray("transition_rect")]
@@ -108,6 +112,10 @@ script = ExtResource("7_0wbp6")
 prop_textures = Array[Texture2D]([ExtResource("10_5tehe"), ExtResource("11_hxnvt")])
 spawn_chance = 0.4
 
+[node name="TreeSpawner" type="Node2D" parent="." unique_id=1437463050]
+script = ExtResource("12_vqjas")
+prop_textures = Array[Texture2D]([ExtResource("13_fevyo")])
+
 [node name="centerguysprite" type="Sprite2D" parent="." unique_id=465172254]
 visible = false
 texture = ExtResource("12_kn0ur")
@@ -135,3 +143,6 @@ sprite_width = 3840.0
 
 [node name="LevelIndicator" parent="." unique_id=464406111 instance=ExtResource("9_bduoi")]
 position = Vector2(-960, -540)
+
+[node name="HealthBar" parent="LevelIndicator" unique_id=1470122529 instance=ExtResource("4_fn02g")]
+position = Vector2(10, 75)
