@@ -1,8 +1,9 @@
 extends Sprite2D
 
 @export var background_panel: Sprite2D
-@export var giant_scale: float = 1
-@export var grow_duration: float = 2.5
+@export var giant_scale: float = 2
+@export var grow_duration: float = 1.5
+@export var x_offset: float = -350.0
 
 var _has_grown: bool = false
 var _grow_tween: Tween
@@ -24,6 +25,7 @@ func _ready() -> void:
 				panel.stopped_scrolling.connect(_on_background_stopped)
 
 func _on_background_stopped() -> void:
+	global_position = _get_visible_center_world() + Vector2(x_offset, 0.0)
 	if _has_grown:
 		return
 	_has_grown = true

@@ -10,11 +10,11 @@
 [ext_resource type="Script" uid="uid://crwbgarok25wx" path="res://scenes/overworld/stick_spawner.gd" id="7_0wbp6"]
 [ext_resource type="AudioStream" uid="uid://c1p1hovl3i08r" path="res://assets/sounds/music/mus_forestrun.ogg" id="7_lia7k"]
 [ext_resource type="PackedScene" uid="uid://djxtvnwhmvqto" path="res://scenes/level_indicator.tscn" id="9_bduoi"]
-[ext_resource type="Texture2D" uid="uid://pbab6owt71ad" path="res://assets/characters/enemies/CA-basic.png" id="9_lia7k"]
 [ext_resource type="Texture2D" uid="uid://cimjgeo7odm5q" path="res://assets/environment/rock.png" id="10_5tehe"]
 [ext_resource type="Texture2D" uid="uid://l82xkupcuvlf" path="res://assets/environment/rifforia_front_1.png" id="11_6hgi4"]
 [ext_resource type="Texture2D" uid="uid://bt2dbe14n833" path="res://assets/environment/cannycan.png" id="11_hxnvt"]
 [ext_resource type="Script" uid="uid://cl8dfkgs6vvwb" path="res://scenes/overworld/rifforia_front_1.gd" id="12_5tehe"]
+[ext_resource type="Texture2D" uid="uid://bxufxofxuk3jf" path="res://assets/characters/enemies/hi-clat_atk.png" id="12_kn0ur"]
 [ext_resource type="Texture2D" uid="uid://w1dka0041772" path="res://assets/environment/rifforia_front_2.png" id="13_hxnvt"]
 [ext_resource type="Script" uid="uid://dqspih7pedd3e" path="res://scenes/overworld/centerguysprite.gd" id="13_kn0ur"]
 
@@ -64,13 +64,11 @@ transition_sound = ExtResource("6_lvsx0")
 [node name="RUN" type="AudioStreamPlayer" parent="Sprite2D" unique_id=990865300]
 stream = ExtResource("7_lia7k")
 autoplay = true
-bus = &"Music"
 
 [node name="PokeTrans" type="AudioStreamPlayer2D" parent="Sprite2D" unique_id=811147088]
 position = Vector2(-1920, 0)
 stream = ExtResource("6_lvsx0")
 volume_db = 20.0
-bus = &"Music"
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1944125532 node_paths=PackedStringArray("transition_rect")]
 position = Vector2(1920, 0)
@@ -83,12 +81,10 @@ transition_sound = ExtResource("6_lvsx0")
 position = Vector2(-1920, 0)
 stream = ExtResource("6_lvsx0")
 volume_db = 20.0
-bus = &"Music"
 
 [node name="RUN" type="AudioStreamPlayer" parent="Sprite2D2" unique_id=2127220226]
 stream = ExtResource("7_lia7k")
 autoplay = true
-bus = &"Music"
 
 [node name="run_bush" type="Sprite2D" parent="." unique_id=743142263]
 position = Vector2(-4.7683716e-07, 0)
@@ -114,21 +110,24 @@ spawn_chance = 0.4
 
 [node name="centerguysprite" type="Sprite2D" parent="." unique_id=465172254]
 visible = false
-texture = ExtResource("9_lia7k")
+texture = ExtResource("12_kn0ur")
 script = ExtResource("13_kn0ur")
 
 [node name="RifforiaFront1" type="Sprite2D" parent="." unique_id=769405050]
+z_index = 30
 texture = ExtResource("11_6hgi4")
 script = ExtResource("12_5tehe")
 sprite_width = 3840.0
 
 [node name="RifforiaFront2" type="Sprite2D" parent="." unique_id=353642182]
+z_index = 30
 position = Vector2(1920, 0)
 texture = ExtResource("13_hxnvt")
 script = ExtResource("12_5tehe")
 sprite_width = 3840.0
 
 [node name="RifforiaFront3" type="Sprite2D" parent="." unique_id=2053905896]
+z_index = 30
 position = Vector2(3840, 0)
 texture = ExtResource("13_hxnvt")
 script = ExtResource("12_5tehe")
