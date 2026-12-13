@@ -34,6 +34,18 @@ crank_ding_sound = ExtResource("2_kuaoi")
 crank_handle_texture = ExtResource("3_u1bxi")
 crank_handle_pressed_texture = ExtResource("5_8o1wk")
 
+[node name="DarkenBackground" type="ColorRect" parent="." unique_id=1621027153]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1500.0
+offset_top = -1000.0
+offset_right = 1500.0
+offset_bottom = 1000.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5)
+
 [node name="GuitarCrankHoleBase" type="Sprite2D" parent="." unique_id=881450822]
 texture = ExtResource("6_p8kg8")
 
