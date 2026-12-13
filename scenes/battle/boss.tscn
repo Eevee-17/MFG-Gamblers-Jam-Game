@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://dh43xdwfsmq3e" path="res://assets/characters/enemies/stylo_hurt.png" id="8_whu6t"]
 [ext_resource type="Texture2D" uid="uid://k43awi1ron0f" path="res://assets/ui/buttons/flame_button_2.png" id="9_mw3i4"]
 [ext_resource type="Texture2D" uid="uid://bkuq5evkn6pic" path="res://assets/characters/enemies/stylo_idle.png" id="9_ybeaw"]
+[ext_resource type="Texture2D" uid="uid://cr5abimbrrr54" path="res://assets/characters/boss/goldbringer_atk.png" id="10_t5wra"]
 [ext_resource type="Shader" uid="uid://dx5ll6wedp0xy" path="res://shaders/shake.gdshader" id="10_u1f5b"]
 [ext_resource type="Texture2D" uid="uid://c631ove2fs4kr" path="res://assets/ui/buttons/enemy_select.png" id="11_8n1mj"]
 [ext_resource type="Texture2D" uid="uid://dc1isf6g773by" path="res://assets/characters/boss/goldbringer_death.png" id="11_u1f5b"]
@@ -106,7 +107,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("13_t0v8r")
+"texture": ExtResource("10_t5wra")
 }],
 "loop": 1,
 "name": &"boss_attack",

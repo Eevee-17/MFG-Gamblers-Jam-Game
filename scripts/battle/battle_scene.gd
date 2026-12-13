@@ -215,10 +215,10 @@ func _process(delta: float) -> void:
 		else:
 			player_path_follower.progress_ratio = player_path_progress
 	
-	if (Input.is_action_just_pressed("ui_up")):
-		bar.increase_level(1)
-	if (Input.is_action_just_pressed("ui_down")):
-		bar.decrease_level(1)
+	#if (Input.is_action_just_pressed("ui_up")):
+	#	bar.increase_level(1)
+	#if (Input.is_action_just_pressed("ui_down")):
+	#	bar.decrease_level(1)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7v8ep1am8s4r"
-path="res://.godot/imported/CA-boss.png-1617b259bc12ee25e724b2c17c77e5a9.ctex"
+uid="uid://cr5abimbrrr54"
+path="res://.godot/imported/goldbringer_atk.png-9771d8638b262fab1a2b7aed5d1c9362.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/boss/CA-boss.png"
-dest_files=["res://.godot/imported/CA-boss.png-1617b259bc12ee25e724b2c17c77e5a9.ctex"]
+source_file="res://assets/characters/boss/goldbringer_atk.png"
+dest_files=["res://.godot/imported/goldbringer_atk.png-9771d8638b262fab1a2b7aed5d1c9362.ctex"]
 
 [params]
 
