@@ -301,7 +301,7 @@ between selected enemies)"
 horizontal_alignment = 1
 
 [node name="PlayerRunPath" type="Path2D" parent="." unique_id=202291239]
-position = Vector2(785, 622)
+position = Vector2(785, 574)
 scale = Vector2(0.76301116, 0.7630111)
 curve = SubResource("Curve2D_3511k")
 
@@ -361,19 +361,20 @@ offset_bottom = 930.0
 
 [node name="BattleActionButton1" parent="UI/ActionStation" unique_id=603033526 instance=ExtResource("7_svpld")]
 layout_mode = 0
-offset_left = -120.0
-offset_top = 15.0
-offset_right = 198.0
-offset_bottom = 126.0
+offset_left = -112.0
+offset_top = 13.0
+offset_right = 206.0
+offset_bottom = 124.0
 
 [node name="BattleActionButton2" parent="UI/ActionStation" unique_id=2071108053 instance=ExtResource("7_svpld")]
 layout_mode = 0
-offset_left = -18.0
-offset_top = 116.0
-offset_right = 300.0
-offset_bottom = 227.0
+offset_left = -112.0
+offset_top = 106.0
+offset_right = 206.0
+offset_bottom = 217.0
 
 [node name="BattleActionButton3" parent="UI/ActionStation" unique_id=1603497540 instance=ExtResource("7_svpld")]
+visible = false
 layout_mode = 0
 offset_left = 31.0
 offset_top = 215.0
@@ -381,6 +382,7 @@ offset_right = 349.0
 offset_bottom = 326.0
 
 [node name="BattleActionButton4" parent="UI/ActionStation" unique_id=1855746394 instance=ExtResource("7_svpld")]
+visible = false
 layout_mode = 0
 offset_left = -74.0
 offset_top = 315.0
@@ -389,18 +391,18 @@ offset_bottom = 426.0
 
 [node name="BattleActionButton5" parent="UI/ActionStation" unique_id=1545478954 instance=ExtResource("7_svpld")]
 layout_mode = 0
-offset_left = -147.0
-offset_top = 412.0
-offset_right = 171.0
-offset_bottom = 523.0
+offset_left = -112.0
+offset_top = 414.0
+offset_right = 206.0
+offset_bottom = 525.0
 
 [node name="ShredItButton" type="Button" parent="UI/ActionStation" unique_id=443278189]
 material = SubResource("ShaderMaterial_3511k")
 layout_mode = 0
-offset_left = -372.0
-offset_top = 153.0
-offset_right = -54.0
-offset_bottom = 324.0
+offset_left = -112.0
+offset_top = 230.0
+offset_right = 206.0
+offset_bottom = 401.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
@@ -475,6 +477,7 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.5)
 
 [node name="UnlockedAttack" type="Node2D" parent="OverlayLayer/AlertBackground" unique_id=147804005]
+position = Vector2(-96, -11)
 
 [node name="Box" type="Sprite2D" parent="OverlayLayer/AlertBackground/UnlockedAttack" unique_id=1562081007]
 position = Vector2(1481.7501, 600.5)

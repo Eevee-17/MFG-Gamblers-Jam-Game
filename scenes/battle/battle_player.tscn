@@ -103,7 +103,7 @@ animations = [{
 [node name="BattlePlayer" type="AnimatedSprite2D" unique_id=1691359016]
 scale = Vector2(0.76301116, 0.7630111)
 sprite_frames = SubResource("SpriteFrames_h7skt")
-animation = &"running"
+animation = &"idle"
 script = ExtResource("2_u7p5w")
 damage_popup_scene = ExtResource("3_l3tcj")
 
