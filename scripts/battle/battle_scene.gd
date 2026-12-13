@@ -98,6 +98,8 @@ func change_state(s):
 			action_buttons[4].text = "Quit to Title"
 			
 			music.bus = "Master"
+			
+			player.show_idle()
 		State.SELECT_ATTACK:
 			# TODO: implement attacks BEND and SLIDE
 			fade_out_button(action_buttons[2], BUTTON_FADE_LENGTH)
@@ -136,6 +138,8 @@ func change_state(s):
 			note_select.show()
 			
 			music.bus = "Muffle"
+			
+			player.show_attack()
 		State.SHRED_IT_ATTACK:
 			fade_out_button(shred_it_button, BUTTON_FADE_LENGTH)
 			
@@ -146,6 +150,8 @@ func change_state(s):
 			fade_out_button(action_buttons[4], BUTTON_FADE_LENGTH)
 			
 			music.bus = "Muffle"
+			
+			player.show_attack()
 		State.CRANK:
 			fade_out_button(action_buttons[0], BUTTON_FADE_LENGTH)
 			fade_out_button(action_buttons[1], BUTTON_FADE_LENGTH)
@@ -162,6 +168,8 @@ func change_state(s):
 			music.bus = "Master"
 		State.ENEMY_ATTACKING:
 			music.bus = "Master"
+			
+			player.show_idle()
 		State.PLAYER_FINISHING_BATTLE:
 			pass
 
@@ -283,6 +291,8 @@ func player_died():
 		return
 	
 	player_dead = true
+	
+	player.play("dead")
 	
 	var tree = get_tree()
 	while (enemy_handler.is_attacking()):
