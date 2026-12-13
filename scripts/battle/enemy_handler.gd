@@ -63,7 +63,7 @@ func _ready() -> void:
 	
 	enemies = get_enemies_list()
 	
-	# determine enemy types based on level
+	# determine enemy types based on level (NOTE: when chaning here, also change in overworld jump-out thing too for now)
 	match GlobalState.level: # if level isn't defined here, it gets the full three enemies
 		2:
 			enemies[0].change_enemy_type(0)

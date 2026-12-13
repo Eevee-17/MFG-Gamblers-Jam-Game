@@ -1,5 +1,8 @@
 extends Sprite2D
 
+
+@export var enemy_sprites: Array[Texture2D]
+
 @export var background_panel: Sprite2D
 @export var giant_scale: float = 2
 @export var grow_duration: float = 1.5
@@ -23,6 +26,19 @@ func _ready() -> void:
 			var panel := parent_node.get_node_or_null(name)
 			if panel and panel.has_signal("stopped_scrolling") and not panel.stopped_scrolling.is_connected(_on_background_stopped):
 				panel.stopped_scrolling.connect(_on_background_stopped)
+	
+	# set enemy type based on battle. (NOTE: when chaning here, also change in the enemy handler too for now)
+	match GlobalState.level: # other levels default to 0 hi-clat guy
+		1:
+			self.texture = enemy_sprites[0]
+		3:
+			self.texture = enemy_sprites[1]
+		5:
+			self.texture = enemy_sprites[0]
+		7:
+			self.texture = enemy_sprites[2]
+		9:
+			self.texture = enemy_sprites[2]
 
 func _on_background_stopped() -> void:
 	global_position = _get_visible_center_world() + Vector2(x_offset, 0.0)

@@ -7,6 +7,7 @@ signal stopped_scrolling
 @export var screen_width: float = 1920
 @export_range(0.0, 1.0, 0.01) var stop_chance: float = 0.25
 @export var min_wraps_before_stop: int = 10
+@export var max_wraps_before_stop: int = 20
 @export var run_bush: Node2D
 @export var bush_speed: float = 1350.0
 @export var transition_rect: ColorRect
@@ -111,7 +112,7 @@ func _process(delta: float) -> void:
 		position.x = other_panel.position.x + screen_width - step
 		wrap_count += 1
 
-		if not has_final_panel and wrap_count > min_wraps_before_stop and randf() < stop_chance:
+		if not has_final_panel and ((wrap_count > min_wraps_before_stop and randf() < stop_chance) or wrap_count > max_wraps_before_stop):
 			has_final_panel = true
 			is_this_final_panel = true
 			if run_bush:

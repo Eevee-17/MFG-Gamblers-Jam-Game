@@ -22,6 +22,9 @@
 [ext_resource type="Texture2D" uid="uid://bedmvkwaebyo" path="res://assets/environment/treething.png" id="13_fevyo"]
 [ext_resource type="Texture2D" uid="uid://w1dka0041772" path="res://assets/environment/rifforia_front_2.png" id="13_hxnvt"]
 [ext_resource type="Script" uid="uid://dqspih7pedd3e" path="res://scenes/overworld/centerguysprite.gd" id="13_kn0ur"]
+[ext_resource type="AudioStream" uid="uid://df3r4g0gebfud" path="res://assets/sounds/sound_effects/snd_hit.ogg" id="16_2efcw"]
+[ext_resource type="Texture2D" uid="uid://cuv86bqv1xd8w" path="res://assets/characters/enemies/raddie_atk.png" id="18_nurs3"]
+[ext_resource type="Texture2D" uid="uid://g5nr1t6xtcx" path="res://assets/characters/enemies/stylo_atk.png" id="19_2efcw"]
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_mu5r8"]
 frames = 2
@@ -79,9 +82,11 @@ transition_sound = ExtResource("6_lvsx0")
 [node name="RUN" type="AudioStreamPlayer" parent="Sprite2D" unique_id=990865300]
 stream = ExtResource("7_lia7k")
 autoplay = true
+bus = &"Music"
 
 [node name="PokeTrans" type="AudioStreamPlayer" parent="Sprite2D" unique_id=2013030706]
 stream = ExtResource("6_lvsx0")
+bus = &"SFX"
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1944125532 node_paths=PackedStringArray("transition_rect")]
 position = Vector2(1920, 0)
@@ -92,10 +97,12 @@ transition_sound = ExtResource("6_lvsx0")
 
 [node name="PokeTrans" type="AudioStreamPlayer" parent="Sprite2D2" unique_id=133760389]
 stream = ExtResource("6_lvsx0")
+bus = &"SFX"
 
 [node name="RUN" type="AudioStreamPlayer" parent="Sprite2D2" unique_id=2127220226]
 stream = ExtResource("7_lia7k")
 autoplay = true
+bus = &"Music"
 
 [node name="run_bush" type="Sprite2D" parent="." unique_id=743142263]
 position = Vector2(-4.7683716e-07, 0)
@@ -123,10 +130,16 @@ spawn_chance = 0.4
 script = ExtResource("12_vqjas")
 prop_textures = Array[Texture2D]([ExtResource("13_fevyo")])
 
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=1256160143]
+stream = ExtResource("16_2efcw")
+volume_db = 5.0
+bus = &"SFX"
+
 [node name="centerguysprite" type="Sprite2D" parent="." unique_id=465172254]
 visible = false
 texture = ExtResource("12_kn0ur")
 script = ExtResource("13_kn0ur")
+enemy_sprites = Array[Texture2D]([ExtResource("12_kn0ur"), ExtResource("18_nurs3"), ExtResource("19_2efcw")])
 
 [node name="RifforiaFront1" type="Sprite2D" parent="." unique_id=769405050]
 z_index = 30

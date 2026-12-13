@@ -9,6 +9,8 @@ extends Node2D
 @export var background_panel: Node
 @export var prop_hitbox_size: Vector2 = Vector2(128, 128)
 
+var hit_sound
+
 var _timer: float = 0.0
 var _active_props: Array[Node2D] = []
 var _is_stopped: bool = false
@@ -16,6 +18,8 @@ var _is_stopped: bool = false
 func _ready() -> void:
 	_is_stopped = false
 	_connect_background_signals()
+	
+	hit_sound = get_parent().get_node("HitSound")
 
 func _connect_background_signals() -> void:
 	if background_panel and background_panel.has_signal("stopped_scrolling"):
@@ -97,6 +101,7 @@ func _on_prop_body_entered(body: Node2D, prop_root: Area2D) -> void:
 		if current_hp != null:
 			GlobalState.player_hp = max(0, current_hp - 10)
 			print("Player hit ", prop_root.name, " (-10 HP) -> HP: ", GlobalState.player_hp)
+			hit_sound.play()
 
 func _get_screen_right_x() -> float:
 	var canvas_inv := get_viewport().get_canvas_transform().affine_inverse()
