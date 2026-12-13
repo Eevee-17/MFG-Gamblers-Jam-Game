@@ -98,6 +98,8 @@ func change_state(s):
 			action_buttons[4].text = "Quit to Title"
 			
 			music.bus = "Master"
+			
+			player.show_idle()
 		State.SELECT_ATTACK:
 			# TODO: implement attacks BEND and SLIDE
 			fade_out_button(action_buttons[2], BUTTON_FADE_LENGTH)
@@ -146,6 +148,8 @@ func change_state(s):
 			fade_out_button(action_buttons[4], BUTTON_FADE_LENGTH)
 			
 			music.bus = "Muffle"
+			
+			player.show_attack()
 		State.CRANK:
 			fade_out_button(action_buttons[0], BUTTON_FADE_LENGTH)
 			fade_out_button(action_buttons[1], BUTTON_FADE_LENGTH)
@@ -160,8 +164,12 @@ func change_state(s):
 			note_select.hide()
 			
 			music.bus = "Master"
+			
+			player.show_attack()
 		State.ENEMY_ATTACKING:
 			music.bus = "Master"
+			
+			player.show_idle()
 		State.PLAYER_FINISHING_BATTLE:
 			pass
 
@@ -197,16 +205,20 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if (finish_battle): # wrap up the battle once the player wins
+		if (player.animation != "running"):
+			print("run")
+			player.play("running")
+		
 		var player_path_progress = player_path_follower.progress_ratio + PLAYER_RUN_PATH_SPEED * delta
 		if (player_path_progress >= 1.0):
 			get_node("TransitionLayer/Fade").fade_out_end()
 		else:
 			player_path_follower.progress_ratio = player_path_progress
 	
-	#if (Input.is_action_just_pressed("ui_up")):
-	#	bar.increase_level(1)
-	#if (Input.is_action_just_pressed("ui_down")):
-	#	bar.decrease_level(1)
+	if (Input.is_action_just_pressed("ui_up")):
+		bar.increase_level(1)
+	if (Input.is_action_just_pressed("ui_down")):
+		bar.decrease_level(1)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
