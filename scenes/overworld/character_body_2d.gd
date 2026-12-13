@@ -65,10 +65,10 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 
 	if Input.is_action_pressed("slide") and !disable_actions:
-		#if is_on_floor() or is_sliding:
-			is_sliding = true
+		is_sliding = true
 	else:
 		is_sliding = false
+		_apply_slide_visuals(false)
 
 	var direction := Input.get_axis("ui_left", "ui_right")
 	if direction:
