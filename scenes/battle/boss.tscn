@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bk2u77u68p6r1"]
 
 [ext_resource type="Texture2D" uid="uid://bxufxofxuk3jf" path="res://assets/characters/enemies/hi-clat_atk.png" id="1_8n1mj"]
-[ext_resource type="Texture2D" uid="uid://7v8ep1am8s4r" path="res://assets/characters/boss/CA-boss.png" id="1_puih5"]
 [ext_resource type="Texture2D" uid="uid://mqbg2bqxbw6l" path="res://assets/characters/enemies/hi-clat_hurt.png" id="2_t0v8r"]
 [ext_resource type="Texture2D" uid="uid://3bw7qctlmmgf" path="res://assets/characters/enemies/hi-clat_idle.png" id="3_k5ujw"]
 [ext_resource type="Texture2D" uid="uid://cuv86bqv1xd8w" path="res://assets/characters/enemies/raddie_atk.png" id="4_t5wra"]
@@ -24,8 +23,12 @@
 [ext_resource type="Texture2D" uid="uid://ck6fegwindo8u" path="res://assets/characters/boss/goldbringer_idle.png" id="13_t0v8r"]
 [ext_resource type="Texture2D" uid="uid://cy52o1o7b1rf2" path="res://assets/ui/buttons/enemy_select_clicked.png" id="14_t5wra"]
 [ext_resource type="Texture2D" uid="uid://bl7yoyg2j72pw" path="res://assets/ui/buttons/enemy_selected.png" id="15_i6s5n"]
+[ext_resource type="AudioStream" uid="uid://dtmaefimoj8y7" path="res://assets/sounds/sound_effects/snd_hihat.wav" id="15_k5ujw"]
+[ext_resource type="AudioStream" uid="uid://cbd2kgnkkxuer" path="res://assets/sounds/sound_effects/snd_hit2.wav" id="16_t5wra"]
 [ext_resource type="Texture2D" uid="uid://dpddxa2dxqjh6" path="res://assets/ui/buttons/enemy_selected_hover.png" id="16_uyp7u"]
+[ext_resource type="AudioStream" uid="uid://c224gceoavj83" path="res://assets/sounds/sound_effects/snd_stylophone.wav" id="17_i6s5n"]
 [ext_resource type="Texture2D" uid="uid://capntk0ls50l7" path="res://assets/ui/buttons/enemy_selected_clicked.png" id="17_y58ci"]
+[ext_resource type="AudioStream" uid="uid://cgo5uj70x3p1r" path="res://assets/sounds/sound_effects/snd_bossguitarchord.wav" id="26_u1f5b"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gxgyr"]
 animations = [{
@@ -103,7 +106,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_puih5")
+"texture": ExtResource("13_t0v8r")
 }],
 "loop": 1,
 "name": &"boss_attack",
@@ -187,6 +190,8 @@ animation = &"boss_idle"
 script = ExtResource("5_j3mxa")
 is_boss = true
 damage_popup_scene = ExtResource("6_uxu66")
+enemy_attack_sounds = Array[AudioStream]([ExtResource("15_k5ujw"), ExtResource("16_t5wra"), ExtResource("17_i6s5n")])
+boss_attack_sound = ExtResource("26_u1f5b")
 
 [node name="HealthBar" parent="." unique_id=1470122529 instance=ExtResource("7_lq0ot")]
 position = Vector2(-381, -373)
@@ -227,6 +232,9 @@ icon_selected_hover = SubResource("AnimatedTexture_75p1j")
 icon_selected_pressed = SubResource("AnimatedTexture_ugm5p")
 UNSELECTED_TEXT = "Select Boss"
 SELECTED_TEXT = "Boss Selected"
+
+[node name="AttackSound" type="AudioStreamPlayer" parent="." unique_id=899733237]
+bus = &"SFX"
 
 [connection signal="button_down" from="SelectButton" to="SelectButton" method="_on_button_down"]
 [connection signal="button_up" from="SelectButton" to="SelectButton" method="_on_button_up"]

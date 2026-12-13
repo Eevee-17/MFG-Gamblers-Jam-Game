@@ -16,6 +16,9 @@ enum AttackType {
 
 @export var damage_popup_scene: PackedScene
 
+@export var enemy_attack_sounds: Array[AudioStream]
+@export var boss_attack_sound: AudioStream
+
 var RUN_PATH_SPEED = 1.0
 var WAIT_AFTER_DEATH = 0.75
 var HOLD_HIT_ANIMATION_TIME = 0.8
@@ -41,6 +44,7 @@ var select_flame
 var battle_scene
 var enemy_handler
 var run_path_follower
+var attack_sound
 var dead_timer = 0.0
 var run_death = false
 var prepped_attack = {
@@ -56,6 +60,7 @@ func _ready() -> void:
 	hp_bar = get_node("HealthBar")
 	select_button = get_node("SelectButton")
 	select_flame = get_node("SelectButtonFlame")
+	attack_sound = get_node("AttackSound")
 	
 	change_enemy_type(0)
 	
@@ -78,6 +83,11 @@ func change_enemy_type(id):
 	current_health = max_health
 	hp_bar.update(current_health, max_health)
 	prepped_attack = prepare_attack()
+	
+	if (is_boss):
+		attack_sound.stream = boss_attack_sound
+	else:
+		attack_sound.stream = enemy_attack_sounds[id]
 
 
 func _process(delta: float) -> void:
@@ -161,6 +171,7 @@ func prepare_attack():
 
 func attack():
 	self.play(enemy_type_id + "_attack")
+	attack_sound.play()
 	
 	var use_attack = prepped_attack
 	prepped_attack = prepare_attack()

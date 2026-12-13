@@ -20,9 +20,13 @@
 [ext_resource type="Texture2D" uid="uid://c631ove2fs4kr" path="res://assets/ui/buttons/enemy_select.png" id="9_pa7ct"]
 [ext_resource type="Texture2D" uid="uid://casunayn841c3" path="res://assets/ui/buttons/enemy_select_hover.png" id="11_5t3sg"]
 [ext_resource type="Texture2D" uid="uid://cy52o1o7b1rf2" path="res://assets/ui/buttons/enemy_select_clicked.png" id="12_le3go"]
+[ext_resource type="AudioStream" uid="uid://dtmaefimoj8y7" path="res://assets/sounds/sound_effects/snd_hihat.wav" id="13_6lkng"]
 [ext_resource type="Texture2D" uid="uid://bl7yoyg2j72pw" path="res://assets/ui/buttons/enemy_selected.png" id="13_vmgdt"]
+[ext_resource type="AudioStream" uid="uid://cbd2kgnkkxuer" path="res://assets/sounds/sound_effects/snd_hit2.wav" id="14_pbj88"]
 [ext_resource type="Texture2D" uid="uid://dpddxa2dxqjh6" path="res://assets/ui/buttons/enemy_selected_hover.png" id="14_ss7y2"]
+[ext_resource type="AudioStream" uid="uid://c224gceoavj83" path="res://assets/sounds/sound_effects/snd_stylophone.wav" id="15_2px3k"]
 [ext_resource type="Texture2D" uid="uid://capntk0ls50l7" path="res://assets/ui/buttons/enemy_selected_clicked.png" id="15_amx67"]
+[ext_resource type="AudioStream" uid="uid://cgo5uj70x3p1r" path="res://assets/sounds/sound_effects/snd_bossguitarchord.wav" id="16_j75lf"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_5t3sg"]
 animations = [{
@@ -175,6 +179,8 @@ sprite_frames = SubResource("SpriteFrames_5t3sg")
 animation = &"0_attack"
 script = ExtResource("5_gj0hb")
 damage_popup_scene = ExtResource("6_it2qk")
+enemy_attack_sounds = Array[AudioStream]([ExtResource("13_6lkng"), ExtResource("14_pbj88"), ExtResource("15_2px3k")])
+boss_attack_sound = ExtResource("16_j75lf")
 
 [node name="HealthBar" parent="." unique_id=1470122529 instance=ExtResource("6_ptkf5")]
 position = Vector2(-196, -196)
@@ -213,6 +219,10 @@ icon_unselected_pressed = SubResource("AnimatedTexture_on0h7")
 icon_selected_unpressed = SubResource("AnimatedTexture_vmgdt")
 icon_selected_hover = SubResource("AnimatedTexture_75p1j")
 icon_selected_pressed = SubResource("AnimatedTexture_ugm5p")
+
+[node name="AttackSound" type="AudioStreamPlayer" parent="." unique_id=938339153]
+volume_db = 9.0
+bus = &"SFX"
 
 [connection signal="button_down" from="SelectButton" to="SelectButton" method="_on_button_down"]
 [connection signal="button_up" from="SelectButton" to="SelectButton" method="_on_button_up"]

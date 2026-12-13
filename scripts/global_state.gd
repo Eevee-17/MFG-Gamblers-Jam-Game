@@ -20,10 +20,10 @@ func _ready() -> void:
 
 
 func reset():
-	cutscene_num = 0
+	cutscene_num = 1
 	bar_level = 0
 	player_hp = -1
-	level = 0
+	level = 10
 	tip_to_play = "overworld"
 
 
