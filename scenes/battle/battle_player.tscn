@@ -108,4 +108,4 @@ script = ExtResource("2_u7p5w")
 damage_popup_scene = ExtResource("3_l3tcj")
 
 [node name="HealthBar" parent="." unique_id=1470122529 instance=ExtResource("2_h5y67")]
-position = Vector2(-246.3922, -266.05118)
+position = Vector2(-250.32399, -254.2558)

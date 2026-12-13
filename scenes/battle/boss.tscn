@@ -17,8 +17,11 @@
 [ext_resource type="Texture2D" uid="uid://bkuq5evkn6pic" path="res://assets/characters/enemies/stylo_idle.png" id="9_ybeaw"]
 [ext_resource type="Shader" uid="uid://dx5ll6wedp0xy" path="res://shaders/shake.gdshader" id="10_u1f5b"]
 [ext_resource type="Texture2D" uid="uid://c631ove2fs4kr" path="res://assets/ui/buttons/enemy_select.png" id="11_8n1mj"]
+[ext_resource type="Texture2D" uid="uid://dc1isf6g773by" path="res://assets/characters/boss/goldbringer_death.png" id="11_u1f5b"]
+[ext_resource type="Texture2D" uid="uid://b0a8tqdcprl8i" path="res://assets/characters/boss/goldbringer_hurt.png" id="12_8n1mj"]
 [ext_resource type="Script" uid="uid://owdpua41qrys" path="res://scripts/battle/select_enemy_button.gd" id="12_t0v8r"]
 [ext_resource type="Texture2D" uid="uid://casunayn841c3" path="res://assets/ui/buttons/enemy_select_hover.png" id="13_k5ujw"]
+[ext_resource type="Texture2D" uid="uid://ck6fegwindo8u" path="res://assets/characters/boss/goldbringer_idle.png" id="13_t0v8r"]
 [ext_resource type="Texture2D" uid="uid://cy52o1o7b1rf2" path="res://assets/ui/buttons/enemy_select_clicked.png" id="14_t5wra"]
 [ext_resource type="Texture2D" uid="uid://bl7yoyg2j72pw" path="res://assets/ui/buttons/enemy_selected.png" id="15_i6s5n"]
 [ext_resource type="Texture2D" uid="uid://dpddxa2dxqjh6" path="res://assets/ui/buttons/enemy_selected_hover.png" id="16_uyp7u"]
@@ -108,7 +111,15 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_puih5")
+"texture": ExtResource("11_u1f5b")
+}],
+"loop": 1,
+"name": &"boss_death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_8n1mj")
 }],
 "loop": 1,
 "name": &"boss_hit",
@@ -116,7 +127,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_puih5")
+"texture": ExtResource("13_t0v8r")
 }],
 "loop": 1,
 "name": &"boss_idle",
@@ -178,7 +189,7 @@ is_boss = true
 damage_popup_scene = ExtResource("6_uxu66")
 
 [node name="HealthBar" parent="." unique_id=1470122529 instance=ExtResource("7_lq0ot")]
-position = Vector2(-408, -451)
+position = Vector2(-381, -373)
 
 [node name="SelectButtonFlame" type="AnimatedSprite2D" parent="." unique_id=606037301]
 position = Vector2(43, -116)

@@ -109,7 +109,7 @@ point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_hxyyw"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 708, -256)
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 576, -123)
 }
 point_count = 2
 
@@ -241,7 +241,7 @@ curve = SubResource("Curve2D_ww1p6")
 enemy_i = 2
 
 [node name="BossPath" type="Path2D" parent="Enemies" unique_id=480763335]
-position = Vector2(1490, 821)
+position = Vector2(1570, 853)
 curve = SubResource("Curve2D_yekx8")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="Enemies/BossPath" unique_id=566589548]
@@ -301,7 +301,7 @@ between selected enemies)"
 horizontal_alignment = 1
 
 [node name="PlayerRunPath" type="Path2D" parent="." unique_id=202291239]
-position = Vector2(785, 574)
+position = Vector2(689, 590)
 scale = Vector2(0.76301116, 0.7630111)
 curve = SubResource("Curve2D_3511k")
 
@@ -340,13 +340,13 @@ curve = SubResource("Curve2D_hxyyw")
 
 [node name="AttackAnimationFollower" parent="AttackAnimations/AttackBoss" unique_id=1716265948 instance=ExtResource("11_nqid7")]
 visible = false
-rotation = -0.3469553
+rotation = -0.21038185
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=789540162]
 layer = 2
 
 [node name="Bar" parent="UI" unique_id=2090809494 instance=ExtResource("3_rca61")]
-position = Vector2(213, 580)
+position = Vector2(189, 580)
 
 [node name="NoteSelect" parent="UI" unique_id=2088599568 instance=ExtResource("6_rum4d")]
 position = Vector2(918, 811)
@@ -354,10 +354,11 @@ position = Vector2(918, 811)
 [node name="ActionStation" type="Control" parent="UI" unique_id=712884148]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 915.0
+offset_left = 795.0
 offset_top = 317.0
-offset_right = 1181.0
+offset_right = 1061.0
 offset_bottom = 930.0
+metadata/_edit_use_anchors_ = true
 
 [node name="BattleActionButton1" parent="UI/ActionStation" unique_id=603033526 instance=ExtResource("7_svpld")]
 layout_mode = 0
