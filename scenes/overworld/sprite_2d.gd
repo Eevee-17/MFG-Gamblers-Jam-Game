@@ -1,5 +1,7 @@
 extends Sprite2D
 
+signal stopped_scrolling
+
 @export var speed: float = 1350.0
 @export var sprite_width: float = 1920
 @export var screen_width: float = 1920
@@ -7,7 +9,7 @@ extends Sprite2D
 @export var min_wraps_before_stop: int = 3
 @export var run_bush: Node2D
 @export var bush_speed: float = 1350.0
-@export var transition_rect: ColorRect 
+@export var transition_rect: ColorRect
 @export var transition_duration: float = 1.5
 @export var transition_delay: float = 0.5
 @export var transition_sound: AudioStream
@@ -70,7 +72,6 @@ func _trigger_stripe_transition() -> void:
 	transition_rect.visible = true
 
 	if sfx_player and transition_sound:
-		$RUN.stop()
 		sfx_player.stream = transition_sound
 		sfx_player.play()
 
@@ -87,6 +88,7 @@ func _trigger_stripe_transition() -> void:
 
 func _process(delta: float) -> void:
 	if is_stopped:
+		$RUN.stop()
 		_trigger_stripe_transition()
 		return
 
@@ -101,6 +103,7 @@ func _process(delta: float) -> void:
 		var current_x := run_bush.position.x if run_bush else (position.x + sprite_width * 0.5)
 		if current_x <= target_center_x:
 			is_stopped = true
+			stopped_scrolling.emit()
 			_trigger_stripe_transition()
 			return
 
@@ -116,5 +119,6 @@ func _process(delta: float) -> void:
 				run_bush.visible = true
 
 func _exit_tree() -> void:
+	is_stopped = false
 	has_final_panel = false
 	transition_started = false
