@@ -272,7 +272,7 @@ func damage_done_to_enemies(enemy_list):
 		GlobalState.player_hp = player.current_health
 		player.get_node("HealthBar").hide()
 		
-		player.play(running)
+		player.play("running")
 	change_state(State.ENEMY_ATTACKING)
 	enemy_handler.enemy_attack()
 
