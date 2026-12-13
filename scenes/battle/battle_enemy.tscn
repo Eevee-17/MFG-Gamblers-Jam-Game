@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dkbuisn26hfqo"]
 
 [ext_resource type="Texture2D" uid="uid://3bw7qctlmmgf" path="res://assets/characters/enemies/hi-clat_idle.png" id="1_05cbu"]
-[ext_resource type="Texture2D" uid="uid://7v8ep1am8s4r" path="res://assets/characters/boss/CA-boss.png" id="1_pa7ct"]
 [ext_resource type="Texture2D" uid="uid://mqbg2bqxbw6l" path="res://assets/characters/enemies/hi-clat_hurt.png" id="2_nom2l"]
 [ext_resource type="Texture2D" uid="uid://bxufxofxuk3jf" path="res://assets/characters/enemies/hi-clat_atk.png" id="3_pbybk"]
 [ext_resource type="Texture2D" uid="uid://cuv86bqv1xd8w" path="res://assets/characters/enemies/raddie_atk.png" id="4_6lkng"]
@@ -18,6 +17,7 @@
 [ext_resource type="Script" uid="uid://owdpua41qrys" path="res://scripts/battle/select_enemy_button.gd" id="9_f88qq"]
 [ext_resource type="Texture2D" uid="uid://bkuq5evkn6pic" path="res://assets/characters/enemies/stylo_idle.png" id="9_giufw"]
 [ext_resource type="Texture2D" uid="uid://c631ove2fs4kr" path="res://assets/ui/buttons/enemy_select.png" id="9_pa7ct"]
+[ext_resource type="Texture2D" uid="uid://cr5abimbrrr54" path="res://assets/characters/boss/goldbringer_atk.png" id="10_6lkng"]
 [ext_resource type="Texture2D" uid="uid://casunayn841c3" path="res://assets/ui/buttons/enemy_select_hover.png" id="11_5t3sg"]
 [ext_resource type="Texture2D" uid="uid://cy52o1o7b1rf2" path="res://assets/ui/buttons/enemy_select_clicked.png" id="12_le3go"]
 [ext_resource type="AudioStream" uid="uid://dtmaefimoj8y7" path="res://assets/sounds/sound_effects/snd_hihat.wav" id="13_6lkng"]
@@ -104,7 +104,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_pa7ct")
+"texture": ExtResource("10_6lkng")
 }],
 "loop": 1,
 "name": &"boss_attack",
@@ -112,7 +112,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_pa7ct")
+"texture": null
 }],
 "loop": 1,
 "name": &"boss_hit",
@@ -120,7 +120,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_pa7ct")
+"texture": null
 }],
 "loop": 1,
 "name": &"boss_idle",
@@ -176,7 +176,7 @@ frame_0/texture = ExtResource("15_amx67")
 
 [node name="BattleEnemy" type="AnimatedSprite2D" unique_id=1167809214]
 sprite_frames = SubResource("SpriteFrames_5t3sg")
-animation = &"0_attack"
+animation = &"0_idle"
 script = ExtResource("5_gj0hb")
 damage_popup_scene = ExtResource("6_it2qk")
 enemy_attack_sounds = Array[AudioStream]([ExtResource("13_6lkng"), ExtResource("14_pbj88"), ExtResource("15_2px3k")])
