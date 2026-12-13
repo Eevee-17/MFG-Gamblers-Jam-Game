@@ -42,8 +42,12 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("slide") and !disable_actions:
+	if Input.is_action_pressed("slide") and !disable_actions:
 		is_sliding = true
+	else:
+		is_sliding = false
+	#if Input.is_action_just_pressed("slide") and !disable_actions:
+	#	is_sliding = true
 	if (Input.is_action_just_released("slide") or disable_actions):
 		is_sliding = false
 
@@ -70,7 +74,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * gravity_scale * delta
 
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor() and !disable_actions:
-		is_sliding = false
+		#is_sliding = false
 		is_slamming = false
 		velocity.y = JUMP_VELOCITY
 
