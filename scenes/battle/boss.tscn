@@ -1,0 +1,224 @@
+[gd_scene format=3 uid="uid://bk2u77u68p6r1"]
+
+[ext_resource type="Texture2D" uid="uid://bxufxofxuk3jf" path="res://assets/characters/enemies/hi-clat_atk.png" id="1_8n1mj"]
+[ext_resource type="Texture2D" uid="uid://7v8ep1am8s4r" path="res://assets/characters/boss/CA-boss.png" id="1_puih5"]
+[ext_resource type="Texture2D" uid="uid://mqbg2bqxbw6l" path="res://assets/characters/enemies/hi-clat_hurt.png" id="2_t0v8r"]
+[ext_resource type="Texture2D" uid="uid://3bw7qctlmmgf" path="res://assets/characters/enemies/hi-clat_idle.png" id="3_k5ujw"]
+[ext_resource type="Texture2D" uid="uid://cuv86bqv1xd8w" path="res://assets/characters/enemies/raddie_atk.png" id="4_t5wra"]
+[ext_resource type="Texture2D" uid="uid://0o2agt3shdrw" path="res://assets/characters/enemies/raddie_hurt.png" id="5_i6s5n"]
+[ext_resource type="Script" uid="uid://da3talq11k4ux" path="res://scripts/battle/battle_enemy.gd" id="5_j3mxa"]
+[ext_resource type="PackedScene" uid="uid://3vc8ulas0by6" path="res://scenes/battle/damage_popup.tscn" id="6_uxu66"]
+[ext_resource type="Texture2D" uid="uid://cpquwglftcbhg" path="res://assets/characters/enemies/raddie_idle.png" id="6_uyp7u"]
+[ext_resource type="PackedScene" uid="uid://dwuhvvfpi5wnx" path="res://scenes/battle/health_bar.tscn" id="7_lq0ot"]
+[ext_resource type="Texture2D" uid="uid://g5nr1t6xtcx" path="res://assets/characters/enemies/stylo_atk.png" id="7_y58ci"]
+[ext_resource type="Texture2D" uid="uid://c7g810r8txs8a" path="res://assets/ui/buttons/flame_button_1.png" id="8_6f4eh"]
+[ext_resource type="Texture2D" uid="uid://dh43xdwfsmq3e" path="res://assets/characters/enemies/stylo_hurt.png" id="8_whu6t"]
+[ext_resource type="Texture2D" uid="uid://k43awi1ron0f" path="res://assets/ui/buttons/flame_button_2.png" id="9_mw3i4"]
+[ext_resource type="Texture2D" uid="uid://bkuq5evkn6pic" path="res://assets/characters/enemies/stylo_idle.png" id="9_ybeaw"]
+[ext_resource type="Shader" uid="uid://dx5ll6wedp0xy" path="res://shaders/shake.gdshader" id="10_u1f5b"]
+[ext_resource type="Texture2D" uid="uid://c631ove2fs4kr" path="res://assets/ui/buttons/enemy_select.png" id="11_8n1mj"]
+[ext_resource type="Script" uid="uid://owdpua41qrys" path="res://scripts/battle/select_enemy_button.gd" id="12_t0v8r"]
+[ext_resource type="Texture2D" uid="uid://casunayn841c3" path="res://assets/ui/buttons/enemy_select_hover.png" id="13_k5ujw"]
+[ext_resource type="Texture2D" uid="uid://cy52o1o7b1rf2" path="res://assets/ui/buttons/enemy_select_clicked.png" id="14_t5wra"]
+[ext_resource type="Texture2D" uid="uid://bl7yoyg2j72pw" path="res://assets/ui/buttons/enemy_selected.png" id="15_i6s5n"]
+[ext_resource type="Texture2D" uid="uid://dpddxa2dxqjh6" path="res://assets/ui/buttons/enemy_selected_hover.png" id="16_uyp7u"]
+[ext_resource type="Texture2D" uid="uid://capntk0ls50l7" path="res://assets/ui/buttons/enemy_selected_clicked.png" id="17_y58ci"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gxgyr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8n1mj")
+}],
+"loop": 1,
+"name": &"0_attack",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_t0v8r")
+}],
+"loop": 1,
+"name": &"0_hit",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_k5ujw")
+}],
+"loop": 1,
+"name": &"0_idle",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_t5wra")
+}],
+"loop": 1,
+"name": &"1_attack",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_i6s5n")
+}],
+"loop": 1,
+"name": &"1_hit",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_uyp7u")
+}],
+"loop": 1,
+"name": &"1_idle",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_y58ci")
+}],
+"loop": 1,
+"name": &"2_attack",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_whu6t")
+}],
+"loop": 1,
+"name": &"2_hit",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_ybeaw")
+}],
+"loop": 1,
+"name": &"2_idle",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_puih5")
+}],
+"loop": 1,
+"name": &"boss_attack",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_puih5")
+}],
+"loop": 1,
+"name": &"boss_hit",
+"speed": 5.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_puih5")
+}],
+"loop": 1,
+"name": &"boss_idle",
+"speed": 5.7
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ytj6p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_6f4eh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_mw3i4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.7
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pa7ct"]
+shader = ExtResource("10_u1f5b")
+shader_parameter/x_amplitude = 0.0
+shader_parameter/x_frequency = 0.0
+shader_parameter/x_time_offset = 0.0
+shader_parameter/y_amplitude = 1.0
+shader_parameter/y_frequency = 15.0
+shader_parameter/y_time_offset = 0.0
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_bo0ie"]
+speed_scale = 5.7
+frame_0/texture = ExtResource("11_8n1mj")
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_nxy77"]
+speed_scale = 5.7
+frame_0/texture = ExtResource("13_k5ujw")
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_on0h7"]
+speed_scale = 5.7
+frame_0/texture = ExtResource("14_t5wra")
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_vmgdt"]
+speed_scale = 5.7
+frame_0/texture = ExtResource("15_i6s5n")
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_75p1j"]
+speed_scale = 5.7
+frame_0/texture = ExtResource("16_uyp7u")
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_ugm5p"]
+speed_scale = 5.7
+frame_0/texture = ExtResource("17_y58ci")
+
+[node name="Boss" type="AnimatedSprite2D" unique_id=1167809214]
+sprite_frames = SubResource("SpriteFrames_gxgyr")
+animation = &"boss_idle"
+script = ExtResource("5_j3mxa")
+is_boss = true
+damage_popup_scene = ExtResource("6_uxu66")
+
+[node name="HealthBar" parent="." unique_id=1470122529 instance=ExtResource("7_lq0ot")]
+position = Vector2(-408, -451)
+
+[node name="SelectButtonFlame" type="AnimatedSprite2D" parent="." unique_id=606037301]
+position = Vector2(43, -116)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_ytj6p")
+autoplay = "default"
+frame_progress = 0.9942823
+
+[node name="SelectButton" type="Button" parent="." unique_id=630251202]
+material = SubResource("ShaderMaterial_pa7ct")
+offset_left = -91.0
+offset_top = -163.0
+offset_right = 464.0
+offset_bottom = 114.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_constants/line_spacing = -15
+theme_override_font_sizes/font_size = 80
+text = "Select Boss"
+icon = SubResource("AnimatedTexture_bo0ie")
+flat = true
+icon_alignment = 1
+script = ExtResource("12_t0v8r")
+icon_unselected_unpressed = SubResource("AnimatedTexture_bo0ie")
+icon_unselected_hover = SubResource("AnimatedTexture_nxy77")
+icon_unselected_pressed = SubResource("AnimatedTexture_on0h7")
+icon_selected_unpressed = SubResource("AnimatedTexture_vmgdt")
+icon_selected_hover = SubResource("AnimatedTexture_75p1j")
+icon_selected_pressed = SubResource("AnimatedTexture_ugm5p")
+UNSELECTED_TEXT = "Select Boss"
+SELECTED_TEXT = "Boss Selected"
+
+[connection signal="button_down" from="SelectButton" to="SelectButton" method="_on_button_down"]
+[connection signal="button_up" from="SelectButton" to="SelectButton" method="_on_button_up"]
+[connection signal="mouse_entered" from="SelectButton" to="SelectButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="SelectButton" to="SelectButton" method="_on_mouse_exited"]
+[connection signal="pressed" from="SelectButton" to="SelectButton" method="_on_pressed"]

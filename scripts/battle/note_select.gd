@@ -9,14 +9,20 @@ var TIME_BETWEEN_NOTES = {
 	"power_chord": 2.0,
 }
 var ATTACK_NOTESETS = {
-	"pluck": ["E3 B4 E3 B4 G3",
-				"F4 G3 G3 B4 E3",
-				"D4 E3 B4 E3 G3"], # includes letter keys: "F3 G3 B4 A4 G3 F3 E3",
-	"power_chord": ["E3-G3-B4 G3-B4-F4 G3-B4-D4",
-					"G3-B4-F4 E3-G3-D4 E3-G3-B4"], # includes letter keys: "F3-A4-D4 E3-G3-B4 F3-G3-C4 E3-G3-C4"
+	"pluck": [
+		"G3 E4 G3 E4 B3",
+		"E4 G3 G3 B3 D3",
+		"E4 E2 G3 E4 A2",
+		"E2 A2 D3 G3 B3",
+	],
+	"power_chord": [
+		"E2-A2-D3 E2-D3-G3 D3-G3-B3",
+		"D3-G3-B3 A2-D3-E4 E2-B3-E4",
+		"E2-G3-B3 D3-G3-B3 E2-A2-D3",
+	],
 }
 var ATTACK_NOTE_DAMAGE_RANGES = {
-	"pluck": [7, 12],
+	"pluck": [6, 10],
 	"power_chord": [4, 9],
 }
 

@@ -2,7 +2,7 @@ extends Control
 
 
 @export var action: String
-@export var pitch_scale: float = 1.0 # F4 1.34, E4 1.27, D4 1.13, C4 1.0, B4 0.95, A4 0.85, G3 0.75, F3 0.67, E3 0.63
+@export var pitch_scale: float = 1.0
 
 var key_highlight
 var sample_player
@@ -56,6 +56,7 @@ func disable():
 func note_entering_range(note):
 	note_in_range["note"] = note
 	note_in_range["played"] = false
+
 
 func note_exiting_range(note):
 	note_in_range["note"] = null

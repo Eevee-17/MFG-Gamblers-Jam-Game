@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dpbsetljgc73e" path="res://scripts/battle/battle_scene.gd" id="1_8qdv8"]
 [ext_resource type="PackedScene" uid="uid://coo40pvoay0pd" path="res://scenes/battle/battle_player.tscn" id="1_kinr6"]
-[ext_resource type="AudioStream" uid="uid://ekainxetkeog" path="res://assets/sounds/samples/snd_rockguitar.wav" id="2_73faq"]
+[ext_resource type="AudioStream" uid="uid://cm7pfdwlg41rb" path="res://assets/sounds/samples/snd_rockguitar_e.wav" id="2_lxts7"]
 [ext_resource type="PackedScene" uid="uid://dkbuisn26hfqo" path="res://scenes/battle/battle_enemy.tscn" id="2_rca61"]
 [ext_resource type="Texture2D" uid="uid://dbkdej5hgm65a" path="res://assets/environment/rifforia_forest.png" id="3_7i1my"]
 [ext_resource type="Shader" uid="uid://dunpshmk287k5" path="res://shaders/silhouette.gdshader" id="3_22msv"]
+[ext_resource type="AudioStream" uid="uid://5jvylrgd4rw7" path="res://assets/sounds/sound_effects/boss_death.wav" id="3_hxyyw"]
 [ext_resource type="PackedScene" uid="uid://bvlokhye8kbfb" path="res://scenes/battle/bar.tscn" id="3_rca61"]
 [ext_resource type="Script" uid="uid://wcmmagdcayxu" path="res://scripts/battle/enemy_handler.gd" id="4_ww1p6"]
 [ext_resource type="PackedScene" uid="uid://bwecdrwlojujx" path="res://scenes/battle/note_select.tscn" id="6_rum4d"]
@@ -14,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://w1dka0041772" path="res://assets/environment/rifforia_front_2.png" id="8_tc5fe"]
 [ext_resource type="Shader" uid="uid://dx5ll6wedp0xy" path="res://shaders/shake.gdshader" id="9_puhd7"]
 [ext_resource type="Texture2D" uid="uid://cnccev4xiotdg" path="res://assets/ui/scroll.png" id="9_vwcfl"]
+[ext_resource type="PackedScene" uid="uid://bk2u77u68p6r1" path="res://scenes/battle/boss.tscn" id="9_yekx8"]
 [ext_resource type="Script" uid="uid://daof4jgk5ex67" path="res://scripts/battle/crank_it_button.gd" id="10_3511k"]
 [ext_resource type="PackedScene" uid="uid://bapjs2qpl5b3i" path="res://scenes/battle/attack_animation_follower.tscn" id="11_nqid7"]
 [ext_resource type="Texture2D" uid="uid://bq7cbijwaay28" path="res://assets/ui/buttons/ultimate_button_1.png" id="13_7s01p"]
@@ -29,7 +31,14 @@
 [ext_resource type="PackedScene" uid="uid://b6xuug5mf5rso" path="res://scenes/battle/crank.tscn" id="26_d7qte"]
 [ext_resource type="Script" uid="uid://ded8jiqwxsy5y" path="res://scripts/battle/fade_scene.gd" id="27_73faq"]
 [ext_resource type="AudioStream" uid="uid://knqywfj36i1f" path="res://assets/sounds/sound_effects/snd_pickslide.ogg" id="27_ceb08"]
+[ext_resource type="Texture2D" uid="uid://bymmg3eendkpb" path="res://assets/misc/tips/power_chord_1_white.png" id="29_4xti3"]
 [ext_resource type="PackedScene" uid="uid://djxtvnwhmvqto" path="res://scenes/level_indicator.tscn" id="30_lxts7"]
+[ext_resource type="AudioStream" uid="uid://clhbpgvudtu7f" path="res://assets/sounds/music/mus_boss.ogg" id="30_mi3e6"]
+[ext_resource type="AudioStream" uid="uid://dh86n5joabcf4" path="res://assets/sounds/music/mus_tips.ogg" id="30_upfwi"]
+[ext_resource type="Texture2D" uid="uid://epoh6nl4261j" path="res://assets/misc/tips/power_chord_2_white.png" id="30_yekx8"]
+[ext_resource type="Texture2D" uid="uid://b7gkpta4w6tq8" path="res://assets/ui/tip_box_white.png" id="31_upfwi"]
+[ext_resource type="Texture2D" uid="uid://pdeiqeugk4t7" path="res://assets/misc/tips/power_chord_1_black.png" id="32_xgwun"]
+[ext_resource type="Texture2D" uid="uid://bh432h4gs1wbj" path="res://assets/misc/tips/power_chord_2_black.png" id="33_b5nf0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mjiip"]
 shader = ExtResource("3_22msv")
@@ -67,6 +76,12 @@ _data = {
 }
 point_count = 10
 
+[sub_resource type="Curve2D" id="Curve2D_yekx8"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1100, 0)
+}
+point_count = 2
+
 [sub_resource type="Curve2D" id="Curve2D_3511k"]
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2200, 0)
@@ -87,7 +102,13 @@ point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_ceb08"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 558, 212)
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 581, 227)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_hxyyw"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 708, -256)
 }
 point_count = 2
 
@@ -144,9 +165,35 @@ animations = [{
 "speed": 5.7
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_f2tve"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("32_xgwun")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_b5nf0")
+}],
+"loop": 1,
+"name": &"black",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("29_4xti3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_yekx8")
+}],
+"loop": 1,
+"name": &"white",
+"speed": 5.7
+}]
+
 [node name="BattleScene" type="Node2D" unique_id=1320447679]
 script = ExtResource("1_8qdv8")
-note_sample = ExtResource("2_73faq")
+note_sample = ExtResource("2_lxts7")
+boss_death_sound = ExtResource("3_hxyyw")
 silhouette_shader_material = SubResource("ShaderMaterial_mjiip")
 
 [node name="ForegroundLayer" type="CanvasLayer" parent="." unique_id=1472995221]
@@ -190,6 +237,16 @@ curve = SubResource("Curve2D_ww1p6")
 
 [node name="BattleEnemy" parent="Enemies/Enemy3RunPath/PathFollow2D" unique_id=877113449 instance=ExtResource("2_rca61")]
 enemy_i = 2
+
+[node name="BossPath" type="Path2D" parent="Enemies" unique_id=480763335]
+position = Vector2(1490, 821)
+curve = SubResource("Curve2D_yekx8")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Enemies/BossPath" unique_id=566589548]
+
+[node name="Boss" parent="Enemies/BossPath/PathFollow2D" unique_id=427310984 instance=ExtResource("9_yekx8")]
+position = Vector2(-57, -348)
+enemy_i = 3
 
 [node name="FinishSelectingButton" type="Button" parent="Enemies" unique_id=165021670]
 offset_left = 1489.0
@@ -274,7 +331,14 @@ curve = SubResource("Curve2D_ceb08")
 
 [node name="AttackAnimationFollower" parent="AttackAnimations/AttackEnemy3" unique_id=248328099 instance=ExtResource("11_nqid7")]
 visible = false
-rotation = 0.36308438
+rotation = 0.37246844
+
+[node name="AttackBoss" type="Path2D" parent="AttackAnimations" unique_id=1470345050]
+curve = SubResource("Curve2D_hxyyw")
+
+[node name="AttackAnimationFollower" parent="AttackAnimations/AttackBoss" unique_id=1716265948 instance=ExtResource("11_nqid7")]
+visible = false
+rotation = -0.3469553
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=789540162]
 layer = 2
@@ -283,7 +347,7 @@ layer = 2
 position = Vector2(213, 580)
 
 [node name="NoteSelect" parent="UI" unique_id=2088599568 instance=ExtResource("6_rum4d")]
-position = Vector2(758, 928)
+position = Vector2(918, 811)
 
 [node name="ActionStation" type="Control" parent="UI" unique_id=712884148]
 layout_mode = 3
@@ -376,15 +440,25 @@ sprite_frames = SubResource("SpriteFrames_ytj6p")
 autoplay = "default"
 
 [node name="Crank" parent="UI" unique_id=1209922422 instance=ExtResource("26_d7qte")]
+visible = false
 position = Vector2(743, 540)
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1775335719]
 stream = ExtResource("13_puhd7")
-autoplay = true
+bus = &"Music"
+
+[node name="BossMusic" type="AudioStreamPlayer" parent="." unique_id=1041208844]
+stream = ExtResource("30_mi3e6")
+bus = &"Music"
+
+[node name="TipsMusic" type="AudioStreamPlayer" parent="." unique_id=1250516656]
+stream = ExtResource("30_upfwi")
+bus = &"Music"
 
 [node name="BarMaxSound" type="AudioStreamPlayer" parent="." unique_id=1310069025]
 stream = ExtResource("27_ceb08")
 volume_db = 10.0
+bus = &"SFX"
 
 [node name="OverlayLayer" type="CanvasLayer" parent="." unique_id=1345167877]
 layer = 5
@@ -398,31 +472,36 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.5)
 
-[node name="UnlockedAttack" type="ColorRect" parent="OverlayLayer/AlertBackground" unique_id=243620031]
-layout_mode = 0
-offset_left = 807.0
-offset_top = 537.0
-offset_right = 1307.0
-offset_bottom = 749.0
+[node name="UnlockedAttack" type="Node2D" parent="OverlayLayer/AlertBackground" unique_id=147804005]
+
+[node name="Box" type="Sprite2D" parent="OverlayLayer/AlertBackground/UnlockedAttack" unique_id=1562081007]
+position = Vector2(1481.7501, 600.5)
+scale = Vector2(0.70481926, 0.92679125)
+texture = ExtResource("31_upfwi")
 
 [node name="Label" type="Label" parent="OverlayLayer/AlertBackground/UnlockedAttack" unique_id=317903031]
-layout_mode = 0
-offset_left = 26.0
-offset_top = 14.0
-offset_right = 475.0
-offset_bottom = 119.0
+offset_left = 1256.9998
+offset_top = 349.0
+offset_right = 1705.9998
+offset_bottom = 454.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 50
 text = "You figured out a new attack:
 POWER CHORD!"
 horizontal_alignment = 1
 
+[node name="Tip" type="AnimatedSprite2D" parent="OverlayLayer/AlertBackground/UnlockedAttack" unique_id=1630411198]
+position = Vector2(1482.0001, 698)
+scale = Vector2(0.36168796, 0.36168796)
+sprite_frames = SubResource("SpriteFrames_f2tve")
+animation = &"white"
+autoplay = "white"
+
 [node name="OKButton" type="Button" parent="OverlayLayer/AlertBackground/UnlockedAttack" unique_id=1775057747]
-layout_mode = 0
-offset_left = 196.0
-offset_top = 136.0
-offset_right = 273.0
-offset_bottom = 185.0
+offset_left = 1436.9998
+offset_top = 468.0
+offset_right = 1513.9998
+offset_bottom = 517.0
 theme_override_font_sizes/font_size = 40
 text = "OK"
 
@@ -445,6 +524,8 @@ script = ExtResource("27_73faq")
 [connection signal="done_with_damage_or_death" from="Enemies/Enemy1RunPath/PathFollow2D/BattleEnemy" to="Enemies" method="_on_battle_enemy_1_done_with_damage_or_death"]
 [connection signal="done_with_damage_or_death" from="Enemies/Enemy2RunPath/PathFollow2D/BattleEnemy" to="Enemies" method="_on_battle_enemy_2_done_with_damage_or_death"]
 [connection signal="done_with_damage_or_death" from="Enemies/Enemy3RunPath/PathFollow2D/BattleEnemy" to="Enemies" method="_on_battle_enemy_3_done_with_damage_or_death"]
+[connection signal="boss_death" from="Enemies/BossPath/PathFollow2D/Boss" to="." method="_on_boss_boss_death"]
+[connection signal="done_with_damage_or_death" from="Enemies/BossPath/PathFollow2D/Boss" to="Enemies" method="_on_boss_done_with_damage_or_death"]
 [connection signal="pressed" from="Enemies/FinishSelectingButton" to="Enemies" method="_on_finish_selecting_button_pressed"]
 [connection signal="eleven" from="UI/Bar" to="." method="_on_bar_eleven"]
 [connection signal="finish" from="UI/NoteSelect" to="." method="_on_note_select_finish"]

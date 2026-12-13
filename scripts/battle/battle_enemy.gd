@@ -1,6 +1,7 @@
 extends AnimatedSprite2D
 
 signal done_with_damage_or_death
+signal boss_death
 
 
 enum AttackType {
@@ -11,22 +12,24 @@ enum AttackType {
 
 
 @export var enemy_i: int
+@export var is_boss: bool = false
 
 @export var damage_popup_scene: PackedScene
 
 var RUN_PATH_SPEED = 1.0
 var WAIT_AFTER_DEATH = 0.75
+var HOLD_HIT_ANIMATION_TIME = 0.8
 var MAX_HEALTH_RANGES = {
 	"0": [50, 100],
 	"1": [80, 150],
-	"2": [100, 150],
-	"3": [150, 200],
+	"2": [150, 200],
+	"boss": [700, 700],
 }
 var ATTACK_RANGES = {
 	"0": [10, 15],
 	"1": [5, 20],
-	"2": [10, 20],
-	"3": [15, 25],
+	"2": [15, 25],
+	"boss": [15, 25],
 }
 
 var max_health
@@ -39,6 +42,7 @@ var battle_scene
 var enemy_handler
 var run_path_follower
 var dead_timer = 0.0
+var run_death = false
 var prepped_attack = {
 	"type": AttackType.ATTACK,
 	"amount": 0,
@@ -64,8 +68,12 @@ func _ready() -> void:
 
 
 func change_enemy_type(id):
-	self.frame = id
-	enemy_type_id = str(id)
+	if (!is_boss):
+		enemy_type_id = str(id)
+	else:
+		enemy_type_id = "boss"
+	
+	self.play(enemy_type_id + "_idle")
 	max_health = randi_range(MAX_HEALTH_RANGES[enemy_type_id][0], MAX_HEALTH_RANGES[enemy_type_id][1])
 	current_health = max_health
 	hp_bar.update(current_health, max_health)
@@ -86,31 +94,50 @@ func _process(delta: float) -> void:
 
 
 func damage(attack_damage):
+	self.play(enemy_type_id + "_hit")
 	var damage_popup = damage_popup_scene.instantiate()
 	damage_popup.set_enemy_font()
 	damage_popup.set_amount(-attack_damage)
 	add_child(damage_popup)
 	
-	current_health -= attack_damage
-	# TODO: damage animation
+	current_health = min(current_health - attack_damage, max_health)
 	hp_bar.update(current_health, max_health)
 	
-	if (is_dead()):
+	if (current_health <= 0):
 		hp_bar.update(0, max_health)
 		await get_tree().create_timer(WAIT_AFTER_DEATH).timeout
 		die()
 	else:
 		done_with_damage_or_death.emit()
+		
+		await get_tree().create_timer(HOLD_HIT_ANIMATION_TIME).timeout
+		if (self.animation == enemy_type_id + "_hit"):
+			self.play(enemy_type_id + "_idle")
+
+
+func heal(heal_amount):
+	var damage_popup = damage_popup_scene.instantiate()
+	damage_popup.set_enemy_font()
+	damage_popup.set_amount(heal_amount)
+	add_child(damage_popup)
+	
+	current_health = min(current_health + heal_amount, max_health)
+	hp_bar.update(current_health, max_health)
 
 
 func die():
 	print("enemy dead: ", self)
 	hp_bar.hide()
-	self.flip_h = true
+	
+	if (!is_boss):
+		self.flip_h = true
+		run_death = true
+	else:
+		boss_death.emit()
 
 
 func is_dead():
-	return current_health <= 0
+	return run_death
 
 
 func prepare_attack():
@@ -132,9 +159,15 @@ func prepare_attack():
 
 
 func attack():
+	self.play(enemy_type_id + "_attack")
+	
 	var use_attack = prepped_attack
 	prepped_attack = prepare_attack()
 	return use_attack
+
+
+func attack_done():
+	self.play(enemy_type_id + "_idle")
 
 
 func is_selected():

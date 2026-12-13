@@ -53,6 +53,7 @@ func scroll_text():
 		scroll_tween.tween_property(crank_text, "position", Vector2(0.0, crank_text.position.y + CRANK_TEXT_OFFSET), SPIN_TEXT_TIME)
 	scroll_tween.chain().tween_callback(func():
 		var ding = AudioStreamPlayer.new()
+		ding.bus = "SFX"
 		ding.stream = crank_ding_sound
 		add_child(ding)
 		ding.play()

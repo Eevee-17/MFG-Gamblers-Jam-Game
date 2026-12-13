@@ -25,7 +25,7 @@ var CUTSCENE_TEXT = [
 		],
 		[
 			"In a little village nearby, there is a young wisp, Cithara, an enthusiastic musician, always wanting to venture into the wild world.",
-			"Despite having abandoned the love for guitar long ago, Cithara picks the old thing back up - destined to rediscover the love for music and become a rockstar.",
+			"Despite having abandoned the love for guitar long ago, Cithara picks the old thing back up, destined to rediscover the love for music and become a rockstar.",
 		],
 		[
 			"And so, Cithara took the guitar and ventured out into the wild, determined to claim that sacred treasure.",
@@ -42,7 +42,7 @@ var CUTSCENE_TEXT = [
 	],
 	[ # end
 		[
-			"And so, what remained were the bits and pieces scattered into the wind. The legendary shredder was nothing but a ruse.",
+			"And so, what remained were the bits and pieces scattered into the wind. The legendary shredder was nothing but a trap.",
 			"The treasure seemed too good to be true; the tale had been faulty.",
 		],
 		[

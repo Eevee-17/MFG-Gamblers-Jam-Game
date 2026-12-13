@@ -38,7 +38,6 @@ script = ExtResource("1_0e1iq")
 material = SubResource("ShaderMaterial_a0mwv")
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_h7skt")
-frame_progress = 0.6480095
 
 [node name="HitSprite" type="Sprite2D" parent="." unique_id=621508810]
 material = SubResource("ShaderMaterial_a0mwv")
@@ -48,3 +47,4 @@ texture = ExtResource("5_a56xj")
 [node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=1997641903]
 stream = ExtResource("7_shn1y")
 volume_db = 5.0
+bus = &"SFX"

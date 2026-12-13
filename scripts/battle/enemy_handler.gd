@@ -2,7 +2,6 @@ extends Node2D
 
 
 var SELECTING_BUTTON_MOVE_TIME = 0.5
-var WAIT_TIME_AFTER_ENEMY_ATTACKS = 0.5
 
 
 var enemies
@@ -10,7 +9,7 @@ var battle_scene
 var finish_selecting_button
 var attacking = false
 var initial_enemy_count
-var enemies_responded_as_done = [false, false, false]
+var enemies_responded_as_done = [false, false, false, false]
 var select_enemies_button_bottom_y
 var select_enemies_button_top_y
 
@@ -28,19 +27,39 @@ func _ready() -> void:
 			
 			remove_child(enemy_paths_to_handle[2])
 			enemy_paths_to_handle[2].queue_free()
+			
+			remove_child(enemy_paths_to_handle[3])
+			enemy_paths_to_handle[3].queue_free()
 		4:
 			remove_child(enemy_paths_to_handle[2])
 			enemy_paths_to_handle[2].queue_free()
+			
+			remove_child(enemy_paths_to_handle[3])
+			enemy_paths_to_handle[3].queue_free()
 		6:
 			remove_child(enemy_paths_to_handle[2])
 			enemy_paths_to_handle[2].queue_free()
+			
+			remove_child(enemy_paths_to_handle[3])
+			enemy_paths_to_handle[3].queue_free()
 		8:
 			remove_child(enemy_paths_to_handle[1])
 			enemy_paths_to_handle[1].queue_free()
+			
+			remove_child(enemy_paths_to_handle[3])
+			enemy_paths_to_handle[3].queue_free()
 		10:
-			pass # all three >:)
-		11: # FIXME: boss fight?
-			pass # FIXME: for boss fight, would want to remove all enemies and add in boss?
+			remove_child(enemy_paths_to_handle[3])
+			enemy_paths_to_handle[3].queue_free()
+		11:
+			remove_child(enemy_paths_to_handle[0])
+			enemy_paths_to_handle[0].queue_free()
+			
+			remove_child(enemy_paths_to_handle[1])
+			enemy_paths_to_handle[1].queue_free()
+			
+			remove_child(enemy_paths_to_handle[2])
+			enemy_paths_to_handle[2].queue_free()
 	
 	enemies = get_enemies_list()
 	
@@ -52,13 +71,13 @@ func _ready() -> void:
 			enemies[0].change_enemy_type(1)
 			enemies[1].change_enemy_type(0)
 		6:
+			enemies[0].change_enemy_type(0)
+			enemies[1].change_enemy_type(2)
+		8:
 			enemies[0].change_enemy_type(2)
 			enemies[1].change_enemy_type(1)
-		8:
-			enemies[0].change_enemy_type(3)
-			enemies[1].change_enemy_type(2)
 		10:
-			enemies[0].change_enemy_type(3)
+			enemies[0].change_enemy_type(2)
 			enemies[1].change_enemy_type(1)
 			enemies[2].change_enemy_type(2)
 	
@@ -106,21 +125,22 @@ func enemy_attack():
 	attacking = true
 	enemies = get_enemies_list()
 	
+	await tree.create_timer(1.0).timeout
+	
 	for enemy_i in range(len(enemies)):
 		var enemy = enemies[enemy_i]
 		if (enemy_i == len(enemies) - 1):
 			attacking = false
 		
-		await tree.create_timer(1.0).timeout
 		battle_scene.attack_player(enemy, enemy.attack()["amount"])
-	
-	await tree.create_timer(WAIT_TIME_AFTER_ENEMY_ATTACKS).timeout
+		await tree.create_timer(1.0).timeout
+		enemy.attack_done()
 	
 	battle_scene.damage_done_to_player()
 
 
 func damage_many(enemies_selected, attack_damage, dont_split_damage := false):
-	enemies_responded_as_done = [false, false, false]
+	enemies_responded_as_done = [false, false, false, false]
 	enemies = get_enemies_list()
 	
 	var selected_count = 0
@@ -150,6 +170,14 @@ func damage_many(enemies_selected, attack_damage, dont_split_damage := false):
 			break
 	
 	battle_scene.damage_done_to_enemies(enemies) # TODO: make sure this only gets called after all enemies would have died or been damaged
+
+
+func heal_one(heal_amount):
+	enemies = get_enemies_list()
+	
+	enemies[0].heal(heal_amount)
+	
+	battle_scene.damage_done_to_enemies(enemies)
 
 
 func get_if_enemies_existing():
@@ -196,3 +224,7 @@ func _on_finish_selecting_button_pressed() -> void:
 	move_scroll(true)
 	
 	battle_scene.done_selecting_enemies(enemies_selected)
+
+
+func _on_boss_done_with_damage_or_death() -> void:
+	enemies_responded_as_done[3] = true

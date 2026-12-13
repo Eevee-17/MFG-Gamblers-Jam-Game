@@ -91,6 +91,7 @@ theme_override_colors/font_color = Color(0.59717613, 0.59717613, 0.5971761, 1)
 theme_override_font_sizes/font_size = 40
 text = "(click to progress cutscenes)"
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=727389154]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=727389154]
 stream = ExtResource("12_q01xw")
 autoplay = true
+bus = &"Music"

@@ -34,7 +34,9 @@
 [ext_resource type="Texture2D" uid="uid://dbnexj61rtlni" path="res://assets/title_screen/wind/sky_blue_3.png" id="28_1makc"]
 [ext_resource type="Shader" uid="uid://dx5ll6wedp0xy" path="res://shaders/shake.gdshader" id="29_1ednl"]
 [ext_resource type="PackedScene" uid="uid://cqo1a2q6dw23h" path="res://scenes/title_screen/title_screen_button.tscn" id="33_1ednl"]
+[ext_resource type="Texture2D" uid="uid://c24a5vmj0bf40" path="res://assets/title_screen/title.png" id="33_v7aim"]
 [ext_resource type="PackedScene" uid="uid://u331hgvgkf8x" path="res://scenes/title_screen/credits_scroll.tscn" id="35_ynj2y"]
+[ext_resource type="PackedScene" uid="uid://c51mpctg6x7nq" path="res://scenes/title_screen/options_scroll.tscn" id="36_lpant"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_h7skt"]
 animations = [{
@@ -324,6 +326,15 @@ animations = [{
 "speed": 4.8
 }]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hxyyw"]
+shader = ExtResource("29_1ednl")
+shader_parameter/x_amplitude = 0.0
+shader_parameter/x_frequency = 0.0
+shader_parameter/x_time_offset = 0.0
+shader_parameter/y_amplitude = 2.0
+shader_parameter/y_frequency = 2.4
+shader_parameter/y_time_offset = 0.0
+
 [node name="TitleScreen" type="Node2D" unique_id=1539232791]
 script = ExtResource("1_1makc")
 
@@ -336,6 +347,7 @@ frame_progress = 0.8922031
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=2003695757]
 stream = ExtResource("3_cxcmr")
+bus = &"Music"
 
 [node name="Background" type="Node2D" parent="." unique_id=1027301549]
 position = Vector2(960, 540)
@@ -4958,6 +4970,11 @@ autoplay = "default"
 frame = 1
 frame_progress = 0.9821435
 
+[node name="Title" type="Sprite2D" parent="Background" unique_id=1875385840]
+material = SubResource("ShaderMaterial_hxyyw")
+position = Vector2(386, -320)
+texture = ExtResource("33_v7aim")
+
 [node name="TitleMenu" type="Sprite2D" parent="." unique_id=1393484667]
 position = Vector2(1539, 751)
 texture = ExtResource("4_j12ko")
@@ -4990,10 +5007,10 @@ offset_right = 326.0
 offset_bottom = 301.0
 text = "EXIT"
 
-[node name="CreditsLayer" type="CanvasLayer" parent="." unique_id=1911488488]
+[node name="PopupLayer" type="CanvasLayer" parent="." unique_id=1911488488]
 visible = false
 
-[node name="CreditsBackground" type="ColorRect" parent="CreditsLayer" unique_id=1592824008]
+[node name="PopupBackground" type="ColorRect" parent="PopupLayer" unique_id=1592824008]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -5001,10 +5018,28 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.6627451)
 
-[node name="CreditsScroll" parent="CreditsLayer" unique_id=1120872087 instance=ExtResource("35_ynj2y")]
+[node name="CreditsScroll" parent="PopupLayer" unique_id=1120872087 instance=ExtResource("35_ynj2y")]
 position = Vector2(867, 352)
 
-[node name="BackButton" type="Button" parent="CreditsLayer/CreditsScroll" unique_id=1732581018]
+[node name="BackButton" type="Button" parent="PopupLayer/CreditsScroll" unique_id=1732581018]
+offset_left = 129.0
+offset_top = 338.0
+offset_right = 249.0
+offset_bottom = 392.0
+rotation = 0.1134464
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.45452452, 0.45452416, 0.4545244, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 45
+text = "Go Back"
+flat = true
+
+[node name="OptionsScroll" parent="PopupLayer" unique_id=318834844 instance=ExtResource("36_lpant")]
+position = Vector2(867, 352)
+
+[node name="BackButton" type="Button" parent="PopupLayer/OptionsScroll" unique_id=1671228457]
 offset_left = 129.0
 offset_top = 338.0
 offset_right = 249.0
@@ -5023,4 +5058,5 @@ flat = true
 [connection signal="pressed" from="TitleMenu/OptionsButton" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="TitleMenu/CreditsButton" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="TitleMenu/ExitButton" to="." method="_on_exit_button_pressed"]
-[connection signal="pressed" from="CreditsLayer/CreditsScroll/BackButton" to="." method="_on_credits_back_button_pressed"]
+[connection signal="pressed" from="PopupLayer/CreditsScroll/BackButton" to="." method="_on_credits_back_button_pressed"]
+[connection signal="pressed" from="PopupLayer/OptionsScroll/BackButton" to="." method="_on_options_back_button_pressed"]

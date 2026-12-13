@@ -27,19 +27,24 @@ enum Attack {
 @export var SHRED_IT_TIME = 11.0
 @export var SHRED_IT_MAX_DAMAGE = 300.0
 
+@export var PLAYER_DEATH_FLASH_TIME = 0.05
+@export var PLAYER_DEATH_HOLD_TIME = 1.0
+@export var BOSS_DEATH_FLASH_TIME = 0.05
+@export var BOSS_DEATH_HOLD_TIME = 1.0
+
 @export var note_sample: AudioStream
+@export var boss_death_sound: AudioStream
 
 @export var silhouette_shader_material: ShaderMaterial
 
-var SAMPLE_PITCH_SCALES = [1.34,	# F4
-							1.27,	# E4
-							1.13,	# D4
-							1.0,	# C4
-							0.95,	# B4
-							0.85,	# A4
-							0.75,	# G3
-							0.67,	# F3
-							0.63]	# E3
+var SAMPLE_PITCH_SCALES = [
+	0.52, # E2
+	0.69, # A2
+	0.90, # D3
+	1.19, # G3
+	1.51, # B3
+	2.00, # E4
+]
 
 var state
 var finish_battle = false
@@ -56,6 +61,8 @@ var bar
 var shred_it_button
 var shred_it_text
 var music
+var boss_music
+var tips_music
 var enemies_selected
 var overlay_layer
 var attack_animation_followers
@@ -102,6 +109,8 @@ func change_state(s):
 					unlocked_power_chord_shown = true
 					alert_background.show()
 					unlock_attack_alert.show()
+					play_music(false)
+					tips_music.playing = true
 			else:
 				fade_out_button(action_buttons[1], BUTTON_FADE_LENGTH)
 			#action_buttons[2].text = "BEND"
@@ -168,6 +177,9 @@ func _ready() -> void:
 	shred_it_text = ui.get_node("ShredItText")
 	shred_it_text.hide()
 	music = get_node("Music")
+	boss_music = get_node("BossMusic")
+	tips_music = get_node("TipsMusic")
+	play_music(true)
 	overlay_layer = get_node("OverlayLayer")
 	player_dead = false
 	attack_animation_followers = get_node("AttackAnimations").get_children().map(func(attack_path): return attack_path.get_child(0))
@@ -189,11 +201,10 @@ func _process(delta: float) -> void:
 		else:
 			player_path_follower.progress_ratio = player_path_progress
 	
-	# TODO: remove this debug stuff
-	if (Input.is_action_just_pressed("ui_up")):
-		bar.increase_level(1)
-	if (Input.is_action_just_pressed("ui_down")):
-		bar.decrease_level(1)
+	#if (Input.is_action_just_pressed("ui_up")):
+	#	bar.increase_level(1)
+	#if (Input.is_action_just_pressed("ui_down")):
+	#	bar.decrease_level(1)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -203,6 +214,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		# create note of random pitch and play it
 		var note = AudioStreamPlayer.new()
 		note.volume_db = 4.0
+		note.bus = "Note"
 		note.stream = note_sample
 		note.pitch_scale = SAMPLE_PITCH_SCALES[randi_range(0, len(SAMPLE_PITCH_SCALES) - 1)]
 		add_child(note)
@@ -229,6 +241,13 @@ func fade_out_button(button, time):
 	fade_tween.set_trans(Tween.TRANS_SINE)
 	fade_tween.set_ease(Tween.EASE_OUT)
 	fade_tween.tween_property(button, "modulate:a", 0.0, time)
+
+
+func play_music(play):
+	if (GlobalState.level != 11):
+		music.playing = play
+	else:
+		boss_music.playing = play
 
 
 func damage_done_to_enemies(enemy_list):
@@ -287,12 +306,12 @@ func player_died():
 		player.remove_child(child)
 		child.queue_free()
 	
-	music.playing = false
+	play_music(false)
 	
 	silhouette_shader_material.set_shader_parameter("swap_bw", true)
-	await tree.create_timer(0.05).timeout
+	await tree.create_timer(PLAYER_DEATH_FLASH_TIME).timeout
 	silhouette_shader_material.set_shader_parameter("swap_bw", false)
-	await tree.create_timer(1.0).timeout
+	await tree.create_timer(PLAYER_DEATH_HOLD_TIME).timeout
 	
 	tree.change_scene_to_file("res://scenes/game_over.tscn")
 
@@ -317,26 +336,23 @@ func crank_selected(crank_text):
 	
 	if (crank_text.attack_damage != 0.0):
 		if (crank_text.attack_self):
-			player_damage_self(crank_text.attack_damage)
+			player.damage(crank_text.attack_damage)
+			change_state(State.ENEMY_ATTACKING)
+			enemy_handler.enemy_attack()
 		else:
 			enemies_selected = [true, false, false]
 			enemy_handler.damage_many(enemies_selected, crank_text.attack_damage)
 	elif (crank_text.heal_amount != 0.0):
 		if (crank_text.heal_self):
-			player_damage_self(-crank_text.heal_amount)
+			player.heal(crank_text.heal_amount)
+			change_state(State.ENEMY_ATTACKING)
+			enemy_handler.enemy_attack()
 		else:
-			enemies_selected = [true, false, false]
-			enemy_handler.damage_many(enemies_selected, -crank_text.heal_amount)
+			enemy_handler.heal_one(crank_text.heal_amount)
 	elif (crank_text.bar_fill != 0):
 		bar.increase_level(5)
 		change_state(State.ENEMY_ATTACKING)
 		enemy_handler.enemy_attack()
-
-
-func player_damage_self(attack_damage):
-	player.damage(attack_damage, true)
-	change_state(State.ENEMY_ATTACKING)
-	enemy_handler.enemy_attack()
 
 
 func _on_bar_eleven() -> void:
@@ -492,9 +508,9 @@ func _on_note_select_finish(attack_damage: float, success: float) -> void:
 		if (enemies_selected[enemy_i]):
 			if (success < 0.5):
 				attack_animation_followers[enemy_i].set_weak()
-			if (success < 1.0):
+			elif (success < 1.0):
 				attack_animation_followers[enemy_i].set_normal()
-			if (success >= 1.0):
+			elif (success >= 1.0):
 				attack_animation_followers[enemy_i].set_strong()
 			
 			await attack_animation_followers[enemies[enemy_i].get_enemy_i()].go(false)
@@ -519,3 +535,46 @@ func _on_crank_go_back() -> void:
 func _on_unlocked_attack_ok_button_pressed() -> void:
 	alert_background.hide()
 	unlock_attack_alert.hide()
+	play_music(true)
+	tips_music.playing = false
+
+
+func _on_boss_boss_death() -> void:
+	var mask_background = ColorRect.new()
+	mask_background.set_anchors_preset(Control.PRESET_FULL_RECT)
+	mask_background.color = Color(0.0, 1.0, 0.0, 1.0)
+	
+	var post_canvas = CanvasLayer.new()
+	post_canvas.layer = 10
+	var post = ColorRect.new()
+	post.set_anchors_preset(Control.PRESET_FULL_RECT)
+	post.material = silhouette_shader_material
+	post_canvas.add_child(post)
+	
+	overlay_layer.add_child(mask_background)
+	var boss_run_path = enemies[-1].get_parent().get_parent()
+	boss_run_path.get_parent().remove_child(boss_run_path)
+	overlay_layer.add_child(boss_run_path)
+	overlay_layer.add_child(post_canvas)
+	
+	for child in player.get_children():
+		player.remove_child(child)
+		child.queue_free()
+	
+	play_music(false)
+	
+	# play boss death sound
+	var death_shriek = AudioStreamPlayer.new()
+	death_shriek.volume_db = 4.0
+	death_shriek.bus = "SFX"
+	death_shriek.stream = boss_death_sound
+	add_child(death_shriek)
+	
+	silhouette_shader_material.set_shader_parameter("swap_bw", true)
+	await get_tree().create_timer(BOSS_DEATH_FLASH_TIME).timeout
+	silhouette_shader_material.set_shader_parameter("swap_bw", false)
+	
+	death_shriek.play()
+	await death_shriek.finished
+	
+	GlobalState.next_level()
