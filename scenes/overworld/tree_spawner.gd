@@ -4,7 +4,7 @@ extends Node2D
 @export var scroll_speed: float = 1350.0
 @export_range(0.0, 1.0, 0.05) var spawn_chance: float = .66
 @export var check_interval: float = 1.0
-@export var bottom_y: float = -400.0
+@export var bottom_y: float = -300.0
 @export var spawn_margin_x: float = 120.0
 @export var background_panel: Node
 @export var prop_hitbox_size: Vector2 = Vector2(75, 450)
