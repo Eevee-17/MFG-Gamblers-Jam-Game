@@ -2,14 +2,14 @@ extends Node2D
 
 @export var prop_textures: Array[Texture2D] = []
 @export var scroll_speed: float = 1350.0
-@export_range(0.0, 1.0, 0.05) var spawn_chance: float = .81
-@export var check_interval: float = .8
+@export_range(0.0, 1.0, 0.05) var spawn_chance: float = .73
+@export var check_interval: float = .7
 @export var bottom_y: float = 255.0
 @export var spawn_margin_x: float = 120.0
 @export var background_panel: Node
 @export var prop_hitbox_size: Vector2 = Vector2(128, 128)
 @export var other_spawner: Node2D
-@export var min_spawn_gap: float = 350.0
+@export var min_spawn_gap: float = 450.0
 
 var hit_sound: AudioStreamPlayer
 

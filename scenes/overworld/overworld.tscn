@@ -34,7 +34,7 @@ frame_1/texture = ExtResource("5_mu5r8")
 frame_1/duration = 1.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_662u0"]
-size = Vector2(205, 472)
+size = Vector2(88, 472)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6213m"]
 
@@ -61,7 +61,7 @@ position = Vector2(39.755875, -244.31552)
 texture = ExtResource("4_vjxgl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=47944690]
-position = Vector2(-18.5, -275)
+position = Vector2(-11, -275)
 shape = SubResource("RectangleShape2D_662u0")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=252238130]
