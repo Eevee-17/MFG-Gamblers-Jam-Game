@@ -2,3 +2,4 @@
 .godot/
 /android/
 /builds/latest/windows/*
+/builds/latest/linux/*
